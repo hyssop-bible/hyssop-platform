@@ -1,0 +1,30 @@
+# 로컬 운영체제와 개발 도구
+.DS_Store
+._*
+.idea/
+.vscode/
+.taste-skill/
+.impeccable/
+.codex/
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+
+# 테스트 결과와 임시 출력
+/test-results/
+/playwright-report/
+/coverage/
+*.log
+*.tmp
+
+# 로컬 설정과 데이터
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.sqlite*
+*.db
+/data/
+/private-data/

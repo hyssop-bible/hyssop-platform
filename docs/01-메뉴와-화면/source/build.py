@@ -1,0 +1,82 @@
+"""메뉴의 원본 JSON 두 개에서 오프라인 구성도와 Markdown 정의서를 만듭니다."""
+import json
+from pathlib import Path
+from collections import Counter
+
+HERE=Path(__file__).resolve().parent
+OUT=HERE.parent
+def read(name):
+    return (HERE/name).read_text(encoding="utf-8")
+
+spaces={
+    "T":["교사","수업을 준비하고 기록을 다음 회차에 연결합니다."],
+    "P":["부모님","가정에 온 소식을 읽고 활동을 이어 갑니다."],
+    "S":["학생","말씀을 듣고 편한 방식으로 참여합니다."],
+    "A":["관리자","담당과 자료별 공유 범위를 관리합니다."],
+}
+steps=[
+    ["한 수업이 이어지는 과정","수업 날짜를 찾는 일부터 교사 회의 이후의 준비까지",["T02","T03","T03-4","T05-1","T05-2","T03-6"]],
+    ["교사의 안내가 가정에 닿기까지","교사와 부모님이 각각 보게 될 내용을 비교합니다.",["T07-1","P01","P05","P06","T07-2"]],
+    ["보관함에서 교실까지","질문으로 찾은 자료를 확인하고 학생 활동에 연결합니다.",["T06-5","T06-2","T03-4","T03-5","S03"]],
+    ["사진 한 장의 공유 과정","교사, 관리자, 가정의 화면을 차례로 살펴봅니다.",["T06-3","A05","A04","T07-1","P04"]],
+]
+cross={
+    'P01':'P02 P05','P02':'P01 P06','P03':'P05 P06','P04':'P03 P06','P05':'P06 P03','P06':'P01 P03',
+    'S01':'S02 S05','S02':'S03 S04','S03':'S02 S01','S04':'S06 S02','S05':'S01 S02','S06':'S04 S01',
+    'A01':'A02 A03','A02':'A03 A01','A03':'A04 A02','A04':'A05 A03','A05':'A04 A03','A06':'A03 A04',
+}
+rows=json.loads(read('teacher.json'))
+for r in json.loads(read('roles.json')):
+    r['kind']='첫 화면' if r['id'].endswith('01') else '메뉴 화면'
+    r['next']=cross[r['id']].split()
+    rows.append(r)
+index={r['id']:r for r in rows}
+mains=[r for r in rows if '-' not in r['id']]
+assert len(index)==len(rows)==54 and len(mains)==25
+assert Counter(r['id'][0] for r in mains)=={'T':7,'P':6,'S':6,'A':6}
+for r in rows:
+    assert all(r[k] for k in ('id','name','kind','goal','screen','blocks','action','result','empty','rule','next'))
+    assert len(r['blocks'])==3 and all(len(x)==3 for x in r['blocks'])
+    assert r['id'].split('-')[0] in index
+    assert all(i in index for i in r['next'])
+assert all(i in index for _,_,ids in steps for i in ids)
+data=json.dumps(dict(spaces=spaces,steps=steps,rows=rows),ensure_ascii=False).replace('<',r'\u003c')
+html=read('layout.html').replace('/*STYLES*/',read('screen.css')).replace('/*DATA*/',data).replace('/*SCRIPT*/',read('view.js'))
+(OUT/'우슬초 메뉴 구성도.html').write_text(html,encoding='utf-8')
+def jump(i):
+    return f"[{i} {index[i]['name']}](#{i.lower()})"
+md=['# 우슬초 플랫폼 메뉴 구성도와 화면 정의서','',
+    '1단계 검토안 · 2026년 12월 21일','',
+    '교사·부모님·학생·관리자 네 공간에 주요 메뉴 25개를 둡니다. 교사 메뉴 안의 상세 화면과 탭, 필터, 홈 카드 29개도 따로 정의했습니다. 아래 54개 항목이 모두 독립 페이지인 것은 아닙니다.','',
+    '## 전체 메뉴 구성도','',
+    '| 공간 | 처음 보이는 곳 | 나머지 메뉴 |','| --- | --- | --- |']
+for code,(name,_) in spaces.items():
+    ids=[r['id'] for r in mains if r['id'][0]==code]
+    md.append(f"| {name} | {jump(ids[0])} | {' · '.join(jump(i) for i in ids[1:])} |")
+md+=['','### 교사 메뉴의 세부 구성','']
+for m in mains[:7]:
+    md.append('- **'+jump(m['id'])+'**　'+' · '.join(jump(r['id']) for r in rows if r['id'].startswith(m['id']+'-')))
+md+=['','## 화면을 따라가며 확인할 일','']
+for title,desc,ids in steps:
+    md+=['### '+title,'',desc,'',' → '.join(jump(i) for i in ids),'']
+md+=['## 공통 설계 원칙','',
+    '- 홈의 이번 수업, 달력, 자료 보관함에서 같은 수업을 열면 선택한 팀과 날짜를 유지합니다. 공동 활동은 팀을 강제로 나누지 않고 한 회차에 여러 날짜를 묶을 수 있습니다.',
+    '- 수업 관리에서는 이번 회차에 연결한 자료를 봅니다. 보관함에서는 여러 회차의 원본과 이전 판본을 찾습니다. 수업 계획과 실제 사용 여부도 따로 남깁니다.',
+    '- 공통 수업 기록과 학생별 관찰 원문을 분리합니다. 교사는 필요한 내용만 골라 팀에 공유합니다. 회의에서 결정한 일만 다음 수업 초안에 옮기며, 의논 중인 단원은 비워 둡니다.',
+    '- 역할 간 연결 표시는 설계 검토용입니다. 실제 서비스에서는 배정·보호자 관계와 자료별 동의를 별도로 확인합니다. 관리자 역할 자체로 개인 기록의 본문 열람 권한을 주지 않습니다.',
+    '- 다음 검토에서 교사팀은 학생별 기록 범위와 보관 기간, 가정 및 외부 공개 기준을 정합니다. 인터넷팀과는 보관함의 고정 주소, 판본, 권한별 자료 조회 지원 여부를 확인합니다.',
+    '- 이 문서는 가상 예시를 사용합니다. 화면 ID는 설계 항목을 연결하는 표식입니다. 로그인, 데이터 저장, 실제 전송과 원격 API는 구현 범위 밖입니다.','']
+for r in rows:
+    k=r['id']
+    if k.endswith('01') and '-' not in k:
+        md+=['## '+spaces[k[0]][0]+' 공간','']
+    md+=['<a id="'+k.lower()+'"></a>','',('#### ' if '-' in k else '### ')+k+' '+r['name']+' · '+r['kind'],'',r['goal']+' '+r['screen'],'',
+       '| 영역 | 예시 내용 |','| --- | --- |',*['| '+b[0]+' | '+' · '.join(b[1:])+' |' for b in r['blocks']],'',
+       '- **'+r['action']+'**　'+r['result'],'- **자료가 없을 때**　'+r['empty'],'- **운영 원칙**　'+r['rule'],
+       '- **연결 화면**　'+' · '.join(jump(i) for i in r['next']),'']
+md+=['## 참고한 내용','',
+     '- 이전 플랫폼 아키텍처 대화에서 제안한 네 사용자 공간과 교사 메뉴 7개를 기준으로 삼았습니다. 다음 수업 초안은 회의에서 이어지는 상세 화면으로 추가했습니다.',
+     '- 12월 21일 우슬초 플랫폼 기획안 1~4쪽, 12월 18일 자료 보관함 문답 1~6번, 12월 12일 1팀 목자와 양 교안 초안의 표 3~8행과 수업 기록지 초안 3~7번을 참고했습니다.',
+     '- 가정 공유와 외부 게시 기준은 검토안입니다. 실제 회의 결과나 특정 학생의 관찰 내용은 예시로 쓰지 않았습니다.','']
+(OUT/'화면 정의서.md').write_text('\n'.join(md),encoding='utf-8')
+print(len(mains),'menus,',len(rows)-len(mains),'details,',len(steps),'walkthroughs')

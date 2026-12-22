@@ -1,0 +1,15 @@
+* text=auto
+*.js text eol=lf
+*.cjs text eol=lf
+*.css text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.png binary
+*.jpg binary
+*.mp3 binary
+
+# 생성한 HTML은 GitHub에서 기본적으로 접어 두고 소스 변경을 먼저 보여 준다.
+/*.html linguist-generated=true
+docs/01-*/*.html linguist-generated=true
+docs/02-*/*.html linguist-generated=true
