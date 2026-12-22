@@ -1,0 +1,36 @@
+<svg viewBox="0 0 860 354" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none">
+ <defs>
+  <g id="sd-sheep" stroke-linecap="round" stroke-linejoin="round"><!-- sheep --></g>
+  <g id="sd-cloud" fill="#fff"><path d="M0 21q4-12 15-9C15-7 42-9 48 7q12-5 18 9 13-2 14 7H0Z"/></g>
+  <g id="sd-bloom"><path d="M-1 5v22" stroke="#759946" stroke-width="2.7"/><path d="M0 19q-3-11-14-10Q-10 17 0 19m1 3q3-14 12-12Q11 21 1 22" fill="#819e48"/><path d="M1-6C6-17 18-3 8 2 19 9 5 17 0 8-4 18-17 9-8 2-21-6-5-17 1-6" fill="currentColor"/><circle r="3.6" fill="#ffe18a"/></g>
+  <path id="sd-grass" fill="#94b159" d="M0 0q-8-16-15-16Q-7-17-3-6q-1-17 3-21Q5-19 2-5q4-12 11-13Q7-11 5 0Z"/>
+  <g id="sd-tree"><path d="M-3 2q1-30-2-76" stroke="#936842" stroke-width="8" stroke-linecap="round"/><path d="M-4-30q-43 2-35-34-14-31 12-46 10-41 36-22 17 6 17 32 34 34 10 57Q24-25-4-30Z" fill="currentColor"/><path d="m-21-72 18 24 19-28M-3-27l2-67" stroke="#617f43" stroke-width="4" stroke-linecap="round"/></g>
+ </defs>
+ <path d="M85 227Q77 146 171 121Q194 39 288 61Q372-26 515 36Q661-1 701 116Q790 129 771 234Z" fill="#e6f4f6"/>
+ <circle cx="570" cy="90" r="46" fill="#f9d880"/>
+ <use href="#sd-cloud" transform="translate(188 101) scale(1.3)"/><use href="#sd-cloud" transform="translate(587 91)"/>
+ <path d="M281 79q11-3 17 7 5-11 16-10m-55 20q7-2 11 6 6-9 12-8" stroke="#819eac" stroke-width="3.4" stroke-linecap="round"/>
+ <path d="M98 255Q98 182 225 156Q285 140 395 174T609 156Q750 128 776 245Z" fill="#c6dba5"/>
+ <path d="M64 258Q134 133 315 203Q500 222 649 183Q752 172 783 265L481 294Z" fill="#afca7d"/>
+ <use href="#sd-tree" transform="translate(148 219) scale(.91)" color="#8bb269"/>
+ <use href="#sd-tree" transform="translate(196 216) scale(.57)" color="#a6c674"/>
+ <use href="#sd-tree" transform="translate(719 224) scale(.8)" color="#83ab6c"/>
+ <g stroke="#a98555" stroke-width="2" fill="#ebce95" stroke-linejoin="round">
+  <path d="M507 197l227-6v10l-227 7Zm1 22 229-3v8l-229 5Z"/>
+  <path d="M527 258l-5-71 8-8 9 7 3 72Zm87-5-3-75 9-7 8 6 3 72Zm82 0-2-71 8-6 9 6 2 71Z"/>
+ </g>
+ <path d="M25 265Q94 232 179 235Q345 191 492 226Q597 248 762 230Q834 251 827 281Q771 322 552 318Q418 354 272 327Q42 325 25 265" fill="#e2ecbd"/>
+ <path d="M179 313q98-29 291-17 165-8 206 9-151 38-344 35Z" fill="#eef3d5"/>
+ <path d="M45 275Q4 226 60 233q-6-54 44-28 40-12 35 41l-12 20Z" fill="#bfd57d"/>
+ <path d="M724 260q-4-45 31-40 21-48 55-20l-2 31q50-8 21 34Z" fill="#b7cd79"/>
+ <path d="M143 282q44-9 118-1m232 37h119m-16-46h72m-281 51h-70" stroke="#b8cd86" stroke-width="5" stroke-linecap="round"/>
+ <g transform="translate(242 6) scale(.91)"><!-- shepherd --></g>
+ <use href="#sd-sheep" transform="translate(415 125) scale(1.22)"/>
+ <use href="#sd-sheep" transform="translate(305 177) scale(-.72 .72)"/>
+ <use href="#sd-sheep" transform="translate(635 171) scale(.69)"/>
+ <use href="#sd-bloom" transform="translate(782 255) scale(1.05)" color="#ee926c"/><use href="#sd-bloom" transform="translate(759 270) scale(.65)" color="#fffaf4"/>
+ <use href="#sd-bloom" transform="translate(131 257) scale(.79)" color="#b597c1"/><use href="#sd-bloom" transform="translate(154 263) scale(.64)" color="#fff"/>
+ <use href="#sd-bloom" transform="translate(278 300) scale(.71)" color="#f08d6d"/><use href="#sd-bloom" transform="translate(570 292) scale(.71)" color="#fff"/>
+ <use href="#sd-grass" transform="translate(236 304) scale(.7)"/><use href="#sd-grass" transform="translate(649 293)"/><use href="#sd-grass" transform="translate(105 263) scale(.7)"/>
+ <use href="#sd-grass" transform="translate(431 320) scale(.62)"/><use href="#sd-grass" transform="translate(789 272)"/>
+</svg>

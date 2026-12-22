@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>우슬초 디자인 비교 · 5단계</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:white;color:#25331e;font:1rem/1.55 "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.015em}
+main{width:min(1520px,92%);margin:0 auto;padding:clamp(20px,4vw,56px) 0}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.3;letter-spacing:-.04em}
+h2{font-size:1.2rem;line-height:1.4}
+header,.picker,.choices,.viewport,.links,footer,.zoomhead{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px}
+header,.picker,footer,.zoomhead{justify-content:space-between}
+header{margin-bottom:22px}
+button,a{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;border:none;background:none;padding:0;min-height:48px;display:inline-flex;align-items:center;justify-content:center;font-weight:600;text-underline-offset:.25em}
+a{color:#44602e}
+:focus-visible{outline:3px solid #235885;outline-offset:3px}
+.picker{border-bottom:1px solid #ccd4c5;padding-bottom:10px}
+.choices{gap:0 22px}
+.choices button{color:#52604c;border-bottom:3px solid transparent}
+.choices button[aria-pressed=true],.choices button:hover{color:#385522;border-bottom-color:#49652f}
+.viewport{gap:0}
+.viewport button{border:1px solid #7c8a75;padding:0 17px}
+.viewport button[aria-pressed=true]{color:#fff;background:#49652f;border-color:#49652f}
+.viewport button:first-child{border-radius:8px 0 0 8px}
+.viewport button:last-child{border-radius:0 8px 8px 0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,42px);margin:26px auto 32px}
+figcaption{margin-bottom:16px}
+p{color:#53604e;margin-top:7px;line-height:1.65}
+.pair figure{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:0;align-items:start}
+.pair button{display:block;cursor:zoom-in;width:100%;border:1px solid #c7cebf;box-shadow:none}
+img{display:block;width:100%;height:auto}
+.mobile{max-width:850px}
+footer{border-top:1px solid #d9dfd4;padding:14px 0;color:#53604e;font-size:.94rem}
+dialog{border:0;padding:0 18px 18px;max-height:94dvh;max-width:96vw;margin:auto;color:#26351f}
+dialog::backdrop{background:#121d18af}
+.zoomhead{background:white;position:sticky;top:0;z-index:1;padding-block:5px}
+.zoomhead button{padding-inline:16px;text-decoration:underline;text-underline-offset:.24em}
+dialog img{width:auto;max-width:100%}
+@media(max-width:760px){
+ .pair{grid-template-columns:minmax(0,1fr);gap:36px;margin-top:24px}
+ .pair figure{display:block}
+ .picker{gap:14px}
+ .choices{gap:4px 16px}
+ .links{gap:0 16px}
+ .mobile button{max-width:390px;margin:auto}
+}
+</style>
+</head>
+<body>
+<main>
+<header><h1>우슬초 디자인 비교</h1>
+<nav aria-label="시안 바로가기" class="links">
+<a href="../../우슬초 학생 공간.html">학생 홈</a>
+<a href="../../우슬초 교사 공간.html#T03-5">교구 준비</a>
+<a href="../../우슬초 부모님 공간.html">부모님 홈</a>
+</nav></header>
+<div class="picker">
+<div role="group" aria-label="비교 화면" class="choices"></div>
+<div role="group" aria-label="화면 너비" class="viewport">
+<button data-w="1440" aria-pressed="true">PC</button><button data-w="390" aria-pressed="false">모바일</button>
+</div></div>
+<div class="pair" aria-live="polite"></div>
+<footer><span id="explain"></span><a id="run" href="../../우슬초 학생 공간.html">시안에서 열기</a></footer>
+</main>
+<dialog aria-labelledby="zoom"><div class="zoomhead"><h2 id="zoom"></h2><button>닫기</button></div><div id="larger"></div></dialog>
+<script>
+const groups=[
+ ['home','학생 홈','2단계 화면 예시','장절과 주제를 읽고 양 그림 아래에서 그림 고르기로 이동했습니다.','오늘의 말씀','짧은 말씀을 듣거나 한 절을 펼쳐 읽을 수 있습니다. 큰 글자, 쉬기, 메뉴를 매번 같은 위치에 두었습니다.','학생','S01'],
+ ['tools','교사 교구','두 가지 활동 예시','그림 고르기와 글자 따라 쓰기를 각각 열 수 있었습니다.','학생별 교구 준비','활동을 선택하고 첫 질문, 그림 수, 따라 쓸 글자를 바꿀 수 있습니다. 전체 수업이나 개별 교구를 체험해 보세요.','교사','T03-5'],
+ ['pick','그림 고르기','교사 화면의 미리보기 창','양과 나뭇잎 그림에서 하나를 고르는 예시였습니다.','한 번에 질문 하나','질문을 소리로 듣고 그림을 누르면 선택한 그림이 커집니다. 다시 고르거나 다음 그림으로 이동할 수 있습니다.','교사','T03-5'],
+ ['teacher','교사 홈','업무별 카드','준비할 일, 일정, 공지, 자료를 테두리로 구분했습니다.','수업 준비 순서가 보이는 목록','상자 대신 제목과 구분선으로 업무를 나누고 글자와 링크를 키웠습니다. 수업 준비하기를 누르면 교구 준비로 이어집니다.','교사','T01'],
+ ['parent','부모님 홈','소식과 바로가기 카드','공지와 일정을 별도 상자에 담고 세 가지 바로가기에 배경색을 넣었습니다.','가정통신문을 먼저 읽는 화면','통신문의 색과 삽화는 유지하고 소식, 일정과 바로가기는 간격과 선으로 구분했습니다.','부모님','P01']
+]
+const $=s=>document.querySelector(s)
+let item=0,width=matchMedia('(max-width:760px)').matches?390:1440
+$('.choices').innerHTML=groups.map((g,i)=>`<button data-i="${i}">${g[1]}</button>`).join('')
+function show(){
+ const [key,name,before,desc,after,note,space,route]=groups[item]
+ document.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.i)===item)))
+ document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.w)===width)))
+ $('.pair').classList.toggle('mobile',width===390)
+ $('.pair').innerHTML=[['개선 전',before,desc,'before-'+key],['개선 후',after,note,'after-'+(key==='pick'?'preview':key)]].map(([stage,title,body,file])=>`<figure><figcaption><h2>${stage} · ${title}</h2><p>${body}</p></figcaption><button aria-label="${name} ${stage} 크게 보기"><img src="screens/${file}-${width}.png" alt="${name} ${stage} · ${title}"></button></figure>`).join('')
+ $('#run').href=`../../우슬초 ${space} 공간.html#${route}`
+ $('#run').textContent=key==='pick'?'교구에서 첫 질문 바꾸기':'시안에서 열기'
+ $('#explain').textContent=(key==='home'?'개선 전은 2단계 디자인 시스템의 학생 예시 영역입니다. ':'4단계와 5단계의 화면입니다. ')+`Chrome 너비 ${width}px · 그림을 누르면 크게 볼 수 있습니다.`
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ if(b.dataset.i){item=Number(b.dataset.i);show()}
+ if(b.dataset.w){width=Number(b.dataset.w);show()}
+ if(b.closest('figure')){
+  const img=b.querySelector('img')
+  $('#larger').replaceChildren(img.cloneNode(true));$('#zoom').textContent=img.alt
+  $('dialog').showModal();$('dialog').scrollTop=0
+ }
+ if(b.closest('dialog'))$('dialog').close()
+})
+show()
+</script>
+</body>
+</html>
