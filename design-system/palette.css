@@ -1,0 +1,30 @@
+/* 우슬초 6단계 · 로고 원색은 삽화에 남기고 조작·정보·상태를 분리합니다. */
+:root,body.hy-ui,body.hy-ui.is-student{
+ --hy-ink:#1e302f;--hy-muted:#536562;--hy-panel:#f3f7f5;--hy-line:#dfe7e3;--hy-control-line:#758681;
+ --hy-primary:#18594f;--hy-hover:#10483f;--hy-pressed:#103a33;--hy-focus:#215f91;--hy-selected:#e6f2eb;
+ --hy-success:#206044;--hy-success-bg:#e7f4eb;--hy-notice:#81501f;--hy-notice-bg:#fff1d9;
+ --hy-info:#335e7a;--hy-info-bg:#e8f1f7;--hy-private:#654967;--hy-private-bg:#f6eef6;
+ --hy-error:#a3392e;--hy-error-bg:#ffefea;--hy-off:#edf1ef;--sd-dark:#173f37;
+}
+::selection{background:#cde9dd;color:#163d33}
+.hy-ui{accent-color:var(--hy-primary);caret-color:var(--hy-primary);scrollbar-color:#96afa5 transparent}
+.hy-ui :where(input,textarea)::placeholder{color:#546660}
+.hy-ui .hy-btn:not(.large),.hy-ui .nav-link{border-radius:8px}
+.hy-ui .hy-dialog{box-shadow:0 4px 8px #243a3014}
+.hy-ui .hy-dialog::backdrop{background:rgb(18 40 37 / 35%)}
+.hy-ui .nav-link{color:#445853}
+.hy-ui .nav-link svg{color:#56706a}
+.hy-ui .nav-link[aria-current],.hy-ui .nav-link[aria-current] svg{color:var(--hy-primary)}
+.hy-ui .brand{color:#153f36;letter-spacing:-.04em}
+.hy-ui .account i,.hy-ui .lesson-banner,.hy-ui .home .hero{background:#edf5ef}
+.hy-ui.family .account i,.hy-ui.family .home .hero{background:#fff4e6}
+.hy-ui .home .hero-time,.hy-ui .home .hero-time b,.hy-ui .home .hero p{color:#375b51}
+.hy-ui.family .home .hero-time,.hy-ui.family .home .hero-time b,.hy-ui.family .home .hero p{color:#725133}
+.hy-ui .home .hero h1{color:#173f37}
+.hy-ui .bell i,.hy-ui .unread{background:#bc563c}
+.hy-ui .taskline label input:checked+svg{background:var(--hy-primary);border-color:var(--hy-primary)}
+.hy-ui .sd-menu button[aria-current],.hy-ui .sa-color[aria-pressed=true]{background:var(--hy-selected)}
+.hy-ui .sd-trace{color:#426957}
+.hy-ui .home .tag:not(.blue){color:var(--hy-primary);background:var(--hy-selected)}
+@media(min-width:1181px){body.hy-ui{--rail:244px}}
+@media(prefers-reduced-motion:reduce){.hy-ui *,.hy-ui *::before,.hy-ui *::after{transition:none!important;animation:none!important}}
