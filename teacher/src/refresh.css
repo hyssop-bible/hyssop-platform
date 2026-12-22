@@ -1,0 +1,73 @@
+/* Shared hierarchy and controls. Keep the pasture illustration as a single focal point. */
+body:not(.is-student){--hy-muted:#586352;--hy-control-line:#788572;--hy-focus:#245b83}
+.home .hero{border-radius:12px}
+.home .hero-art{mask-image:none}
+.home .hero h1{letter-spacing:-.038em}
+.home .hero-time b{padding:0;background:none;font-size:15px;font-weight:700}
+.home .hero-time i{background:#8f9b7e}
+.home .cols{column-gap:clamp(26px,4vw,60px)}
+.home .hy-panel,.family .fm-home .hy-panel{border:0;box-shadow:none;padding:15px 0 0;border-radius:0}
+.home .section-title{padding-bottom:10px;border-bottom:1px solid #ced6c8}
+.home .section-title h2{font-size:1.25rem}
+.home .text-btn{font-size:.91rem;min-height:40px;color:var(--hy-primary);font-weight:600}
+.home .hy-item,.home .upcoming,.home .notice-row,.home .taskline{font-size:1rem}
+.home .hy-item strong{font-weight:600}
+.home .tile,.home .datebox{background:none}
+.home .fm-shortcuts{gap:0;padding:10px 0;border-block:1px solid var(--hy-line)}
+.home .fm-shortcut{border:0;border-radius:0;background:transparent;padding:12px 18px;gap:14px}
+.home .fm-shortcut+.fm-shortcut{border-left:1px solid var(--hy-line)}
+.home .fm-shortcut:hover{background:var(--hy-panel)}
+.home .fm-shortcut i{width:32px;height:40px;background:none}
+.home .fm-shortcut strong{font-size:1.05rem}
+.home .fm-shortcut small{font-size:.875rem;color:var(--hy-muted)}
+.home .fm-shortcut>.hy-icon{display:none}
+.subnav a{font-size:1rem}
+.hy-ui :where(.hy-btn,.hy-iconbtn,.nav-link,.hy-item){transition:background-color 120ms}
+.prep,.prep-layout,.prep-settings{display:grid;align-items:start;gap:28px}
+.prep-title,.prep-item,.prep-item label,.prep-check label,.prep-check{display:flex;align-items:center;gap:14px}
+.prep-title,.prep-item{justify-content:space-between}
+.prep-title{flex-wrap:wrap}
+.prep-title p{color:var(--hy-muted);margin-top:4px}
+.prep-title button{min-height:50px;font-size:1rem}
+.prep-layout{grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:clamp(24px,4vw,60px)}
+.prep h3{font-size:1.25rem}
+.prep h3 span{color:var(--hy-primary);margin-left:5px;font-size:1rem}
+.prep-list{border-top:1px solid var(--hy-control-line);margin-top:13px}
+.prep-item{border-bottom:1px solid var(--hy-line);min-height:85px}
+.prep-item label{flex:1;cursor:pointer;padding-block:13px}
+.prep-item strong,.prep-item small{display:block}
+.prep-item small{font-size:.9rem;margin-top:2px}
+.prep-item :is(button,small:last-child){flex-shrink:0}
+.prep-item button{padding-inline:10px}
+.prep-item:has(input:not(:checked)) strong{color:var(--hy-muted)}
+.prep input{accent-color:var(--hy-primary);width:22px;height:22px;flex:none;margin:0}
+.prep-settings{gap:15px;background:var(--hy-panel);border-radius:12px;padding:22px 24px}
+.prep-settings select{max-width:100%;font-size:1rem;background-color:white;min-height:46px}
+.prep-check{flex-wrap:wrap;gap:0 20px}
+.prep-check label{min-height:44px;cursor:pointer;gap:9px}
+@media(max-width:900px){
+ .prep-layout{grid-template-columns:minmax(0,1fr)}
+ .prep-settings{padding:18px}
+ .home .fm-shortcut{padding-inline:8px}
+}
+@media(max-width:760px){
+ .home .fm-shortcuts{grid-template-columns:1fr}
+ .home .fm-shortcut+.fm-shortcut{border:0;border-top:1px solid var(--hy-line)}
+ .home .hy-panel,.family .fm-home .hy-panel{padding:6px 0 0}
+ .home .section-title{padding-bottom:5px}
+ .home .fm-shortcut{padding:13px 6px}
+ .home .fm-shortcuts{border-top:none;padding:0}
+ .home .hero-time b{font-size:14px}
+ .prep-item,.prep-item label{gap:10px}
+ .prep-item button{padding-inline:4px}
+ .prep-title button{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.hy-ui *{transition:none!important}}
+
+.prep-link{justify-self:start;margin-top:6px}
+.prep-settings .hy-field{min-width:0}
+@media(max-width:760px){
+ .prep-settings select{padding-inline:8px}
+ .prep-title p{font-size:1rem}
+ .subnav{scroll-padding-inline:10px}
+}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 240" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" fill="none">
+ <defs>
+  <g id="bud">
+   <path d="M1 3Q-3 19 0 35" stroke="#91a864" stroke-width="2.2"/>
+   <path d="M-1 26Q-6 13 -15 15Q-14 22 -1 26M-1 30Q6 14 14 19Q11 26 -1 30" fill="#a6be71"/>
+   <path d="M1 0C-7 -11 -12 -2 -7 1C-15 6 -7 13 -2 9C1 16 7 11 6 7C14 8 13 0 7 0C7 -8 0 -7 1 0" fill="currentColor"/>
+   <circle cx="1" cy="4" r="2.4" fill="white"/>
+  </g>
+  <g id="tuft" fill="#b3c581"><path d="M0 0Q-5 -15 -11 -15Q-5 -12 -4 -1Q-7 -24 -2 -22Q2 -23 2 -3Q7 -18 16 -15Q9 -12 4 0Z"/></g>
+  <g id="shrub"><path d="M0 0q-35 -22 -21 -36q14 -7 32 20Q-1 -60 18 -64Q42 -68 34 -16Q48 -46 63 -34Q78 -20 46 0Z" fill="#ccdb99"/></g>
+ </defs>
+ <path fill="#eaf0d8" d="M30 195Q85 161 175 164Q232 169 257 144Q345 83 429 111Q504 141 560 88V240H0Z"/>
+ <path fill="#dfe9bf" d="M0 240Q49 196 122 183Q238 162 315 167Q386 177 445 154Q518 122 560 138V240Z"/>
+ <path fill="#edf2d6" d="M38 240Q120 212 223 210Q330 212 388 195Q480 171 560 185V240Z"/>
+ <g fill="#fff" opacity=".96"><path d="M78 74Q73 59 95 61C96 38 129 33 139 57C160 51 167 67 164 73Z"/><path d="M418 66Q414 55 428 54Q437 29 456 48Q473 45 478 64Z"/></g>
+ <g stroke="#a0b4c3" stroke-width="2.4" stroke-linecap="round"><path d="M207 46q6 -2 11 5q5 -8 11 -7M179 62q5 -1 9 5q6 -7 10 -5"/></g>
+ <use href="#shrub" transform="translate(496 179) scale(1.36)"/><use href="#shrub" transform="translate(161 183) scale(.63)"/>
+ <g transform="translate(160 20) scale(1.22)"><!-- lamb --></g>
+ <use href="#bud" transform="translate(122 161) rotate(-12) scale(.86)" color="#eed581"/>
+ <use href="#bud" transform="translate(473 141) rotate(9) scale(1.15)" color="#f08d6d"/>
+ <use href="#bud" transform="translate(493 160) rotate(18) scale(.72)" color="#eac355"/>
+ <use href="#bud" transform="translate(536 206) scale(.85)" color="#c1a4c2"/>
+ <use href="#bud" transform="translate(98 214) rotate(-20) scale(.79)" color="#f08d6d"/>
+ <use href="#tuft" transform="translate(73 202) scale(.65)"/><use href="#tuft" transform="translate(175 223) scale(.8)"/>
+ <use href="#tuft" transform="translate(446 220)"/><use href="#tuft" transform="translate(513 179) scale(.66)"/>
+ <path d="M331 229l26 -2m-12 6l24 -2M116 211l19 -2m324 -11l16 -3" stroke="#c4d492" stroke-linecap="round" stroke-width="3"/>
+</svg>
