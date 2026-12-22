@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>권한과 색상 비교 · 6단계</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:white;color:#1e302f;font:1rem/1.55 "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.015em}
+main{width:min(1520px,92%);margin:0 auto;padding:clamp(20px,4vw,56px) 0}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.3;letter-spacing:-.04em}
+h2{font-size:1.2rem;line-height:1.4}
+header,.picker,.choices,.viewport,.links,footer,.zoomhead{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px}
+header,.picker,footer,.zoomhead{justify-content:space-between}
+header{margin-bottom:22px}
+button,a{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;border:none;background:none;padding:0;min-height:48px;display:inline-flex;align-items:center;justify-content:center;font-weight:600;text-underline-offset:.25em}
+a{color:#18594f}
+:focus-visible{outline:3px solid #235885;outline-offset:3px}
+.picker{border-bottom:1px solid #ccd4c5;padding-bottom:10px}
+.choices{gap:0 22px}
+.choices button{color:#536562;border-bottom:3px solid transparent}
+.choices button[aria-pressed=true],.choices button:hover{color:#18594f;border-bottom-color:#18594f}
+.viewport{gap:0}
+.viewport button{border:1px solid #7c8a75;padding:0 17px}
+.viewport button[aria-pressed=true]{color:#fff;background:#18594f;border-color:#18594f}
+.viewport button:first-child{border-radius:8px 0 0 8px}
+.viewport button:last-child{border-radius:0 8px 8px 0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,42px);margin:26px auto 32px}
+figcaption{margin-bottom:16px}
+p{color:#536562;margin-top:7px;line-height:1.65}
+.pair figure{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:0;align-items:start}
+.pair button{display:block;cursor:zoom-in;width:100%;border:1px solid #c7cebf;box-shadow:none}
+img{display:block;width:100%;height:auto}
+.mobile{max-width:850px}
+footer{border-top:1px solid #d9dfd4;padding:14px 0;color:#536562;font-size:.94rem}
+dialog{border:0;padding:0 18px 18px;max-height:94dvh;max-width:96vw;margin:auto;color:#26351f}
+dialog::backdrop{background:#121d18af}
+.zoomhead{background:white;position:sticky;top:0;z-index:1;padding-block:5px}
+.zoomhead button{padding-inline:16px;text-decoration:underline;text-underline-offset:.24em}
+dialog img{width:auto;max-width:100%}
+@media(max-width:760px){
+ .pair{grid-template-columns:minmax(0,1fr);gap:36px;margin-top:24px}
+ .pair figure{display:block}
+ .picker{gap:14px}
+ .choices{gap:4px 16px}
+ .links{gap:0 16px}
+ .mobile button{max-width:390px;margin:auto}
+}
+</style>
+</head>
+<body>
+<main>
+<header><h1>권한과 색상 비교</h1>
+<nav aria-label="시안 바로가기" class="links">
+<a href="../../우슬초 통합 플랫폼.html">통합 플랫폼 열기</a>
+<a href="../../우슬초 통합 플랫폼.html#A03">접근 권한 설정</a>
+</nav></header>
+<div class="picker">
+<div role="group" aria-label="비교 화면" class="choices"></div>
+<div role="group" aria-label="화면 너비" class="viewport">
+<button data-w="1440" aria-pressed="true">PC</button><button data-w="390" aria-pressed="false">모바일</button>
+</div></div>
+<div class="pair" aria-live="polite"></div>
+<footer><span id="explain"></span><a id="run" href="../../우슬초 학생 공간.html">시안에서 열기</a></footer>
+</main>
+<dialog aria-labelledby="zoom"><div class="zoomhead"><h2 id="zoom"></h2><button>닫기</button></div><div id="larger"></div></dialog>
+<script>
+const groups=[
+ ['teacher','교사 권한','기본 메뉴','담당 학생 관리, 자료 검색과 최근 자료를 볼 수 있습니다.','학생 관리와 자료 보관함 차단','교사 메뉴, 검색과 최근 자료가 함께 사라집니다. 열 수 없는 파일과 연결된 할 일도 제외됩니다.','A03'],
+ ['parent','부모님 권한','기본 메뉴','메뉴와 홈 바로가기에서 사진과 활동 영상을 볼 수 있습니다.','사진과 활동 영상 차단','앨범 메뉴와 바로가기가 사라집니다. 우리 아이 이야기와 가정 복습은 그대로 이용할 수 있습니다.','A03'],
+ ['student','학생 권한','디지털 활동 다섯 가지','교사가 준비한 그림 고르기, 색칠, 따라 쓰기, 영상, 음악 중에서 고릅니다.','말씀 영상과 음악 차단','말씀 영상과 음악이 활동 목록과 전체 메뉴에서 사라집니다. 그림 고르기와 색칠, 따라 쓰기는 계속 열립니다.','A03'],
+ ['teacher','교사 색상','올리브색','연두색 바탕과 올리브색으로 이번 수업과 선택한 메뉴를 표시했습니다.','짙은 청록과 세이지','주요 동작과 현재 메뉴에 같은 청록색을 쓰고, 수업 안내의 배경색은 한층 차분하게 조정했습니다.','T01'],
+ ['parent','부모님 색상','따뜻한 노랑','로고의 노란색을 살려 가정통신문을 강조했습니다.','살구색과 청록','통신문에 옅은 살구색을 남기고 글자와 동작 색상을 통합했습니다.','P01'],
+ ['student','학생 색상','초록색 강조','흰 배경과 목장 삽화를 중심으로 말씀을 보여 줬습니다.','그림과 동작의 구분','원래 삽화는 그대로 두고, 제목과 조작 버튼을 더 깊은 색으로 구분했습니다. 통합 화면에는 미리보기 종료 기능이 있습니다.','S01']
+]
+const $=s=>document.querySelector(s)
+let item=0,width=matchMedia('(max-width:760px)').matches?390:1440
+$('.choices').innerHTML=groups.map((g,i)=>`<button data-i="${i}">${g[1]}</button>`).join('')
+function show(){
+ const [key,name,before,desc,after,note,route]=groups[item]
+ document.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.i)===item)))
+ document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.w)===width)))
+ $('.pair').classList.toggle('mobile',width===390)
+ $('.pair').innerHTML=[[item<3?'허용':'5단계',before,desc,(item<3?'before-':'old-')+key],[item<3?'제한':'6단계',after,note,(item<3?'after-':'color-')+key]].map(([stage,title,body,file])=>`<figure><figcaption><h2>${stage} · ${title}</h2><p>${body}</p></figcaption><button aria-label="${name} ${stage} 크게 보기"><img src="screens/${file}-${width}.png" alt="${name} ${stage} · ${title}"></button></figure>`).join('')
+ $('#run').href='../../우슬초 통합 플랫폼.html#'+route
+ $('#run').textContent=item<3?'접근 권한 설정하기':'통합 화면에서 보기'
+ $('#explain').textContent=(item<3?'동일한 가상 계정으로 권한만 바꿔 본 화면입니다. ':'5단계와 6단계의 첫 화면입니다. ')+`Chrome 너비 ${width}px · 그림을 눌러 확대하세요.`
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ if(b.dataset.i){item=Number(b.dataset.i);show()}
+ if(b.dataset.w){width=Number(b.dataset.w);show()}
+ if(b.closest('figure')){
+  const img=b.querySelector('img')
+  $('#larger').replaceChildren(img.cloneNode(true));$('#zoom').textContent=img.alt
+  $('dialog').showModal();$('dialog').scrollTop=0
+ }
+ if(b.closest('dialog'))$('dialog').close()
+})
+show()
+</script>
+</body>
+</html>
