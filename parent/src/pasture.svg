@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 260" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" fill="none">
+ <defs>
+  <g id="family-lamb" stroke-linejoin="round" stroke-linecap="round"><!-- sheep --></g>
+  <g id="little-flower">
+   <path d="M1 0Q-3 12 0 31" stroke="#8fa35f" stroke-width="2.6" stroke-linecap="round"/>
+   <path d="M0 22Q-4 11 -13 12Q-10 21 0 22M0 27Q6 14 14 17Q11 24 0 27" fill="#a2b86e"/>
+   <path d="M1 0C-6 -10 -12 -3 -8 1C-14 6 -7 13 -2 9C0 16 7 11 6 7C13 9 14 0 7 0C7 -8 -1 -7 1 0" fill="currentColor"/>
+   <circle cx="1" cy="4" r="2.5" fill="white"/>
+  </g>
+  <path id="leaves" d="M0 0Q-8 -17 -16 -13Q-14 -6 -3 0Q-9 -24 -3 -25Q2 -25 2 -4Q6 -19 17 -16Q13 -6 5 0Z" fill="#a2ba6c"/>
+  <path id="cloud" d="M-54 0Q-56 -16 -33 -16C-30 -36 -5 -47 9 -24Q29 -30 33 -12Q52 -15 52 0Z" fill="#fff"/>
+ </defs>
+ <circle cx="388" cy="61" r="31" fill="#f5d477"/>
+ <g stroke="#f1cc71" stroke-width="3" stroke-linecap="round"><path d="M388 11v9M344 36l8 5M426 39l8 -5M412 23l5 -7M361 17l6 8M429 61h9M339 61h9"/></g>
+ <use href="#cloud" transform="translate(173 75) scale(.84)"/><use href="#cloud" transform="translate(480 91) scale(.61)"/>
+ <path stroke="#acbacc" stroke-linecap="round" stroke-width="2.5" d="M246 49q7 -1 12 6q4 -9 11 -9M216 60q6 0 9 6q4 -8 10 -8"/>
+ <path fill="#e9edce" d="M50 222Q124 131 241 154Q353 177 426 128Q490 90 570 118V260H0Z"/>
+ <g stroke="#d9b68b" fill="#f6e3c3" stroke-width="2.4" stroke-linejoin="round">
+  <path d="M429 159l141 -25v9l-141 26Zm0 22l141 -25v9l-141 26Z"/>
+  <path d="M469 134l7 -6 7 5 2 72h-14ZM524 122l7 -6 7 5 3 74h-15Z"/>
+ </g>
+ <path fill="#d8e5b0" d="M0 260Q119 170 205 175Q379 184 435 187Q518 183 570 154V260Z"/>
+ <path fill="#e9f0d0" d="M26 260Q170 208 310 208T570 184V260Z"/>
+ <path d="M106 203Q58 198 64 173Q69 156 98 178Q77 137 93 134Q108 131 122 164Q126 132 142 139Q157 146 133 201" fill="#c3d589"/>
+ <path d="M533 206Q503 172 515 168Q526 163 541 184Q529 132 546 132Q561 130 559 179Q568 151 588 146V200" fill="#c3d589"/>
+ <g stroke-linecap="round" stroke="#bdce8a" stroke-width="3"><path d="M111 215Q154 208 244 213T446 210M292 233l31 -2M392 220l21 -2M128 230h14M200 220l16 1"/></g>
+ <use href="#family-lamb" transform="translate(208 41) scale(1.18)"/>
+ <use href="#family-lamb" transform="translate(293 123) scale(-.63 .63)"/>
+ <path d="M231 119c-20 -9 -8 -24 1 -13c7 -13 22 -3 0 13Z" fill="#ed946f"/>
+ <use href="#little-flower" transform="translate(145 178) rotate(-7) scale(1.05)" color="#c1a4c2"/>
+ <use href="#little-flower" transform="translate(116 196) rotate(15) scale(.65)" color="#e99469"/>
+ <use href="#little-flower" transform="translate(477 170) rotate(10) scale(1.18)" color="#f08d6d"/>
+ <use href="#little-flower" transform="translate(503 188) rotate(-6) scale(.8)" color="#e3b34b"/>
+ <use href="#little-flower" transform="translate(549 213) rotate(15)" color="#b69ebe"/>
+ <use href="#little-flower" transform="translate(65 230) rotate(-20) scale(.72)" color="#e3b34b"/>
+ <use href="#leaves" transform="translate(179 240) scale(.85)"/>
+ <use href="#leaves" transform="translate(448 229) scale(.8)"/>
+ <use href="#leaves" transform="translate(279 214) scale(.62)"/>
+ <use href="#leaves" transform="translate(529 203) scale(.53)"/>
+ <use href="#leaves" transform="translate(95 212) scale(.51)"/>
+</svg>
