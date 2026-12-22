@@ -1,0 +1,62 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict')
+const output=process.argv[2]||require('fs').mkdtempSync(require('path').join(require('os').tmpdir(),'hyssop-tabs-'))
+require('fs').mkdirSync(output,{recursive:true})
+const href=require('url').pathToFileURL(require('path').resolve(__dirname,'..','우슬초 통합 플랫폼.html')).href
+;(async()=>{
+ const browser=await chromium.launch({headless:true, channel:'chrome'})
+ try{
+  const c=await browser.newContext({offline:true,viewport:{width:390,height:844},hasTouch:true,isMobile:true})
+  const errors=[]
+  async function open(){
+    const p=await c.newPage()
+    p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(3700)
+    await p.goto(href)
+    p.act=async k=>p.locator('[data-act="'+k+'"]:visible').first().click()
+    p.wait=async key=>p.waitForSelector('main[data-route="'+key+'"]')
+    await p.wait('login')
+    return p
+  }
+  const admin=await open(),join=await open()
+  const image=await join.evaluate(()=>{
+    const img=document.querySelector('.lg-mark img'),el=document.createElement('canvas')
+    el.width=img.naturalWidth;el.height=img.naturalHeight
+    const ctx=el.getContext('2d');ctx.drawImage(img,0,0)
+    return [img.src.slice(0,15),img.naturalWidth,img.naturalHeight,ctx.getImageData(0,0,1,1).data[3],ctx.getImageData(64,57,1,1).data[3]]
+  })
+  console.log('PNG header, width, height, corner and center alpha:',image)
+  assert.equal(image[3],0)
+  await admin.screenshot({path:output+'/demo-selector-390.png'})
+  await admin.act('auth:pick:admin')
+  await admin.click('#login-submit');await admin.wait('A01')
+  await join.act('auth:signup')
+  await join.wait('signup')
+  await join.screenshot({path:output+'/signup-empty-390.png',fullPage:true})
+  await join.locator('[name=join-role][value=T]').check()
+  await join.fill('#join-name','바람개비')
+  await join.fill('#join-id','teachernew')
+  await join.fill('#join-code','newclass2026')
+  await join.fill('#join-confirm','newclass2026')
+  await join.click('#join-submit')
+  await join.wait('joined')
+  await admin.act('am:review:teachernew')
+  await admin.act('am:approve:teachernew')
+  await join.close()
+  const other=await open()
+  await other.fill('#login-id','teachernew')
+  await other.fill('#login-code','newclass2026')
+  await other.click('#login-submit')
+  await other.wait('T01')
+  await other.evaluate(()=>location.hash='T06');await other.wait('T06')
+  await admin.act('am:review:teachernew')
+  await admin.uncheck('[data-grant=T06]')
+  await admin.act('am:save:teachernew')
+  await other.wait('T01')
+  assert.equal(await other.locator('a[href^="#T06"]').count(),0)
+  await admin.act('am:review:teachernew');await admin.act('am:suspend:teachernew')
+  await other.wait('login')
+  await other.reload();await other.wait('login')
+  await admin.reload();await admin.wait('A01')
+  assert.deepEqual(errors,[])
+  console.log('two tabs: new request, approval, reopen, permission change, suspension, reload OK')
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})
