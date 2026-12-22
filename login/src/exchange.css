@@ -1,0 +1,33 @@
+.ex-inbox,.ex-history,.ex-gallery{min-width:0}
+.ex-history .hy-item,.ex-inbox .hy-item,.fm-contact .hy-item{white-space:normal;overflow-wrap:anywhere}
+.ex-history .hy-item>span:nth-child(2),.ex-inbox .hy-item>span:nth-child(2),.fm-contact .hy-item>span:nth-child(2){flex:1;min-width:0}
+.ex-inbox .hy-item strong,.fm-contact .hy-item strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.ex-inbox .hy-badge,.ex-history .hy-badge,.fm-contact .hy-badge{flex:none;white-space:nowrap}
+.ex-message{padding:15px 17px;line-height:1.7;background:var(--hy-panel);border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.hy-dialog.ex-dialog{width:min(528px,100% - 28px);max-height:calc(100dvh - 34px);overflow:hidden}
+.hy-dialog.ex-dialog[open]{display:flex;flex-direction:column}
+.ex-dialog .dialog-body{min-height:0;overflow:auto;padding:5px 6px}
+.ex-dialog .dialog-actions{flex:none;margin-top:15px;gap:9px}
+.ex-dialog .dialog-head{flex:none;margin-bottom:10px}
+.ex-targets{min-inline-size:0;border:none;display:grid}
+.ex-targets legend{font-weight:650;margin-bottom:5px}
+.ex-targets label{border-bottom:1px solid var(--hy-line);min-height:48px}
+.ex-art{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:20px}
+.ex-art button{display:grid;gap:5px;text-align:left;min-width:0}
+.ex-art button:hover strong{color:var(--hy-primary);text-decoration:underline;text-underline-offset:4px}
+.ex-art button>span{display:grid;place-items:center;aspect-ratio:1.64/1;width:100%;min-height:0;overflow:hidden;border:1px solid var(--hy-line);border-radius:8px;margin-bottom:5px}
+.ex-art :is(img,svg){width:100%;height:100%;object-fit:contain;max-height:168px}
+.family .ex-gallery{margin-bottom:24px}
+.pp-root .ex-history .hy-item i{display:none}
+.pp-root .ex-history .hy-item{gap:6px}
+.pp-root .ex-history .hy-item .hy-icon:last-child{display:none}
+.pp-root .ex-history .hy-item strong{font-size:1rem;overflow-wrap:anywhere}
+.ex-dialog .hy-input{font-size:1rem}
+@media(max-width:600px){
+ .ex-inbox .hy-item>.tile,.fm-contact .hy-item>.tile{display:none}
+ .fm-contact .hy-item,.ex-inbox .hy-item{gap:6px}
+ .ex-art{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+ .ex-art button:only-child{grid-column:1/-1}
+ .ex-art button strong{font-size:.95rem}
+ .ex-dialog .dialog-actions .hy-btn{flex:1;padding-inline:10px}
+}
