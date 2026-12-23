@@ -1,6 +1,7 @@
 // Exercise the standalone student file and the in-document teacher preview offline.
 const {chromium}=require('playwright'),path=require('node:path'),fs=require('node:fs')
 const {pathToFileURL}=require('node:url'),assert=require('node:assert/strict')
+const musicLabel='찬송가, 나그네노래, 아해노래 듣기'
 const root=path.resolve(__dirname,'..')
 const out=process.argv[2]||fs.mkdtempSync(path.join(require('node:os').tmpdir(),'hyssop-qa-s-'))
 const file=role=>pathToFileURL(path.join(root,`우슬초 ${role} 공간.html`)).href
@@ -65,7 +66,9 @@ const file=role=>pathToFileURL(path.join(root,`우슬초 ${role} 공간.html`)).
   await click('.sd-actions [data-act="sd:jump:S02"]');await wait('S02');await click('.sd-brand a');await wait('S01')
   await jump('S06');assert(await p.isVisible('.sa-empty'));await act('art:start');await wait('S04')
   await act('sd:menu');await snap('menu');assert.equal(await p.locator('.sd-menu button').count(),6)
+  assert.equal((await p.textContent('.sd-menu [data-act="sd:jump:S05"]')).trim(),musicLabel)
   await click('.sd-menu [data-act="sd:jump:S02"]');await wait('S02');await snap('options')
+  assert.equal(await p.textContent('[data-act="sd:start:music"] strong'),musicLabel)
   await act('sd:start:pick');await wait('S03');await snap('pick')
   await read('shepherd')
   await act('sd:pick:shepherd');await snap('picked')
@@ -100,6 +103,8 @@ const file=role=>pathToFileURL(path.join(root,`우슬초 ${role} 공간.html`)).
   await act('art:filter:trace');assert.equal(await p.locator('.sa-work').count(),1)
   await click('.sa-work');await p.waitForSelector('.sa-preview img');await act('art:close')
   await act('sd:menu');await act('sd:jump:S05');await wait('S05');await snap('list')
+  assert.equal(await p.textContent('.sm-media h1'),musicLabel)
+  assert((await p.getAttribute('[data-act="sm:open:music"]','aria-label')).includes(musicLabel))
   await act('sm:open:video');await snap('video')
   assert((await audio())[0])
   if(w===320)assert.equal(await p.getAttribute('#smMotion','aria-pressed'),'true')

@@ -47,16 +47,16 @@ const studentMedia=(()=>{
    <ellipse cx="348" cy="166" rx="24" ry="17" transform="rotate(-18 348 166)"/>
   </g>
  </svg>`
- const card=kind=>`<button class="sm-choice" type="button" aria-label="${title(kind)}, ${kind==='video'?'영상 보기':'음악 듣기'}" data-act="sm:open:${kind}">
+ const card=kind=>`<button class="sm-choice" type="button" aria-label="${title(kind)}, ${kind==='video'?'영상 보기':studentActivities.music}" data-act="sm:open:${kind}">
    <span class="sm-picture">${kind==='video'?scene():musicArt()}</span>
-   <span class="sm-choice-copy"><strong>${title(kind)}</strong><span>${kind==='video'?'영상 보기 · 0:05':'음악 듣기 · 0:24'}</span></span>
+   <span class="sm-choice-copy"><strong>${title(kind)}</strong><span>${kind==='video'?'영상 보기 · 0:05':studentActivities.music+' · 0:24'}</span></span>
    <span class="sm-next" aria-hidden="true">›</span></button>`
  const control=(label,action,classes='',state='')=>`<button class="sm-control ${classes}" type="button" data-act="sm:${action}" ${state}>${label}</button>`
  function view(){
   if(!allowed(selected)){leave();selected=''}
   if(!selected){
    const choices=['video','music'].filter(allowed)
-   return `<section class="sm-media"><h1>말씀 영상과 음악</h1>${choices.length?`<div class="sm-choices">${choices.map(card).join('')}</div>`:
+   return `<section class="sm-media"><h1>${PAGES.S05}</h1>${choices.length?`<div class="sm-choices">${choices.map(card).join('')}</div>`:
    `<p>오늘 준비된 영상과 음악이 없어요.</p>${control('오늘 말씀 보기','word','sm-primary')}`}</section>`
   }
   const isVideo=selected==='video'

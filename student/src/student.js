@@ -11,7 +11,7 @@ const studentWord=()=>studentPlan().word
 const studentAllows=kind=>studentOnly?studentPlan()[kind]===true:access.activity(kind)
 const studentOnly=ENTRY==='S01'
 const isStudent=()=>studentIds.includes(route)
-const studentActivities={pick:'그림 고르기',color:'양 그림 색칠하기',trace:'글자 따라 쓰기',video:'말씀 영상',music:'음악 듣기'}
+const studentActivities={pick:'그림 고르기',color:'양 그림 색칠하기',trace:'글자 따라 쓰기',video:'말씀 영상',music:PAGES.S05}
 const pickQuestions=[
  {q:'양을 돌보는 사람은 누구일까요?',clip:'shepherd',choices:['shepherd','sheep','leaf']},
  {q:'양을 찾아볼까요?',clip:'sheep',choices:['sheep','leaf','shepherd']},

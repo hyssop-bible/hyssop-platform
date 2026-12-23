@@ -21,7 +21,7 @@
 | [디지털 활동](../../우슬초%20학생%20공간.html#S02) | 선택 가능한 활동만 그림과 함께 보기 | [보기](screens/after-options-1440.png) | [보기](screens/after-options-390.png) |
 | [그림 고르기](../../우슬초%20학생%20공간.html#S03) | 두 장 또는 세 장 중 하나 고르기 | [두 장](screens/after-pick-1440.png) · [세 장](screens/after-three-1440.png) | [두 장](screens/after-pick-390.png) · [세 장](screens/after-three-390.png) |
 | [색칠과 따라 쓰기](../../우슬초%20학생%20공간.html#S04) | 손가락이나 마우스로 그리기, 버튼으로 색 입히기, 한 단계 되돌리기 | [색칠](screens/after-color-1440.png) · [글자](screens/after-trace-1440.png) | [색칠](screens/after-color-390.png) · [글자](screens/after-trace-390.png) |
-| [말씀 영상과 음악](../../우슬초%20학생%20공간.html#S05) | 재생·멈춤·반복, 자막, 음량과 움직임 조절 | [영상](screens/after-video-1440.png) · [음악](screens/after-music-1440.png) | [영상](screens/after-video-390.png) · [음악](screens/after-music-390.png) |
+| [찬송가, 나그네노래, 아해노래 듣기](../../우슬초%20학생%20공간.html#S05) | 재생·멈춤·반복, 자막, 음량과 움직임 조절 | [영상](screens/after-video-1440.png) · [음악](screens/after-music-1440.png) | [영상](screens/after-video-390.png) · [음악](screens/after-music-390.png) |
 | [내 작품](../../우슬초%20학생%20공간.html#S06) | 날짜와 활동별 모아 보기, 확대, 다시 시작하기 | [보기](screens/after-gallery-1440.png) | [보기](screens/after-gallery-390.png) |
 
 본문은 [대한성서공회 개역한글 요한복음 10장 11절](https://www.bskorea.or.kr/bible/korbibReadpage.php?book=jhn&chap=10&version=HAN)을 사용했습니다. 학생 홈은 앞부분과 한 절 전체를 구분합니다. 말씀 영상은 기존 가정 복습용 음성에 삽화와 자막을 맞춘 약 5초 분량의 장면입니다. 첫 구절 다음의 설명은 수업용으로 풀어 쓴 문장입니다. 음성은 합성 음성이고, 연주곡은 [생성 코드](../../student/make_music.py)로 만든 24초 예시입니다.
