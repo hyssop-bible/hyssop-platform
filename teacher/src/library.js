@@ -38,7 +38,7 @@ function libraryLanding(){
  return `<div class="stack"><div class="cols">${sessions.slice(0,2).map((s,i)=>panel(s.name,`<p class="details">${fmt(s.day,true)} · ${s.team} 성경수업</p><p>${i===0?'교안 · 대본 · 그림 카드 · 활동지':'교안 · 그림 카드 · 수업 후기'}</p><div>${btn('회차 자료 열기','bundle:'+i,'secondary','FolderOpen')}</div>`,badge('success',s.theme))).join('')}</div>${panel('최근 자료',recentList(4),more('T01-4'))}</div>`
 }
 function searchPage(id){
- const options=[['year','연도',['2026','2025']],['team','팀',['1팀','2팀','공동']],['activity','수업 유형',['성경수업','활동수업']],['type','자료 종류',[...new Set(files.map(f=>f.type))]],['source','보관 위치',['개인 PC','텔레그램','Google Drive']]]
+ const options=[['year','연도',['2026','2025']],['team','팀',['1팀','2팀','공동']],['activity','수업 유형',['성경수업','활동수업','행사']],['type','자료 종류',[...new Set(files.map(f=>f.type))]],['source','보관 위치',['개인 PC','텔레그램','Google Drive']]]
  return `<div class="stack"><div class="hy-stack">
  <label class="hy-search">${icon('Search',20)}<input class="hy-input" id="archiveQuery" type="search" placeholder="수업 이름, 날짜, 주제, 자료 이름으로 검색" aria-label="자료 통합 검색" value="${esc(filters.q)}"></label>
  <div class="filter-row">${options.map(([key,title,list])=>select('f-'+key,title,[['',title],...list],filters[key]).replace('<select',`<select data-filter="${key}"`)).join('')}</div></div>
@@ -77,7 +77,7 @@ document.addEventListener('change',e=>{
   $('#mediaPicks').textContent=candidateText()
  }
 })
-const reviews=[['다시 만나는 기쁨',1,files[8].body],['겨울 정원 이야기',2,'겨울에도 초록빛을 간직한 나무를 떠올리며 종이로 잎사귀를 만들어 볼 예정입니다.'],['작은 씨앗에 담긴 이야기',3,'한 알의 씨앗이 자라는 순서를 살펴보고, 그림을 순서대로 놓아 보았습니다.']]
+const reviews=[['다시 만나는 기쁨',1,files[8].body],[christmasEvent.name+' 후기',2,'모임을 마친 뒤 음악회와 방문 이야기를 남길 예정입니다.'],['작은 씨앗에 담긴 이야기',3,'한 알의 씨앗이 자라는 순서를 살펴보고, 그림을 순서대로 놓아 보았습니다.']]
 function reviewList(){
  return panel('수업 후기',`${tabs(['전체','2026','2025'].map(y=>['reviewYear:'+y,y]),'reviewYear:'+reviewYear,'후기 연도')}<div class="hy-list">${reviews.map(([name,i],n)=>{
   if(!n&&!access.file(8))return ''

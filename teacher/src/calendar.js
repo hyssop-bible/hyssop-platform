@@ -8,7 +8,7 @@ const agenda=[
  [lessonDay,'2팀 말씀 나눔','오후 2시','모둠 교실','2팀','수업','other'],
  ['2026-12-16','12월 교사 회의','오후 8시','회의실','1팀','회의','T05-2'],
  ['2026-12-23','다음 수업 의논','오후 8시','회의실','1팀','회의','T03-6'],
- [christmasEvent.day,christmasEvent.name,christmasEvent.time,christmasEvent.place,'공동','행사','garden'],
+ [christmasEvent.day,christmasEvent.name,christmasEvent.time,'','공동','행사','garden'],
  ['2027-01-06','1월 수업 준비 회의','오후 8시','회의실','1팀','회의','T03-6']
 ]
 function events(){
@@ -26,14 +26,15 @@ function openDay(day){
 }
 function calendar(id){
  if(id==='T02-3'){
+  const choices=tabs(['수양회 첫째 날','수양회 둘째 날',christmasEvent.name].map((name,i)=>['camp:'+i,name]),'camp:'+camp,'행사 선택')
+  if(camp===2)return `<div class="stack">${choices}${panel(christmasEvent.name,christmasSchedule()+fileRow(5,true))}</div>`
   const program=[
    ['하계 수양회 첫째 날','8월 1일 토요일','말씀과 찬양','이야기 그림 카드','색연필, 그림 카드','모둠 진행'],
-   ['하계 수양회 둘째 날','8월 2일 일요일','함께 복습하기','그림 퀴즈','문제판, 스티커','복습 준비'],
-   [christmasEvent.name,fmt(christmasEvent.day)+'요일','겨울 정원 만들기','작품 이야기 나누기','색종이, 가위, 색연필','재료 준비']
+   ['하계 수양회 둘째 날','8월 2일 일요일','함께 복습하기','그림 퀴즈','문제판, 스티커','복습 준비']
   ][camp]
-  return `<div class="stack">${tabs(['수양회 첫째 날','수양회 둘째 날',christmasEvent.name].map((name,i)=>['camp:'+i,name]),'camp:'+camp,'행사 선택')}
-  <div class="cols">${panel(program[0],`<p class="details">${program[1]} · ${camp<2?'수양관':christmasEvent.place}</p><div class="hy-stack">${[2,3].map((n,i)=>`<div class="hy-row">${badge('success',camp<2?['10:00','11:00'][i]:['14:00','15:00'][i])}${program[n]}</div>`).join('')}</div>`)}
-  ${panel('교사 준비',`<p>담당　${program[5]}</p><p>준비물　${program[4]}</p>${camp===2?fileRow(5):btn('진행안 보기','campPlan','secondary','FileText')}`)}</div></div>`
+  return `<div class="stack">${choices}
+  <div class="cols">${panel(program[0],`<p class="details">${program[1]} · 수양관</p><div class="hy-stack">${[2,3].map((n,i)=>`<div class="hy-row">${badge('success',['10:00','11:00'][i])}${program[n]}</div>`).join('')}</div>`)}
+  ${panel('교사 준비',`<p>담당　${program[5]}</p><p>준비물　${program[4]}</p>${btn('진행안 보기','campPlan','secondary','FileText')}`)}</div></div>`
  }
  const group=id==='T02-2',filter=group?team:'전체'
  const ev=events().filter(e=>(filter==='전체'||e.team===filter||e.team==='공동')&&(!group||!mine||e.mine))
@@ -47,7 +48,7 @@ function calendar(id){
   return `<button data-act="date:${d}" aria-label="${m}월 ${n}일 일정 ${items.length}건" aria-pressed="${date===d}" class="${d===today?'today':''}"><b>${n}</b><div>${items.slice(0,3).map(t=>`<span class="cal-event ${t.tone}">${t.kind}</span>`).join('')}</div></button>`
  }).join('')
  const monthly=ev.filter(e=>e.day.startsWith(month))
- const program=dayEvents.map(e=>row('event:'+e.action,e.name,e.time+' · '+e.place+' · '+e.team,e.kind==='회의'?'MessageCircle':e.kind==='수업'?'BookOpen':'CalendarCheck')).join('')
+ const program=dayEvents.map(e=>row('event:'+e.action,e.name,[e.time,e.place,e.team].filter(Boolean).join(' · '),e.kind==='회의'?'MessageCircle':e.kind==='수업'?'BookOpen':'CalendarCheck')).join('')
  return `<div class="stack">
  ${group?`<div class="hy-split">${tabs(['전체','1팀','2팀','공동'].map(t=>['team:'+t,t]),'team:'+team,'팀 선택')}<label class="hy-choice"><input type="checkbox" id="mine" ${mine?'checked':''}>내 담당 일정만</label></div>`:''}
  <div class="layout">

@@ -1,5 +1,14 @@
 /* Shared hierarchy and controls. Keep the pasture illustration as a single focal point. */
 body:not(.is-student){--hy-muted:#586352;--hy-control-line:#788572;--hy-focus:#245b83}
+.event-program{max-width:680px;line-height:1.55}
+.event-program>p{font-size:15px;color:var(--hy-muted);margin:0 0 12px}
+.event-program dl{margin:0;font-size:16px}
+.event-program dl>div{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--hy-line)}
+.event-program dt{color:var(--hy-primary);font-size:.94em;white-space:nowrap;font-weight:650;font-variant-numeric:tabular-nums}
+.event-program dd{margin:0;word-break:keep-all}
+.cb-entry .event-program{margin-top:22px}
+.fm-letter .event-program{margin:0 0 20px}
+@media(max-width:480px){.event-program dl>div{gap:6px;grid-template-columns:5.85em minmax(0,1fr)}}
 .home .hero{border-radius:12px}
 .home .hero-art{mask-image:none}
 .home .hero h1{letter-spacing:-.038em}

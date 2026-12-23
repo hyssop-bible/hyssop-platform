@@ -4,7 +4,7 @@ const board=(()=>{
  const labels=['전체','공지','이야기','질문']
  const samples=[
   {uid:'winter',kind:'공지',by:'우슬초 교사팀',title:christmasNotice,at:'2026-12-08T09:00:00+09:00',
-   body:eventWhen(christmasEvent)+'에 '+christmasEvent.place+'에서 만나요.\n\n색종이로 나뭇잎을 접어 함께 겨울 정원을 꾸밉니다. 평소 쓰기 편한 색연필과 어린이용 가위를 가져와 주세요. 교실에도 여분을 준비해 둘게요.'},
+   body:christmasText},
   {uid:'lamb',kind:'질문',by:'학부모 A',title:'집에서도 양 찾기 놀이를 해 보고 싶어요',at:'2026-12-07T17:30:00+09:00',
    body:'이번 주 말씀을 집에서도 함께 나눠 보고 싶습니다. 양 인형이 없을 때는 어떤 걸로 놀이하면 좋을까요?'},
   {uid:'answer',parent:'lamb',by:'우슬초 선생님',body:'종이에 양을 그려 책이나 쿠션 뒤에 살짝 숨겨 보세요. 찾은 곳을 손으로 가리키거나 함께 꺼내 봐도 좋아요.',at:'2026-12-07T18:40:00+09:00'},
@@ -113,7 +113,7 @@ const board=(()=>{
   return `<div class="cb cb-detail">${back}
    <article class="cb-entry"><div class="hy-split">${tone(post.kind)}${actions(post)}</div>
     <h1>${esc(post.title)}</h1><div class="cb-meta"><b>${byline(post)}</b>${date(post)}</div>
-    <p>${esc(post.body)}</p></article>
+    ${post.uid==='winter'?christmasSchedule():`<p>${esc(post.body)}</p>`}</article>
    <section class="cb-replies" aria-live="polite">${replies(items,post)}</section>
    ${author()?`<div class="cb-editor">${field('댓글 쓰기','<textarea class="hy-input" id="cb-reply" maxlength="800" rows="3" placeholder="글에 대한 생각이나 답변을 남겨 주세요."></textarea>')}
     <div class="hy-split">${privacy()}${btn('댓글 등록','board:reply')}</div></div>`:hint('교사나 부모님 계정으로 로그인하면 댓글을 남길 수 있어요.')}

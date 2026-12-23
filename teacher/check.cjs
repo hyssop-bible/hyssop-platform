@@ -77,6 +77,8 @@ await top('T01');await act('notifications');await act('notice:0');await has('dia
 await act('date:2026-12-19');await has('main','이날은 예정된 일정이 없어요')
 await act('date:2026-12-25');await has('[data-act="event:garden"]','크리스마스 특별모임')
 await act('event:garden');await page('T02-3');await has('main','12월 25일 금요일')
+assert.deepEqual(await p.locator('.event-program dt').allTextContents(),['12:00–13:00','13:30','14:00','15:20','15:40','16:04','16:30'])
+assert.deepEqual(await p.locator('.event-program dd').allTextContents(),['부림 연습','대강당 리허설','음악회 시작 (우슬초 자리)','유도장','무대 뒤편 (입장 직전)','무대 입장','규례 할머님 방문'])
 await tab('T02-2');await act('date:2026-12-09');await act('team:2팀');await p.click('#mine');await has('main','예정된 일정이 없어요')
 await viewport(390);await act('menu');await p.click('dialog [href="#T07"]');await page('T07');await p.click('#mobile [href="#T01"]');await page('T01');await snap('mobile')
 await p.reload();await page('T01');await has('.checklist','1 / 4')
