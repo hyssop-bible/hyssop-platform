@@ -1,11 +1,11 @@
 const noticeAllowed=n=>n.file==null||access.file(n.file)
 const taskAllowed=t=>t.file==null?access.allowed('T07'):access.file(t.file)
 function homeHero(){
- return `<section class="hero">
- <div class="hero-art">${MEADOW}</div>
+ return `<section class="hero${isTeamTwo?' team-two-hero':''}">
+ <div class="hero-art">${isTeamTwo?teamTwoArt:MEADOW}</div>
  <div class="hero-content">
- <div class="hero-time"><b>D-4</b>12월 12일 (토) 오후 2시 <i></i> 1팀 성경수업</div>
- <h1>${route==='T01'&&access.allowed('T03')?'<a href="#T01-2" title="이번 수업 자세히 보기">'+currentLessonName+'</a>':currentLessonName}</h1><p>요한복음 10장 11절 <span>·</span> 하나님의 사랑</p>
+ <div class="hero-time"><b>D-4</b>12월 12일 (토) 오후 2시 <i></i> ${teamName} 성경수업</div>
+ <h1>${route==='T01'&&access.allowed('T03')?'<a href="#T01-2" title="이번 수업 자세히 보기">'+currentLessonName+'</a>':currentLessonName}</h1><p>${lessonRef} <span>·</span> ${lessonTheme}</p>
  <a class="hy-btn" href="#T03">수업 준비하기 ${icon('ArrowRight',17)}</a>
  </div></section>`
 }
@@ -31,8 +31,8 @@ function home(id){
  const dateLinks=events().filter(e=>e.day>=today&&e.kind!=='마감'&&e.mine).slice(0,3)
  const upcoming=`<div class="hy-list">${dateLinks.map(e=>`<button class="upcoming" data-act="day:${e.day}"><span class="datebox ${e.tone}"><b>${+e.day.slice(-2)}</b>${week[dayOf(e.day)]}요일</span><span><strong>${esc(e.name)}</strong><small>${esc([e.time,e.place].filter(Boolean).join('　·　'))}</small></span>${icon('ChevronRight',17)}</button>`).join('')}</div>`
  switch(id){
- case 'T01-1':return panel('전체 및 1팀 공지',noticeList(),txt('readAll','모두 읽음 표시'))
- case 'T01-2':return `<div class="stack">${homeHero()}${panel('이번 수업의 목표','<p>목자가 양을 끝까지 돌보는 모습을 통해 하나님의 사랑을 알아봅니다.</p>',more('T03-2','전체수업'))}${taskPanel()}</div>`
+ case 'T01-1':return panel('전체 및 '+teamName+' 공지',noticeList(),txt('readAll','모두 읽음 표시'))
+ case 'T01-2':return `<div class="stack">${homeHero()}${panel('이번 수업의 목표','<p>'+lessonGoal+'</p>',more('T03-2','전체수업'))}${taskPanel()}</div>`
  case 'T01-3':return `<div class="stack">${taskPanel()}${hint('할 일 이름을 누르면 담당과 기한, 관련 자료를 볼 수 있습니다.')}<div>${link('T03','수업 관리로 이동','secondary','BookOpen')}</div></div>`
  case 'T01-4':return panel('최근 열어 본 순서',recentList(),more('T06','자료 보관함'))
  default:{

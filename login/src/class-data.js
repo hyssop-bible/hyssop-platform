@@ -13,7 +13,7 @@ const classData=(()=>{
     .filter(m=>memberAdmin.enabled(role,m.key)).map(m=>({...m,name:m.name||m.label}))
  }
  const teachers=()=>access.contact(familyKey())&&access.allowed('T07-2')?accounts('T').filter(m=>!m.hidden?.includes('T07')):[]
- const audience=scope=>({'가상 가정 A':['A'],'가상 가정 B':['B'],'1팀 가상 가정 전체':['A','B']})[scope]||[]
+ const audience=scope=>({'가상 가정 A':['A'],'가상 가정 B':['B'],[teamName+' 가상 가정 전체']:['A','B']})[scope]||[]
  const parents=scope=>accounts('P').filter(m=>audience(scope).includes(m.key)&&access.contact(m.key))
  const stamp=()=>Date.now()
  const uuid=()=>crypto.randomUUID().replaceAll('-','')

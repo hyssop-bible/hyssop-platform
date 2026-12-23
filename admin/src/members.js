@@ -2,15 +2,15 @@ const memberAdmin = (() => {
   const sampleDay = '2026-12-08';
   const roles = { T:'교사', P:'보호자', S:'학생' };
   const members = [
-    { id:'TA', role:'T', key:'A', name:'교사 A', team:'1팀', status:'active', evidence:'1팀 교사 명단 및 운영 담당자 확인', checked:'2026-12-01' },
-    { id:'TB', role:'T', key:'B', name:'교사 B', team:'1팀', status:'active', evidence:'1팀 교사 명단 및 운영 담당자 확인', checked:'2026-12-01' },
-    { id:'TC', role:'T', key:'C', name:'교사 C', team:'1팀', status:'active', evidence:'1팀 교사 명단 및 운영 담당자 확인', checked:'2026-12-01' },
-    { id:'TD', role:'T', key:'D', name:'교사 D', team:'2팀', status:'pending', evidence:'2팀 교사 등록 신청 · 소속 확인 대기', requested:'2026-12-07' },
+    { id:'TA', role:'T', key:'A', name:'교사 A', team:teamName, status:'active', evidence:teamName+' 교사 명단 및 운영 담당자 확인', checked:'2026-12-01' },
+    { id:'TB', role:'T', key:'B', name:'교사 B', team:teamName, status:'active', evidence:teamName+' 교사 명단 및 운영 담당자 확인', checked:'2026-12-01' },
+    { id:'TC', role:'T', key:'C', name:'교사 C', team:teamName, status:'active', evidence:teamName+' 교사 명단 및 운영 담당자 확인', checked:'2026-12-01' },
+    { id:'TD', role:'T', key:'D', name:'교사 D', team:teamName, status:'pending', evidence:teamName+' 교사 등록 신청 · 소속 확인 대기', requested:'2026-12-07' },
     { id:'PA', role:'P', key:'A', name:'가상 가정 A', child:'A', verified:true, status:'active', evidence:'학생–보호자 연결 및 담당 교사 확인', checked:'2026-12-01' },
     { id:'PB', role:'P', key:'B', name:'가상 가정 B', child:'B', verified:true, status:'active', evidence:'학생–보호자 연결 및 담당 교사 확인', checked:'2026-12-01' },
     { id:'PC', role:'P', key:'C', name:'가상 가정 C', child:'', verified:false, status:'pending', evidence:'보호자 등록 신청 · 학생과의 관계 확인 대기', requested:'2026-12-08' },
-    { id:'SA', role:'S', key:'A', name:'가상 학생 A', team:'1팀', status:'active', evidence:'1팀 학생 등록 및 교사 확인', checked:'2026-12-01' },
-    { id:'SB', role:'S', key:'B', name:'가상 학생 B', team:'1팀', status:'active', evidence:'1팀 학생 등록 및 교사 확인', checked:'2026-12-01' }
+    { id:'SA', role:'S', key:'A', name:'가상 학생 A', team:teamName, status:'active', evidence:teamName+' 학생 등록 및 교사 확인', checked:'2026-12-01' },
+    { id:'SB', role:'S', key:'B', name:'가상 학생 B', team:teamName, status:'active', evidence:teamName+' 학생 등록 및 교사 확인', checked:'2026-12-01' }
   ];
   const assignments = [
     { key:'A', teacher:'A', contact:'A', applied:'2026-12-01', scheduled:null },
@@ -39,7 +39,7 @@ const memberAdmin = (() => {
   const roleOptions = [['all','전체 역할'],...Object.entries(roles)];
   const stateOptions = () => [['all','전체 상태'],...Object.entries(statusLabels).filter(([key])=>integrated||key!=='rejected')];
   const status = m=>m.status==='active' ? '<span class="am-status active">활성</span>' : badge(m.status==='pending'?'notice':'error',statusLabels[m.status]);
-  const profileName = m=>m.role==='T'?'1팀 교사 예시':`${m.role==='P'?'가상 가정':'가상 학생'} ${m.key}`;
+  const profileName = m=>m.role==='T'?teamName+' 교사 예시':`${m.role==='P'?'가상 가정':'가상 학생'} ${m.key}`;
   const registeredScope = m=>m.status==='pending'||m.status==='rejected'?'프로필 연결 전':profileName(m);
   const displayScope = m=>{
     if(m.role==='T')return `${m.team} · ${assignments.filter(a=>a.teacher===m.key).length}명 담당`;
@@ -94,9 +94,14 @@ const memberAdmin = (() => {
   }
   function teamOverview(){
     return `<section class="am-team"><div class="am-section-head"><h2>팀 구성</h2></div>${['1팀','2팀'].map(team=>{
-      const teachers=members.filter(m=>m.role==='T'&&m.team===team&&m.status==='active');
-      const waiting=members.filter(m=>m.role==='T'&&m.team===team&&m.status==='pending').length;
-      const studentCount=members.filter(m=>m.role==='S'&&m.team===team&&enabled('S',m.key)).length;
+      const others=integrated&&team!==teamName?localDemo.otherMembers():null;
+      const roster=team===teamName?members:members.map(m=>{
+        const saved=Array.isArray(others)?others.find(s=>s.id===m.id):null;
+        return {...m,team,status:saved?.status||(m.requested?'pending':'active')};
+      });
+      const teachers=roster.filter(m=>m.role==='T'&&m.team===team&&m.status==='active');
+      const waiting=roster.filter(m=>m.role==='T'&&m.team===team&&m.status==='pending').length;
+      const studentCount=roster.filter(m=>m.role==='S'&&m.team===team&&m.status==='active').length;
       return `<article class="am-team-row"><div class="hy-split"><h3>${team}</h3><span class="am-muted">학생 ${studentCount}명</span></div><strong>활성 교사 ${teachers.length}명</strong><p>${teachers.map(m=>m.name).join(', ')||'등록된 교사가 없습니다.'}</p>${waiting ? `<p class="am-warn">승인 대기 ${waiting}명</p>`:''}</article>`;
     }).join('')}${link('A01','회원과 교사 확인','quiet','ChevronRight')}</section>`;
   }
@@ -108,7 +113,7 @@ const memberAdmin = (() => {
   function assignmentTable(){
     const exceptions=assignments.filter(a=>!enabled('T',a.teacher)||!enabled('T',a.contact));
     const scheduled=assignments.filter(a=>a.scheduled);
-    return `<section class="am-assignment"><div class="am-section-head"><h2>담당 배정</h2></div><div class="am-assignment-status"><span>재배정 필요 <strong>${exceptions.length}명</strong></span><span>변경 예정 <strong>${scheduled.length}건</strong></span></div><table class="am-table am-assignment-table"><thead><tr><th scope="col">학생</th><th scope="col">주담당 교사</th><th scope="col">가정 연락</th><th scope="col"><span class="am-sr">담당 관리</span></th></tr></thead><tbody>${assignments.map(a=>`<tr><th scope="row">가상 학생 ${a.key}<span class="am-sub">${enabled('S',a.key)?'1팀':'학생 계정 비활성'}</span></th><td data-label="주담당 교사">${teacherStatus(a.teacher)}</td><td data-label="가정 연락">${teacherStatus(a.contact)}</td><td>${btn('배정 변경',`am:assignment:${a.key}`,'secondary')}</td></tr>`).join('')}</tbody></table>
+    return `<section class="am-assignment"><div class="am-section-head"><h2>담당 배정</h2></div><div class="am-assignment-status"><span>재배정 필요 <strong>${exceptions.length}명</strong></span><span>변경 예정 <strong>${scheduled.length}건</strong></span></div><table class="am-table am-assignment-table"><thead><tr><th scope="col">학생</th><th scope="col">주담당 교사</th><th scope="col">가정 연락</th><th scope="col"><span class="am-sr">담당 관리</span></th></tr></thead><tbody>${assignments.map(a=>`<tr><th scope="row">가상 학생 ${a.key}<span class="am-sub">${enabled('S',a.key)?teamName:'학생 계정 비활성'}</span></th><td data-label="주담당 교사">${teacherStatus(a.teacher)}</td><td data-label="가정 연락">${teacherStatus(a.contact)}</td><td>${btn('배정 변경',`am:assignment:${a.key}`,'secondary')}</td></tr>`).join('')}</tbody></table>
       ${scheduled.length?`<div class="am-scheduled"><h3>변경 예정</h3>${scheduled.map(a=>`<div class="am-history-row"><div><strong>가상 학생 ${a.key}</strong><p>${date(a.scheduled.date)} · 주담당 ${teacherName(a.scheduled.teacher)} · 연락 ${teacherName(a.scheduled.contact)}</p></div>${btn('예정 취소',`am:cancelSchedule:${a.key}`,'quiet')}</div>`).join('')}</div>`:''}</section>`;
   }
   function assignmentsView(){

@@ -5,6 +5,21 @@ const practiceUI=(()=>{
   son:{name:'돌아온 아들',ref:'누가복음 15장 20절',explain:'아버지는 멀리서 돌아오는 아들을 보고 달려가 안아 주었어요.',question:'반가운 마음을 어떤 그림으로 표현하고 싶나요?',materials:'작은 인형 한 쌍',steps:'인형을 천천히 가까이 움직여요. “기다렸어”, “반가워”라고 말하며 두 팔을 벌려 반갑게 맞아 보세요.',pictures:['하트','두 손']},
   woods:{name:'가을 숲 꾸미기',ref:'공동 활동수업',explain:'노란 잎, 초록 잎이 모여 우리만의 숲을 만들었어요.',question:'나무에 붙이고 싶은 잎을 골라 볼까요?',materials:'종이와 색연필',steps:'마음에 드는 잎의 색을 골라 그림을 그려요. 함께 그린 잎을 한곳에 모아 숲을 만들어 보세요.',pictures:['노란 잎','초록 잎']}
  }
+ if(isTeamTwo){
+  units.lamb={
+   name:currentLessonName,ref:lessonRef,verse:'말씀이 육신이 되어 우리 가운데 거하시매',
+   explain:'이스라엘 열두 지파 가운데 성막이 있었어요. 예수님은 사람으로 우리 가운데 오셨어요.',
+   question:'어느 그림이 열두 지파 가운데 있던 성막일까요?',materials:'종이, 색연필 또는 스티커',
+   steps:'종이나 그림 카드에 열두 지파를 놓고 가운데에 성막을 붙여 보세요. 말씀이 육신이 되어 우리 가운데 오신 예수님의 이야기를 함께 읽고 원하는 말씀 카드를 골라요.',
+   pictures:['성막','말씀 카드']
+  }
+  units.son={
+   name:previousLessonName,ref:'출애굽기 25장 8절',explain:'하나님은 모세에게 율법을 주셨어요. 이스라엘 백성은 말씀에 따라 성막을 만들었어요.',
+   question:'하나님의 말씀을 함께 기억하며 마음에 드는 그림을 골라 볼까요?',materials:'종이와 색연필',
+   steps:'성막 그림을 보고 색칠해요. 모세가 받은 말씀을 떠올리며 ‘성막’ 또는 ‘말씀’을 쓰거나 손으로 가리켜 보아요.',
+   pictures:['성막','말씀 카드']
+  }
+ }
  function unit(){
   const key=state().practice
   if(key==='linked'&&familyUI.letter().review){
@@ -18,6 +33,10 @@ const practiceUI=(()=>{
  const history={
   A:[['12.08','집에서 편했던 놀이','집에서는 작은 인형을 숨겨 놓았다가 찾는 활동을 함께 해 보았어요.',''],['11.16','가정 복습','그림을 고르는 대신 두 팔을 벌려 인사해도 될까요?','네. 편안한 동작으로 반가운 마음을 표현해 보세요.']],
   B:[['12.07','12월 수업 준비물 문의','이번 수업에 따로 가져갈 준비물이 있을까요?',''],['11.18','수업 이야기','집에서도 인형으로 활동해 볼 수 있나요?','익숙한 인형 한 쌍을 서로 만나게 해 보세요.']]
+ }
+ if(isTeamTwo){
+  history.A=[['12.08','집에서 편했던 놀이','집에서는 그림 카드 중 마음에 드는 한 장을 골라 보았어요.',''],['11.16','가정 복습','성막 그림을 고르고 싶어 하면 색칠도 해 볼까요?','네. 아이가 원하는 색을 골라 한 부분씩 색칠해 보세요.']]
+  history.B=[['12.07','12월 수업 준비물 문의','이번 수업에 따로 가져갈 준비물이 있을까요?',''],['11.18','수업 이야기','집에서도 그림 카드를 골라 볼 수 있나요?','성막 그림과 말씀 카드 중 편하게 선택할 수 있도록 도와주세요.']]
  }
  function open(key){state().practice=key;go('P05')}
  function ask(subject,recipient=''){
@@ -86,11 +105,19 @@ const practiceUI=(()=>{
  }
  function turnPage(){
   const u=unit()
-  dialog('그림 고르기',`<div class="fm-choose"><h2>${esc(u.linked?units.lamb.question:u.question)}</h2><div class="choices">${u.pictures.map((name,i)=>`<button class="fm-symbol" data-act="pr:pick:${i}" aria-pressed="false"><span>${name==='양'?LAMB:icon(({하트:'Heart','두 손':'HeartHandshake'})[name]||'Leaf',84)}</span>${name}</button>`).join('')}</div>
+  dialog('그림 고르기',`<div class="fm-choose"><h2>${esc(u.linked?units.lamb.question:u.question)}</h2><div class="choices">${u.pictures.map((name,i)=>`<button class="fm-symbol" data-act="pr:pick:${i}" aria-pressed="false"><span>${name==='양'?LAMB:name==='성막'?teamTwoArt:icon(({하트:'Heart','두 손':'HeartHandshake','말씀 카드':'BookOpen'})[name]||'Leaf',84)}</span>${name}</button>`).join('')}</div>
   <p id="fm-picked" aria-live="polite">손으로 가리키거나 눌러 보세요.</p></div>`,btn('다시 해 보기','pr:play','secondary')+btn('마치기','close'))
  }
- let player=null
+ let player=null,speech=null
  function stop(){
+  if(speech){
+   speech.onend=speech.onerror=null
+   window.speechSynthesis.cancel();speech=null
+   const el=$('#fm-audio')
+   if(el){el.hidden=true;el.replaceChildren()}
+   const button=$('[data-act="pr:listen"]')
+   if(button)button.innerHTML=icon('Volume2')+'듣기'
+  }
   if(!player)return
   player.onended=player.onpause=player.onplay=null
   player.pause();player=null
@@ -100,6 +127,26 @@ const practiceUI=(()=>{
   if(button)button.innerHTML=icon('Volume2')+'듣기'
  }
  function listen(){
+  if(isTeamTwo&&state().practice!=='woods'){
+   if(speech){stop();return}
+   const container=$('#fm-audio'),button=$('[data-act="pr:listen"]')
+   const voice=window.speechSynthesis?.getVoices().find(v=>v.localService&&v.lang.toLowerCase().startsWith('ko'))
+   container.hidden=false
+   if(!voice){
+    container.innerHTML=hint('기기에서 한국어 음성을 이용할 수 없습니다. 함께 읽기를 이용해 주세요.')
+    return
+   }
+   const u=unit()
+   speech=new SpeechSynthesisUtterance([u.verse,u.explain].filter(Boolean).join('. '))
+   speech.voice=voice;speech.lang='ko-KR'
+   container.innerHTML='<small>기기의 한국어 음성으로 이야기를 읽고 있어요.</small>'
+   button.innerHTML=icon('Pause')+'멈추기'
+   const finish=()=>{speech=null;button.innerHTML=icon('RotateCcw')+'다시 듣기';container.hidden=true;container.replaceChildren()}
+   speech.onend=finish
+   speech.onerror=()=>{finish();container.hidden=false;container.innerHTML=hint('음성을 재생할 수 없습니다. 함께 읽기를 이용해 주세요.')}
+   window.speechSynthesis.speak(speech)
+   return
+  }
   if(player&&!player.paused){player.pause();return}
   const container=$('#fm-audio')
   const button=$('[data-act="pr:listen"]')

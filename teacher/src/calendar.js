@@ -2,24 +2,24 @@ let date=lessonDay,team='전체',mine=false,camp=0
 const agenda=[
  ['2026-08-01','하계 수양회 첫째 날','오전 10시','수양관','공동','행사','T02-3'],
  ['2026-08-02','하계 수양회 둘째 날','오전 10시','수양관','공동','행사','T02-3'],
- ['2026-11-14','돌아온 아들','오후 2시','우슬초 교실','1팀','수업','past'],
- [prepMeeting.day,prepMeeting.name,prepMeeting.time,prepMeeting.place,'1팀','회의','prep'],
- [lessonDay,currentLessonName+' 성경수업','오후 2시','우슬초 교실','1팀','수업','T03'],
- [lessonDay,'2팀 말씀 나눔','오후 2시','모둠 교실','2팀','수업','other'],
- ['2026-12-16','12월 교사 회의','오후 8시','회의실','1팀','회의','T05-2'],
- ['2026-12-23','다음 수업 의논','오후 8시','회의실','1팀','회의','T03-6'],
+ ['2026-11-14',previousLessonName,'오후 2시',isTeamTwo?'모둠 교실':'우슬초 교실',teamName,'수업','past'],
+ [prepMeeting.day,prepMeeting.name,prepMeeting.time,prepMeeting.place,teamName,'회의','prep'],
+ [lessonDay,currentLessonName+' 성경수업','오후 2시',isTeamTwo?'모둠 교실':'우슬초 교실',teamName,'수업','T03'],
+ [lessonDay,otherTeam+' · '+(isTeamTwo?'길 잃은 양':'우리 가운데 거하신 예수님'),'오후 2시',isTeamTwo?'우슬초 교실':'모둠 교실',otherTeam,'수업','other'],
+ ['2026-12-16','12월 교사 회의','오후 8시','회의실',teamName,'회의','T05-2'],
+ ['2026-12-23','다음 수업 의논','오후 8시','회의실',teamName,'회의','T03-6'],
  [christmasEvent.day,christmasEvent.name,christmasEvent.time,'','공동','행사','garden'],
- ['2027-01-06','1월 수업 준비 회의','오후 8시','회의실','1팀','회의','T03-6']
+ ['2027-01-06','1월 수업 준비 회의','오후 8시','회의실',teamName,'회의','T03-6']
 ]
 function events(){
- const rows=[...agenda,...tasks.map((t,i)=>[t.due,t.title,t.done?'완료':'마감',t.role+' 담당','1팀','마감','task:'+i])]
+ const rows=[...agenda,...tasks.map((t,i)=>[t.due,t.title,t.done?'완료':'마감',t.role+' 담당',teamName,'마감','task:'+i])]
  if(access.allowed('T03-6'))for(const item of savedLessonDrafts())if(item.date)rows.push([item.date,item.title,'시간 미정','장소 미정',item.team,'초안','draft:'+item.id])
  return rows.filter(r=>{
   const a=r[6]
   if(a.startsWith('task:'))return taskAllowed(tasks[+a.slice(5)])
   if(a.startsWith('T'))return access.allowed(a)
   return a!=='past'||access.allowed('T06')
- }).map(([day,name,time,place,team,kind,action])=>({day,name,time,place,team,kind,action,mine:team!=='2팀',tone:({수업:'green',회의:'blue',행사:'yellow',초안:'yellow',마감:'purple'})[kind]})).sort((a,b)=>a.day.localeCompare(b.day))
+ }).map(([day,name,time,place,team,kind,action])=>({day,name,time,place,team,kind,action,mine:team!==otherTeam,tone:({수업:'green',회의:'blue',행사:'yellow',초안:'yellow',마감:'purple'})[kind]})).sort((a,b)=>a.day.localeCompare(b.day))
 }
 function openDay(day){
  date=day;team='전체';mine=false;go('T02')
@@ -73,8 +73,11 @@ function calendarAction(a,x,z){
  else if(a==='event'){
   if(x==='task')return homeAction('task',z)
   if(x==='draft')return openLessonDraft(Number(z))
-  if(x==='prep')return dialog(prepMeeting.name,'<p>'+eventWhen(prepMeeting)+' · '+prepMeeting.place+'</p><ol><li>연극 역할과 대본 검토</li><li>그림 카드 인쇄 수량과 활동별 준비물 확인</li></ol>',link('T01-3','준비할 일 확인'))
-  if(x==='other')return dialog('2팀 말씀 나눔','<p>12월 12일 오후 2시 · 모둠 교실</p><p>2팀 공용 일정입니다. 담당 교사만 수업 기록을 볼 수 있어요.</p>')
+  if(x==='prep')return dialog(prepMeeting.name,'<p>'+eventWhen(prepMeeting)+' · '+prepMeeting.place+'</p><ol><li>'+(isTeamTwo?'열두 지파 배치판과 성막 스티커 확인':'연극 역할과 대본 검토')+'</li><li>'+(isTeamTwo?'은혜와 진리를 설명할 표현 나누기':'그림 카드 인쇄 수량과 활동별 준비물 확인')+'</li></ol>',link('T01-3','준비할 일 확인'))
+  if(x==='other'){
+   const other=events().find(e=>e.action==='other')
+   return dialog(other.name,`<p>${fmt(other.day)}요일 ${other.time} · ${other.place}</p><p>${isTeamTwo?'목자가 길 잃은 양을 찾는 이야기를 연극과 그림으로 만납니다.':'열두 지파 가운데 성막을 놓고, 우리 가운데 오신 예수님을 배웁니다.'}</p>`,auth.canSwitchTeam()?btn(otherTeam+' 교사 홈 보기','auth:team:'+(isTeamTwo?'1':'2')):btn('닫기','close','secondary'))
+  }
   if(x==='past'){librarySession=1;return go('T06-2')}
   if(x==='garden'||x==='T02-3'){camp=x==='garden'?2:+date.slice(-2)-1;return go('T02-3')}
   return go(x)

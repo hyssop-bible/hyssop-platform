@@ -1,25 +1,25 @@
 const bulletin=(()=>{
  const state=familyUI.current, statusKey=familyUI.statusKey
  const schedule=[
-  {day:'2026-11-14',name:'돌아온 아들',type:'1팀 성경수업',place:'우슬초 교실',bring:'편한 옷과 개인 물병',article:'last'},
+  {day:'2026-11-14',name:previousLessonName,type:teamName+' 성경수업',place:isTeamTwo?'모둠 교실':'우슬초 교실',bring:'편한 옷과 개인 물병',article:'last'},
   {day:'2026-10-24',name:'가을 숲 꾸미기',type:'공동 활동수업',place:'다목적실',bring:'주운 나뭇잎 두 장'},
-  {day:lessonDay,name:currentLessonName,type:'1팀 성경수업',place:'우슬초 교실',bring:'편안한 옷, 개인 물병',article:'letter'},
+  {day:lessonDay,name:currentLessonName,type:teamName+' 성경수업',place:isTeamTwo?'모둠 교실':'우슬초 교실',bring:'편안한 옷, 개인 물병',article:'letter'},
   {...christmasEvent,type:'공동 행사',article:'garden'}
  ].sort((a,b)=>a.day.localeCompare(b.day))
  function letters(){
   const entries=classData.received()
   const current=classData.currentLetter(entries)
-  if(!current)return [{...familyUI.letter(),id:'letter',tag:'1팀',date:'12.08',day:familyUI.hasPreview()&&classData.id('T')?'':lessonDay}]
+  if(!current||familyUI.hasPreview())return [{...familyUI.letter(),id:'letter',tag:teamName,date:'12.08',day:familyUI.hasPreview()&&classData.id('T')?'':lessonDay}]
   return entries.map(n=>{
    const date=new Date(n.at)
-   return {...n,id:current.uid===n.uid?'letter':'letter-'+n.uid,tag:'1팀',date:String(date.getMonth()+1).padStart(2,'0')+'.'+String(date.getDate()).padStart(2,'0')}
+   return {...n,id:current.uid===n.uid?'letter':'letter-'+n.uid,tag:teamName,date:String(date.getMonth()+1).padStart(2,'0')+'.'+String(date.getDate()).padStart(2,'0')}
   })
  }
  const list=()=>[
   ...letters(),
   {id:'garden',tag:'전체',date:'12.05',title:christmasNotice,day:christmasEvent.day,body:christmasText},
-  {id:'story',tag:'1팀',date:'11.18',title:'11월 수업 이야기가 도착했어요',body:'11월 14일에는 ‘돌아온 아들’ 이야기를 연극으로 만났습니다. 아이와 함께 나눈 이야기를 가정별로 정리했어요.\n\n우리 아이 이야기에서 선생님이 전한 수업 장면과 집에서 해 볼 활동을 확인해 주세요.'},
-  {id:'last',tag:'1팀',date:'11.10',title:'11월 성경수업 안내',day:'2026-11-14',body:'이번 토요일에는 돌아온 아들을 기쁘게 맞이하는 아버지의 이야기를 배웁니다. 두 팔을 벌려 반가운 마음을 표현하고 인형으로 역할놀이를 해 볼 예정입니다. 함께 움직이기 편한 옷을 입혀 주세요.'}
+  {id:'story',tag:teamName,date:'11.18',title:'11월 수업 이야기가 도착했어요',body:(isTeamTwo?'11월 14일에는 ‘모세와 율법, 성막’ 이야기를 그림과 색칠 활동으로 만났습니다.':'11월 14일에는 ‘돌아온 아들’ 이야기를 연극으로 만났습니다.')+' 아이와 함께 나눈 이야기를 가정별로 정리했어요.\n\n우리 아이 이야기에서 선생님이 전한 수업 장면과 집에서 해 볼 활동을 확인해 주세요.'},
+  {id:'last',tag:teamName,date:'11.10',title:'11월 성경수업 안내',day:'2026-11-14',body:isTeamTwo?'이번 토요일에는 모세와 율법, 성막 이야기를 배웁니다. 성막의 모습을 그림으로 살펴보고 색칠을 함께 해 볼 예정입니다. 편안한 옷을 입혀 주세요.':'이번 토요일에는 돌아온 아들을 기쁘게 맞이하는 아버지의 이야기를 배웁니다. 두 팔을 벌려 반가운 마음을 표현하고 인형으로 역할놀이를 해 볼 예정입니다. 함께 움직이기 편한 옷을 입혀 주세요.'}
  ].filter(item=>item.id!=='story'||access.allowed('P03'))
  const rows=items=>`<div class="hy-list fm-news">${items.map(n=>{
   const checked=state().confirmed.has(statusKey(n.id)),read=state().read.has(statusKey(n.id))
@@ -28,7 +28,7 @@ const bulletin=(()=>{
  }).join('')}</div>`
  function scheduleRows(items){
   return `<div class="hy-list">${items.map(e=>`<button class="upcoming" data-act="fm:day:${e.day}">
-   <span class="datebox ${e.type.startsWith('1')?'green':'yellow'}"><b>${+e.day.slice(-2)}</b>${week[dayOf(e.day)]}요일</span>
+   <span class="datebox ${e.type.startsWith(teamName)?'green':'yellow'}"><b>${+e.day.slice(-2)}</b>${week[dayOf(e.day)]}요일</span>
    <span><strong>${e.name}</strong><small>${e.type} · ${e.time||'오후 2시'}</small></span>${icon('ChevronRight',17)}</button>`).join('')}</div>`
  }
  const previewNote=()=>auth.operator()&&familyUI.hasPreview()?`<div class="fm-preview"><span>${icon('Eye',17)}가정 ${familyKey()} 미리보기 · 발송 전</span><div class="hy-row">${integrated?more('T07-1','통신문 수정'):''}${txt('fm:finish','미리보기 종료')}</div></div>`:''
@@ -41,8 +41,8 @@ const bulletin=(()=>{
   ]
   return `<div class="stack home fm-home">
    ${previewNote()}
-   <section class="hero"><div class="hero-art">${FAMILY_ART}</div><div class="hero-content">
-   <div class="hero-time"><b>${icon('BookOpen',15)} 가정통신문</b>1팀 성경수업</div>
+   <section class="hero"><div class="hero-art">${isTeamTwo?teamTwoArt:FAMILY_ART}</div><div class="hero-content">
+   <div class="hero-time"><b>${icon('BookOpen',15)} 가정통신문</b>${teamName} 성경수업</div>
    <h1>${esc(letter.title)}</h1><p>${letter.uid?esc(letter.body):familyUI.hasPreview()?esc(letter.body):'12월 12일 (토) 오후 2시　·　'+currentLessonName}</p>
    <a class="hy-btn" href="#P01-letter${letter.uid?'~'+letter.uid:''}">${state().confirmed.has(statusKey('letter'))?'통신문 다시 보기':'가정통신문 읽기'}${icon('ArrowRight',17)}</a></div></section>
    ${board.home('P07')}
@@ -74,7 +74,7 @@ const bulletin=(()=>{
    <div class="hy-row">${badge('success',id==='letter'?'가정통신문':n.tag+' 공지')} <small>${n.uid?classData.time(n.at)+' · '+esc(n.name):id==='letter'&&familyUI.hasPreview()&&classData.id('T')?'보내기 전 · '+esc(classData.name('T')):'2026.'+n.date+'　·　우슬초 '+(n.tag==='전체'?'':n.tag)}</small></div>
    <h1>${esc(n.title)}</h1>${e?.program?christmasSchedule():`<p class="fm-prose">${esc(n.body)}</p>`}
    ${attached?`<div class="fm-attachments"><h3>함께 볼 자료</h3><div class="hy-list">
-    ${n.drawing?row('fm:picture','목자와 양 그림 카드','그림 크게 보기','Image'):''}
+    ${n.drawing?row('fm:picture',isTeamTwo?'성막 그림 카드':'목자와 양 그림 카드','그림 크게 보기','Image'):''}
     ${n.review?row('fm:attached',n.review.title||'가정 복습 활동','선생님이 준비한 가정 복습','BookOpen'):''}
    </div></div>`:''}
    ${id==='story'?link('P03','우리 아이 이야기 읽기','secondary','Heart'):''}
@@ -89,11 +89,11 @@ const bulletin=(()=>{
    const n=i-start+1
    if(n<1||n>end)return '<span></span>'
    const d=date.slice(0,8)+String(n).padStart(2,'0'),event=schedule.find(e=>e.day===d)
-   return `<button class="${d===today?'today':''}" data-act="fm:select:${d}" aria-pressed="${d===date}" aria-label="${month}월 ${n}일 ${event?.name||''}"><b>${n}</b>${event?`<div><span class="cal-event ${event.type.startsWith('1')?'green':'yellow'}">${event.type.startsWith('1')?'수업':'행사'}</span></div>`:''}</button>`
+   return `<button class="${d===today?'today':''}" data-act="fm:select:${d}" aria-pressed="${d===date}" aria-label="${month}월 ${n}일 ${event?.name||''}"><b>${n}</b>${event?`<div><span class="cal-event ${event.type.startsWith(teamName)?'green':'yellow'}">${event.type.startsWith(teamName)?'수업':'행사'}</span></div>`:''}</button>`
   }).join('')
   return `<div class="layout fm-calendar">
    <section class="hy-panel hy-stack calendar"><div class="hy-split"><h2>${year}년 ${month}월</h2><div class="hy-row">${txt('fm:today','기준일')}${ib('fm:month:-1','이전 달','ChevronLeft')}${ib('fm:month:1','다음 달','ChevronRight')}</div></div>
-   <div class="calendar-grid">${week.map(n=>`<strong>${n}</strong>`).join('')}${cells}</div><div class="legend"><span class="green">1팀 수업</span><span class="yellow">공동 행사</span></div>${hint('시안의 기준일은 2026년 12월 8일입니다.')}</section>
+   <div class="calendar-grid">${week.map(n=>`<strong>${n}</strong>`).join('')}${cells}</div><div class="legend"><span class="green">${teamName} 수업</span><span class="yellow">공동 행사</span></div>${hint('시안의 기준일은 2026년 12월 8일입니다.')}</section>
    <div class="stack" id="fm-day">${current?scheduleCard(current,true):panel(fmt(date)+'요일',empty('이날은 확정된 일정이 없습니다.'))}
    ${panel('이달의 일정',thisMonth.length?scheduleRows(thisMonth):empty('일정이 확정되면 여기에 표시됩니다.',txt('fm:day:'+lessonDay,'12월 수업 보기')))}</div></div>`
  }
@@ -109,7 +109,7 @@ const bulletin=(()=>{
     const m=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')
     s.calendar=schedule.find(e=>e.day.startsWith(m))?.day||m+'-01';break
    }
-   case 'picture':return dialog('목자와 양 그림 카드',`<div class="fm-picture">${LAMB}</div><p>양을 찾아볼까요? 손으로 가리키거나 소리로 흉내 내도 좋아요.</p>`)
+   case 'picture':return dialog(isTeamTwo?'성막 그림 카드':'목자와 양 그림 카드',`<div class="fm-picture">${isTeamTwo?teamTwoArt:LAMB}</div><p>${isTeamTwo?'열두 지파 가운데 성막을 찾아볼까요? 손으로 가리켜 보아도 좋아요.':'양을 찾아볼까요? 손으로 가리키거나 소리로 흉내 내도 좋아요.'}</p>`)
    case 'attached':return openPractice('linked')
    case 'ask':{const n=list().find(n=>n.id===x);if(n)return practiceUI.ask(n.title,n.author);return}
    case 'filter':s.filter=x;break

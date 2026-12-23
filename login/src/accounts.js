@@ -1,22 +1,32 @@
 // One namespace for the integrated prototype. The tab only remembers an account id.
 // This is a local walkthrough, not a trust boundary. No real credentials or student data.
 const localDemo=(()=>{
- const prefix='hyssop.platform.v8.'
+ const sharedPrefix='hyssop.platform.v8.'
+ const prefix=isTeamTwo?'hyssop.platform.v8-team2.':sharedPrefix
+ const namespace=key=>key.startsWith('data.board.')?sharedPrefix:prefix
+ function otherMembers(){
+  try{return JSON.parse(localStorage.getItem((isTeamTwo?sharedPrefix:'hyssop.platform.v8-team2.')+'settings'))?.members?.members}
+  catch{return null}
+ }
  const warn='이 브라우저에 저장하지 못했습니다. 저장 공간과 사이트 데이터 설정을 확인해 주세요.'
  function read(key,fallback=null){
-  const raw=localStorage.getItem(prefix+key)
+  const raw=localStorage.getItem(namespace(key)+key)
   return raw===null?fallback:JSON.parse(raw)
  }
  function keys(starts){
-  return Object.keys(localStorage).filter(k=>k.startsWith(prefix+starts)).map(k=>k.slice(prefix.length))
+  const space=namespace(starts)
+  return Object.keys(localStorage).filter(k=>k.startsWith(space+starts)).map(k=>k.slice(space.length))
  }
- function write(key,value){localStorage.setItem(prefix+key,JSON.stringify(value))}
- function remove(key){localStorage.removeItem(prefix+key)}
- function tab(id){
+ function write(key,value){localStorage.setItem(namespace(key)+key,JSON.stringify(value))}
+ function remove(key){localStorage.removeItem(namespace(key)+key)}
+ function tab(id,secondTeam=isTeamTwo){
   try{
-   if(id===null)sessionStorage.removeItem(prefix+'active')
-   else if(id!==undefined)sessionStorage.setItem(prefix+'active',id)
-   return sessionStorage.getItem(prefix+'active')
+   const active=sharedPrefix+'active'
+   const scope=secondTeam?'2/':''
+   if(id===null)sessionStorage.removeItem(active)
+   else if(id!==undefined)sessionStorage.setItem(active,scope+id)
+   const value=sessionStorage.getItem(active)
+   return value&&value.startsWith('2/')===secondTeam?value.slice(scope.length):null
   }catch{return null}
  }
  const rules=role=>[...roleMenus(role).slice(1),({T:'Tedit',P:'Pwrite',S:'Ssave'})[role]]
@@ -47,7 +57,7 @@ const localDemo=(()=>{
    if(!plans?.[key])continue
    for(const [field,value] of Object.entries(studentPlans[key])){
     const item=plans[key][field]
-    if(typeof value==='boolean'?typeof item==='boolean':({word:['목자','양'],first:[0,1,2],choices:[2,3]})[field]?.includes(item))
+    if(typeof value==='boolean'?typeof item==='boolean':({word:isTeamTwo?['성막','말씀']:['목자','양'],first:[0,1,2],choices:[2,3]})[field]?.includes(item))
      studentPlans[key][field]=item
    }
   }
@@ -55,6 +65,7 @@ const localDemo=(()=>{
  function start(){
   try{restoreSettings();restorePlans()}catch{queueMicrotask(()=>toast(warn))}
   window.addEventListener('storage',event=>{
+   if(event.key?.startsWith(sharedPrefix+'data.board.'))return classData.changed(event.key.slice(sharedPrefix.length))
    if(event.key&&!event.key.startsWith(prefix))return
    try{
     if(event.key?.startsWith(prefix+'data.'))return classData.changed(event.key.slice(prefix.length))
@@ -64,7 +75,7 @@ const localDemo=(()=>{
    }catch{toast(warn)}
   })
  }
- return {start,read,write,remove,keys,tab,rules,saveSettings,savePlans,warn}
+ return {start,read,write,remove,keys,tab,otherMembers,rules,saveSettings,savePlans,warn}
 })()
 
 const enrollment=(()=>{

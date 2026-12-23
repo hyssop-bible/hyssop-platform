@@ -13,7 +13,7 @@ function frame(active){
  <div class="crumb">${route==='T01'?icon('CalendarDays',18)+fmt(today,true):`<a href="#T01">교사 공간</a>${icon('ChevronRight',14)}<a href="#${active}">${PAGES[active]}</a>${route!==active?icon('ChevronRight',14)+PAGES[route]:''}`}</div>
  <div class="tools">${integrated?platform.changeRole():''}<a href="#P01" class="role-hop" aria-label="부모님 공간으로 이동">${icon('HeartHandshake',17)}<span>부모님 공간</span></a><button class="quick-search" aria-label="자료 검색" data-act="find">${icon('Search',17)}<span>자료 검색</span><kbd>⌘ K</kbd></button>
  <button class="bell" data-act="notifications" aria-label="공지사항, 읽지 않은 글 ${unread}개">${icon('Bell',21)}${unread?'<i></i>':''}</button>
- <button class="account" data-act="account" aria-label="내 담당 정보"><i>${icon('Sprout',20)}</i><span>${esc(auth.personalName()||'1팀 선생님')}</span>${icon('ChevronDown',15)}</button>${auth.logoutButton()}
+ <button class="account" data-act="account" aria-label="내 담당 정보"><i>${icon('Sprout',20)}</i><span>${esc(auth.personalName()||teamName+' 선생님')}</span>${icon('ChevronDown',15)}</button>${auth.logoutButton()}
  </div></div>`
 }
 const tabZero=['홈','일정 요약','이번 수업','담당 학생','기록 현황','보관함','소통 현황']
@@ -28,10 +28,10 @@ function render(){
  const old=document.activeElement
  const savedFocus=old?.dataset?.act
  const views=[home,calendar,lesson,peopleUI.view,recordsUI.view,library,peopleUI.view,board.view]
- const content=views[i](route)
+ const content=(route==='T01'?auth.teamTabs('담당 팀 체험'):'')+views[i](route)
  const sub=Object.keys(PAGES).filter(k=>k.startsWith(active)&&access.allowed(k))
  frame(active)
- const title=`<div class="page-title"><h1>${PAGES[active]}</h1>${(i===2&&!['T03-1','T03-6'].includes(route))||(i===6&&!classData.id('T'))?'<small>12월 12일 · 1팀 성경수업</small>':''}</div>`
+ const title=`<div class="page-title"><h1>${PAGES[active]}</h1>${(i===2&&!['T03-1','T03-6'].includes(route))||(i===6&&!classData.id('T'))?`<small>12월 12일 · ${teamName} 성경수업</small>`:''}</div>`
  const nav=`<nav class="hy-tabs subnav" aria-label="${PAGES[active]} 상세 메뉴">${sub.map(k=>`<a href="#${k}" ${k===route?'aria-current="page"':''}>${k===active?tabZero[i]:PAGES[k]}</a>`).join('')}</nav>`
  $('#main').innerHTML=`${route==='T01'||active==='T08'?'':title+nav}${content}`
  platform.filter($('.workspace'))
@@ -107,8 +107,8 @@ function uiAction(act,el){
   case 'go':return go(x)
   case 'menu':return dialog('전체 메뉴',`<nav class="menu-list" aria-label="모든 교사 화면">${mainIds.filter(key=>access.allowed(key)).map(key=>`<section>${navLink(key,route.split('-')[0])}<div>${Object.keys(PAGES).filter(k=>k.startsWith(key+'-')&&access.allowed(k)).map(k=>`<a href="#${k}" ${k===route?'aria-current="page"':''}>${PAGES[k]}</a>`).join('')}</div></section>`).join('')}</nav>`,btn('시안 이용 안내','guide','quiet','CircleHelp')+btn('역할 전환','ad:switch','secondary','UsersRound'),'all-pages')
   case 'notifications':return dialog('공지사항',noticeList(3),link('T01-1','공지사항 전체 보기','secondary'))
-  case 'account':return dialog('내 담당 정보','<div class="profile"><b>'+esc(auth.personalName()||'1팀 선생님')+'</b><p>개별수업 · 연극 준비 · 가정 소통</p></div>'+hint('1팀 교사 A의 수업 예시입니다. 관리자가 배정과 권한을 변경할 수 있습니다.'),btn('역할 전환','ad:switch','secondary','UsersRound')+link('T01-3','준비할 일 보기'))
-  case 'guide':return dialog('시안 이용 안내',`<p>2026년 12월 8일을 기준으로 만든 가상의 1팀 교사 화면입니다.</p><ol><li>홈에서 준비할 일을 체크해 보세요.</li><li>수업 관리에서 교안을 사용 표시한 뒤 기록지를 확인해 보세요.</li><li>회의록의 결정 사항을 다음 수업 초안에 담아 일정에서 확인할 수 있습니다.</li></ol>${hint('통합 플랫폼의 수업 초안은 계정별로 이 브라우저에 저장됩니다. 실제 개인정보를 입력하지 마세요.','LockKeyhole')}`,link('T03','이번 수업 보기'))
+  case 'account':return dialog('내 담당 정보','<div class="profile"><b>'+esc(auth.personalName()||teamName+' 선생님')+'</b><p>개별수업 · 수업 준비 · 가정 소통</p></div>'+hint(teamName+' 교사 A의 수업 예시입니다. 관리자가 배정과 권한을 변경할 수 있습니다.'),btn('역할 전환','ad:switch','secondary','UsersRound')+link('T01-3','준비할 일 보기'))
+  case 'guide':return dialog('시안 이용 안내',`<p>2026년 12월 8일을 기준으로 만든 가상의 ${teamName} 교사 화면입니다.</p><ol><li>홈에서 준비할 일을 체크해 보세요.</li><li>수업 관리에서 교안을 사용 표시한 뒤 기록지를 확인해 보세요.</li><li>회의록의 결정 사항을 다음 수업 초안에 담아 일정에서 확인할 수 있습니다.</li></ol>${hint('통합 플랫폼의 수업 초안은 계정별로 이 브라우저에 저장됩니다. 실제 개인정보를 입력하지 마세요.','LockKeyhole')}`,link('T03','이번 수업 보기'))
   case 'find':return quickSearch()
   case 'allResults':resetFilter();filters.q=$('#finder').value;return go('T06-1')
   case 'task':case 'toggle':case 'readAll':case 'notice':return homeAction(a,x)

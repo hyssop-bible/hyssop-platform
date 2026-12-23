@@ -26,6 +26,19 @@ const storiesUI = (() => {
       woods:{title:'나무의 빈자리를 꾸며요',note:'작은 주황색과 붉은색 잎을 살펴본 뒤 나무 그림의 빈 곳에 함께 붙여 보았습니다. 교사가 제시한 자리에 잎을 올리는 모습을 담은 가상 기록입니다.',home:'나무 그림과 여러 색의 나뭇잎을 준비해 보세요. 붙일 자리를 하나씩 골라 작은 숲을 함께 만들어 보세요.'}
     }
   }
+  if(isTeamTwo){
+    lessons.son={
+      title:previousLessonName,day:'2026-11-14',group:teamName+' 수업',scripture:'출애굽기 25장 8절',
+      intro:'모세가 받은 율법과 이스라엘 백성 가운데 있던 성막의 이야기를 살펴보는 가상 수업 장면입니다.',
+      scenes:[
+        {name:'모세의 율법 이야기',art:'tablets',text:'율법 이야기를 그림 카드로 함께 살펴보는 장면입니다.'},
+        {name:'성막의 모습 살펴보기',art:'tabernacle',text:'성막 그림을 보며 이스라엘 백성이 함께 있었던 자리를 떠올립니다.'},
+        {name:'성막 색칠하기',art:'coloring',text:'성막 그림에서 색칠할 자리를 골라 활동하는 장면입니다.'}
+      ]
+    }
+    records.A.son={title:'성막 그림을 골라요',note:'두 장의 그림 카드 중 성막 그림을 손으로 골랐습니다. 성막의 모습을 살펴보는 활동에 참여하는 가상 기록입니다.',home:'성막 그림을 보여 주고 가운데 자리를 찾아보세요. 원하는 색으로 한 부분을 색칠해 보아도 좋습니다.'}
+    records.B.son={title:'말씀을 그림으로 떠올려요',note:'모세와 율법 이야기를 그림으로 살펴보고 성막 활동지에 색을 채웠습니다. 원하는 색을 고르는 모습을 담은 가상 기록입니다.',home:'성막 그림과 말씀 카드를 준비해 보세요. 아이가 원하는 카드를 골라 손으로 가리키거나 함께 읽어 보세요.'}
+  }
   const keys = Object.keys(lessons)
   const yearDate = key => fmt(lessons[key].day,true)
   const leaf = (x,y,rotate,color,size=1)=>`<g transform="translate(${x} ${y}) rotate(${rotate}) scale(${size})"><path d="M0 23Q-42 0-13-30Q18-45 33-19Q40 8 0 23Z" fill="${color}"/><path d="M-5 31L13-19M3 7L-13-5M7-3L23-10" stroke="#886344" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".55"/></g>`
@@ -42,7 +55,11 @@ const storiesUI = (() => {
     tree:`<rect width="480" height="280" fill="#eedfd1"/><rect x="61" y="25" width="358" height="230" rx="8" fill="#fffbee"/><path d="M209 234Q236 163 216 96M225 159Q199 119 164 100M223 144Q246 102 282 84M212 141Q253 151 298 122" stroke="#a98462" fill="none" stroke-width="21" stroke-linecap="round"/>${leaf(156,81,-35,'#efd079',.85)}${leaf(210,65,-10,'#c0cc89',.9)}${leaf(288,63,45,'#df9d72',.95)}${leaf(310,108,50,'#e9bc60',.8)}${leaf(347,208,32,'#e59d7e',.8)}${leaf(102,209,-35,'#e9c470',.63)}`,
     forest:`${landscape('#fbefcf')}<path d="M22 231Q130 208 240 232Q351 208 456 231" fill="none" stroke="#f9f3d2" stroke-width="13" stroke-linecap="round"/>${tree(90,123,.88)}${tree(223,104,1.2)}${tree(380,121,.95)}${leaf(132,232,34,'#e7a377',.35)}${leaf(190,250,-30,'#f2cf79',.35)}${leaf(280,218,68,'#e9c66b',.32)}${leaf(417,244,-48,'#e3a37f',.35)}`
   }
-  const art=(id,label='활동 가상 삽화')=>`<svg viewBox="0 0 480 280" role="img" aria-label="${esc(label)}" xmlns="http://www.w3.org/2000/svg">${illustrations[id]}</svg>`
+  if(isTeamTwo)Object.assign(illustrations,{
+    tablets:`<rect width="480" height="280" fill="#f0e7d4"/><rect x="55" y="25" width="370" height="230" rx="16" fill="#fcf6e8"/><path d="M111 224V99Q111 51 164 51Q219 51 219 99V224ZM260 224V99Q260 51 313 51Q368 51 368 99V224Z" fill="#d6c1a0" stroke="#ad9071" stroke-width="5"/><path d="M137 111H192M137 139H192M137 167H192M137 195H192M287 111H342M287 139H342M287 167H342M287 195H342" stroke="#8c725f" stroke-width="7" stroke-linecap="round"/>`,
+    coloring:`<rect width="480" height="280" fill="#f5eddc"/><rect x="50" y="25" width="355" height="230" rx="10" fill="#fffdf4"/><path d="M105 187L228 78L349 187V211H105Z" fill="#f4d69e" stroke="#9a795b" stroke-width="5"/><path d="M228 78V211M105 187H349M199 211V159Q228 134 257 159V211" fill="#dae2b9" stroke="#9a795b" stroke-width="5"/><path d="M376 172L421 82" stroke="#a6bba2" stroke-width="11" stroke-linecap="round"/><path d="M376 172L369 190L386 177" fill="#886d59"/><path d="M392 191L437 101" stroke="#d89f79" stroke-width="11" stroke-linecap="round"/><path d="M392 191L385 209L401 196" fill="#886d59"/>`
+  })
+  const art=(id,label='활동 가상 삽화')=>id==='tabernacle'?teamTwoArt:`<svg viewBox="0 0 480 280" role="img" aria-label="${esc(label)}" xmlns="http://www.w3.org/2000/svg">${illustrations[id]}</svg>`
   const figure=(id,label)=>`<div class="fs-art">${art(id,label)}</div>`
   const currentRecord = key => records[familyKey()]?.[key]
   const actions = key => `<div class="hy-row fs-actions">${btn('가정 복습','st:practice:'+key,'','BookOpen')}${btn('선생님께 질문','st:ask:'+key,'secondary','MessageCircle')}</div>`

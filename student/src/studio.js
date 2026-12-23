@@ -3,7 +3,9 @@ const studioUI=(()=>{
     ['#f08d6d','주황'], ['#eed581','노랑'], ['#b4c672','연두'],
     ['#a3b9d1','하늘'], ['#c1a4c2','보라'], ['#a77855','갈색']
   ]
-  const regions=[
+  const regions=isTeamTwo?[
+    ['roof','지붕'], ['wall','벽'], ['curtain','휘장'], ['door','입구'], ['court','울타리'], ['ground','땅'], ['sun','해']
+  ]:[
     ['sun','해'], ['grass','풀'], ['body','양털'], ['wool','머리털'],
     ['face','얼굴'], ['ear','귀'], ['leg','다리'], ['bell','방울'], ['flower','꽃']
   ]
@@ -54,7 +56,7 @@ const studioUI=(()=>{
        new Date(item.date).toISOString()!==item.date)return false
     if(item.mode==='color')return item.fills&&typeof item.fills==='object'&&!Array.isArray(item.fills)&&
       Object.entries(item.fills).every(([id,value])=>regions.some(([region])=>region===id)&&isColor(value))
-    return item.mode==='trace'&&['목자','양'].includes(item.word)&&typeof item.image==='string'&&
+    return item.mode==='trace'&&(isTeamTwo?['성막','말씀']:['목자','양']).includes(item.word)&&typeof item.image==='string'&&
       item.image.length<1900000&&item.image.startsWith(png)&&/^[A-Za-z0-9+/]+={0,2}$/.test(item.image.slice(png.length))
   }
   function readWork(path){
@@ -94,6 +96,27 @@ const studioUI=(()=>{
     modal.dataset.workId=id
     return true
   }
+
+  function tabernacle(fills={},editable=false){
+    const fill=name=>`fill="${isColor(fills[name])?fills[name]:'#fff'}" ${editable?`data-sa-region="${name}"`:''}`
+    return `<svg class="sa-lamb" viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="울타리 안에 있는 성막 그림">
+      <g stroke="#756856" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="382" cy="48" r="28" ${fill('sun')}/>
+        <path d="M25 216l205-75 205 75-205 65z" ${fill('ground')}/>
+        <path d="M25 195v21l205 65v-22zM435 195v21l-205 65v-22z" ${fill('court')}/>
+        <path d="M28 195l110-40m185 0 109 40" fill="none" stroke-width="8" pointer-events="none"/>
+        <path d="M105 105L230 63l125 42v108l-125 34-125-34z" ${fill('wall')}/>
+        <path d="M230 64v182" fill="none" stroke="#a99b8c" pointer-events="none"/>
+        <path d="M87 106L230 38l143 68-18 22-125-59-125 59z" ${fill('roof')}/>
+        <path d="M147 133l65-22v112l-65-17z" ${fill('curtain')}/>
+        <path d="M164 132l31-10v95l-31-8z" ${fill('door')}/>
+        <path d="M250 140l78-26m-78 46 78-26m-78 52 78-26" fill="none" stroke="#a99b8c" pointer-events="none"/>
+      </g>
+    </svg>`
+  }
+  const colorArt=(fills={},editable=false)=>isTeamTwo?tabernacle(fills,editable):lamb(fills,editable)
+  const colorLabel=isTeamTwo?'성막 색칠하기':'양 그림 색칠하기'
+  const sampleFills=isTeamTwo?{roof:'#f08d6d',wall:'#eed581',curtain:'#c1a4c2',door:'#a3b9d1',court:'#a77855',ground:'#b4c672',sun:'#eed581'}:{body:'#b4c672',wool:'#fff',face:'#f08d6d',sun:'#eed581',grass:'#b4c672',flower:'#c1a4c2'}
 
   function lamb(fills={},editable=false){
     const fill=(name)=>`fill="${isColor(fills[name])?fills[name]:'#fff'}" ${editable?`data-sa-region="${name}"`:''}`
@@ -142,21 +165,21 @@ const studioUI=(()=>{
     const modes=modeList()
     if(!modes.length)return `<p class="sa-info">오늘은 말씀 그림을 함께 봐요.</p>${btn('말씀 보기','art:home','large')}`
     return `<div class="sa-choose">${modes.map(mode=>`<button type="button" class="sa-mode" data-act="art:mode:${mode}">
-      ${mode==='color'?lamb({body:'#b4c672',wool:'#fff',face:'#f08d6d',sun:'#eed581',grass:'#b4c672',flower:'#c1a4c2'}):`<span class="sa-letter" aria-hidden="true">${esc(studentWord())}</span>`}
-      <strong>${mode==='color'?'양 그림 색칠하기':esc(studentWord())+' 글자 따라 쓰기'}</strong>
+      ${mode==='color'?colorArt(sampleFills):`<span class="sa-letter" aria-hidden="true">${esc(studentWord())}</span>`}
+      <strong>${mode==='color'?colorLabel:esc(studentWord())+' 글자 따라 쓰기'}</strong>
     </button>`).join('')}</div>`
   }
   function editor(mode){
     if(mode==='trace')traceDraft()
     return `<div class="sa-editor">
       <div class="sa-editor-intro">
-        <h1>${mode==='color'?'양 그림 색칠하기':esc(studentWord())+' 따라 쓰기'}</h1>
+        <h1>${mode==='color'?colorLabel:esc(studentWord())+' 따라 쓰기'}</h1>
         ${modeList().length>1?button('활동 고르기','choose','secondary'):''}
       </div>
       <p class="sa-prompt">${mode==='color'?'색을 고르고 그림을 눌러요.':'글자를 따라 천천히 그려요.'}</p>
       <div class="sa-workarea">
         <div class="sa-drawing" id="sa-drawing">
-          ${mode==='color'?lamb(current().fills,true):`<canvas id="sa-canvas" width="800" height="420" role="img" aria-label="${esc(current().word)} 글자 따라 쓰기 그림"></canvas>`}
+          ${mode==='color'?colorArt(current().fills,true):`<canvas id="sa-canvas" width="800" height="420" role="img" aria-label="${esc(current().word)} 글자 따라 쓰기 그림"></canvas>`}
         </div>
         ${palette()}
       </div>
@@ -175,7 +198,7 @@ const studioUI=(()=>{
     return new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'long',day:'numeric'}).format(new Date(date))
   }
   function picture(work,preview=false){
-    return work.mode==='color'?lamb(work.fills):`<img src="${esc(work.image)}" alt="${esc(work.word)} 따라 쓰기 작품" ${preview?'class="sa-full-art"':'loading="lazy"'}>`
+    return work.mode==='color'?colorArt(work.fills):`<img src="${esc(work.image)}" alt="${esc(work.word)} 따라 쓰기 작품" ${preview?'class="sa-full-art"':'loading="lazy"'}>`
   }
   const shareLabel=shown=>shown?'가족과 선생님도 볼 수 있어요.':'나만 볼 수 있어요.'
   function gallery(){

@@ -2,8 +2,8 @@ const studentMedia=(()=>{
  let selected='',audio=null,frame=0,owner='',playing=false
  let looping=false,volume=.65,muted=false,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
  const allowed=kind=>['video','music'].includes(kind)&&studentAllows(kind)
- const duration=()=>selected==='video'?5.175:24
- const title=kind=>kind==='video'?'목자와 양':'평온한 들판'
+ const duration=()=>selected==='video'&&!isTeamTwo?5.175:24
+ const title=kind=>kind==='video'?(isTeamTwo?currentLessonName:'목자와 양'):'평온한 들판'
  const format=seconds=>`${Math.floor(seconds/60)}:${String(Math.floor(seconds%60)).padStart(2,'0')}`
  const sheep=(x,y,size,cls='')=>`<g transform="translate(${x} ${y}) scale(${size})"><g class="${cls}">
    <ellipse cx="0" cy="33" rx="42" ry="7" fill="#aabd80"/>
@@ -14,7 +14,26 @@ const studentMedia=(()=>{
    <path d="M22-25Q34-38 46-25Q32-16 22-25" fill="#fffdfa"/>
    <circle cx="39" cy="-12" r="2.4" fill="#493e36"/><path d="M38-3q4 3 8-1" stroke="#7d6250" stroke-width="1.7" fill="none" stroke-linecap="round"/>
  </g></g>`
- const scene=()=>`<svg viewBox="0 0 640 360" role="img" aria-label="푸른 들판에 함께 있는 목자와 양 두 마리">
+ const story=[
+  ['열두 지파의 장막','이스라엘 열두 지파가 장막을 쳤어요.'],
+  ['장막들 한가운데 있는 성막','사람들이 사는 장막 가운데 성막이 있었어요.'],
+  ['펼친 성경책','예수님이 우리 가운데 오셨어요.']
+ ]
+ const storyScene=()=>`<div class="sm-story" role="img" aria-label="열두 지파의 장막과 성막">
+   ${teamTwoArt}<div class="sm-bible">${teamTwoWord}</div>
+  </div>`
+ function showStory(time,caption){
+  const scene=document.querySelector('.sm-player .sm-story')
+  if(!scene)return
+  const index=time<8?0:time<16?1:2
+  if(scene.dataset.step!==String(index)){
+   scene.dataset.step=String(index)
+   scene.setAttribute('aria-label',story[index][0])
+   caption.textContent=story[index][1]
+  }
+  scene.classList.toggle('sm-still',reduced)
+ }
+ const scene=()=>isTeamTwo?storyScene():`<svg viewBox="0 0 640 360" role="img" aria-label="푸른 들판에 함께 있는 목자와 양 두 마리">
   <rect width="640" height="360" fill="#e7f0f6"/>
   <circle cx="529" cy="65" r="35" fill="#eed581"/>
   <g class="sm-cloud" fill="#fff"><path d="M55 65Q43 52 65 48Q68 24 93 30Q109 29 116 47Q147 39 150 65Z"/><path d="M350 59Q345 45 365 44Q368 24 387 29Q410 26 414 44Q435 43 432 59Z"/></g>
@@ -49,14 +68,14 @@ const studentMedia=(()=>{
  </svg>`
  const card=kind=>`<button class="sm-choice" type="button" aria-label="${title(kind)}, ${kind==='video'?'영상 보기':studentActivities.music}" data-act="sm:open:${kind}">
    <span class="sm-picture">${kind==='video'?scene():musicArt()}</span>
-   <span class="sm-choice-copy"><strong>${title(kind)}</strong><span>${kind==='video'?'영상 보기 · 0:05':studentActivities.music+' · 0:24'}</span></span>
+   <span class="sm-choice-copy"><strong>${title(kind)}</strong><span>${kind==='video'?(isTeamTwo?'그림 이야기 · 0:24':'영상 보기 · 0:05'):studentActivities.music+' · 0:24'}</span></span>
    <span class="sm-next" aria-hidden="true">›</span></button>`
  const control=(label,action,classes='',state='')=>`<button class="sm-control ${classes}" type="button" data-act="sm:${action}" ${state}>${label}</button>`
  function view(){
   if(!allowed(selected)){leave();selected=''}
   if(!selected){
    const choices=['video','music'].filter(allowed)
-   return `<section class="sm-media"><h1>${PAGES.S05}</h1>${choices.length?`<div class="sm-choices">${choices.map(card).join('')}</div>`:
+   return `<section class="sm-media"><h1>${PAGES.S05}</h1>${isTeamTwo?'<p>성막 그림 이야기를 보거나 편안한 음악을 들어요.</p>':''}${choices.length?`<div class="sm-choices">${choices.map(card).join('')}</div>`:
    `<p>오늘 준비된 영상과 음악이 없어요.</p>${control('오늘 말씀 보기','word','sm-primary')}`}</section>`
   }
   const isVideo=selected==='video'
@@ -64,8 +83,8 @@ const studentMedia=(()=>{
   return `<section class="sm-media sm-player">
    <div class="sm-heading"><h1>${title(selected)}</h1>${control('목록 보기','list')}</div>
    <div class="sm-stage ${isVideo?'sm-video-stage':'sm-music-stage'}">${isVideo?scene():musicArt()}</div>
-   ${isVideo?`<p class="sm-caption" id="smCaption">나는 선한 목자라.</p>`:''}
-   <audio id="smAudio" preload="metadata" aria-label="${title(selected)}" src="${isVideo?CLIPS.lamb:MUSIC}"></audio>
+   ${isVideo?`<p class="sm-caption" id="smCaption">${isTeamTwo?story[0][1]:"나는 선한 목자라."}</p>`:''}
+   <audio id="smAudio" preload="metadata" aria-label="${title(selected)}" src="${isVideo&&!isTeamTwo?CLIPS.lamb:MUSIC}"></audio>
    <div class="sm-seek">
     <span aria-hidden="true" id="smTime">0:00</span>
     <input type="range" id="smSeek" aria-label="재생 위치" aria-valuetext="0초" min="0" max="${length}" value="0" step="0.1">
@@ -106,6 +125,7 @@ const studentMedia=(()=>{
   document.getElementById('smTime').textContent=format(time)
   if(selected==='video'){
    const caption=document.getElementById('smCaption')
+   if(isTeamTwo)return showStory(time,caption)
    const text=time<1.6?'나는 선한 목자라.':'목자가 양을 돌보듯이 예수님은 우리를 사랑하세요.'
    if(caption.textContent!==text)caption.textContent=text
    const cloud=document.querySelector('.sm-player .sm-cloud')

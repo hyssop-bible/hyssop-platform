@@ -109,10 +109,30 @@ const auth=(()=>{
    ${secret?`<button type="button" class="lg-eye" data-act="auth:reveal:${key}" aria-label="${label} 표시" aria-controls="${key}" aria-pressed="false">${icon('Eye',21)}</button>`:''}
    </div></div>`
  }
+ // Only the sample teacher and administrator can move between demonstration teams.
+ const canSwitchTeam=()=>!account||['teacher','admin'].includes(account.id)
+ function teamTabs(label='체험 팀'){
+  if(!canSwitchTeam())return ''
+  return `<div class="team-choice"><span>${label}</span><div role="group" aria-label="${label}">${[1,2].map(n=>`<button type="button" data-act="auth:team:${n}" aria-pressed="${teamName===n+'팀'}">${n}팀</button>`).join('')}</div></div>`
+ }
+ function switchTeam(value,target){
+  if(!['1','2'].includes(value)||teamName===value+'팀'||!canSwitchTeam())return
+  const url=new URL(location.href)
+  if(value==='2')url.searchParams.set('team','2')
+  else url.searchParams.delete('team')
+  // An approved personal account never changes team by changing the URL.
+  if(integrated){
+   if(account)localDemo.tab(account.id,value==='2')
+   else localDemo.tab(null)
+  }
+  url.hash=route==='signup'?'signup':route==='login'?'login':isAdmin()?route:target==='archive'?'T06-1':'T01'
+  location.replace(url.href)
+ }
  const loginForm=()=>`<div class="lg-brand-side">${mark}</div>
   <div class="lg-signin-side"><form id="login-form" aria-label="우슬초 로그인" autocomplete="off" novalidate>
    <div class="lg-heading"><h1>로그인</h1><button type="button" data-act="auth:signup">회원가입</button></div>
-   <p class="lg-sub">체험 계정을 고르면 로그인 정보가 채워져요.</p>
+   <p class="lg-sub">팀을 고른 뒤 체험 계정을 선택해 주세요.</p>
+   ${teamTabs()}
    <div class="lg-demos" role="group" aria-label="체험 계정 선택">${demos.map(d=>`<button type="button" data-demo="${d.id}" data-act="auth:pick:${d.id}" aria-pressed="false">${icon(d.symbol,21)}${d.label}${icon('Check',18)}</button>`).join('')}</div>
    ${fieldHtml('login','id','아이디','아이디를 입력해 주세요')}
    ${fieldHtml('login','code','비밀번호','비밀번호를 입력해 주세요',true)}
@@ -124,6 +144,7 @@ const auth=(()=>{
  const joinForm=()=>`<form id="join-form" aria-labelledby="join-title" autocomplete="off" novalidate>
   <div class="lg-top">${mark}<button type="button" data-act="auth:login">${icon('ArrowLeft',17)}로그인</button></div>
   <h1 id="join-title">회원가입</h1>
+  ${teamTabs("가입할 팀")}
   <p class="lg-sub">관리자가 승인하면 로그인할 수 있어요.</p>
   <fieldset class="lg-roles"><legend>신청 역할</legend><div>
    ${['T','P','S'].map(r=>`<label for="join-${r}"><input type="radio" name="join-role" id="join-${r}" value="${r}" required><span>${roles[r]}</span></label>`).join('')}
@@ -139,7 +160,7 @@ const auth=(()=>{
  const joined=()=>`<section class="lg-done">${mark}
    <h1>가입 신청을 마쳤어요</h1>
    <p><strong>${esc(receipt.name)}</strong>님의 ${roles[receipt.role]} 계정 <b>${esc(receipt.id)}</b>은 승인 대기 중입니다.</p>
-   <p>같은 브라우저에서 관리자 체험 계정으로 로그인한 뒤 <strong>회원과 교사</strong>에서 신청을 검토하세요.</p>
+   <p>같은 브라우저에서 관리자 체험 계정으로 로그인한 뒤 ${teamName} <strong>회원과 교사</strong>에서 신청을 검토하세요.</p>
    ${btn('로그인 화면으로','auth:login','large lg-submit')}
  </section>`
  function entryScreen(){
@@ -214,12 +235,13 @@ const auth=(()=>{
   }finally{button.disabled=false;form.removeAttribute('aria-busy')}
  }
  function chooseDemo(){
-  dialog('체험 계정 안내',`<p>화면에 있는 계정을 고르고 <strong>로그인</strong>을 누르세요. 체험용 비밀번호는 1234입니다.</p><p>직접 만든 계정은 <strong>관리자 → 회원과 교사</strong>에서 승인하면 이용할 수 있어요.</p>${hint('같은 브라우저에서 가정 A와 학생 A, 가정 B와 학생 B가 각각 연결됩니다. 실제 개인정보는 입력하지 마세요.','LockKeyhole')}`)
+  dialog('체험 계정 안내',`<p>화면에 있는 계정을 고르고 <strong>로그인</strong>을 누르세요. 체험용 비밀번호는 1234입니다.</p><p>직접 만든 계정은 <strong>관리자 → 회원과 교사</strong>에서 승인하면 이용할 수 있어요.</p>${hint('같은 팀의 가정 A와 학생 A, 가정 B와 학생 B가 각각 연결됩니다. 공동 게시판은 두 팀이 함께 씁니다. 실제 개인정보는 입력하지 마세요.','LockKeyhole')}`)
  }
  const logoutButton=()=>!integrated?'':`<button type="button" class="lg-out" title="${esc(account.label)} 로그아웃" data-act="auth:logout" aria-haspopup="dialog" aria-label="${esc(account.label)} 로그아웃"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M9 12h12m-5-5 5 5-5 5"/></svg><span>로그아웃</span></button>`
  const previewControl=()=>familyPreview()?btn('미리보기 끝내기','auth:back','secondary','X'):''
  function act(command){
-  const [name,value]=command.split(':')
+  const [name,value,target]=command.split(':')
+  if(name==='team')return switchTeam(value,target)
   if(!account){
    if(name==='signup'||name==='login'){if(!$('form[aria-busy]'))location.hash=name;return}
    if(name==='demos')return chooseDemo()
@@ -249,6 +271,6 @@ const auth=(()=>{
   if(name==='confirm'&&modal.open&&modal.querySelector('[data-act="auth:confirm"]'))logout()
  }
  const identity=role=>integrated&&account?.role===role?account.id:''
- return {identity,start,refresh,demo,entryScreen,resolve,operator,signedIn,canRoute,allowedAction,previewControl,logoutButton,act,familyPreview,personalKey,personalName,excludes,
+ return {identity,teamTabs,canSwitchTeam,start,refresh,demo,entryScreen,resolve,operator,signedIn,canRoute,allowedAction,previewControl,logoutButton,act,familyPreview,personalKey,personalName,excludes,
   beginFamily:key=>{if(account?.role==='T'&&route==='T07-1')previewKey=key}}
 })()

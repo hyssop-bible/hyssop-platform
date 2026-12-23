@@ -30,7 +30,7 @@ const platform=(()=>{
   $('#mobile').innerHTML=ids.slice(0,4).map(id=>nav(id,true)).join('')+`<button data-act="ad:menu" class="nav-link" ${ids.indexOf(route)>3?'aria-current="page"':''}>${icon('Menu',20)}전체</button>`
   $('#header').innerHTML=`<div class="bar"><div class="only-mobile">${wordmark}</div><div class="crumb">${icon('CalendarDays')}${fmt(today,true)}</div><div class="tools">${changeRole()}<button class="account" data-act="ad:help" aria-label="관리자 시안 이용 안내"><i>${icon('ShieldCheck',20)}</i><span>관리자</span></button>${auth.logoutButton()}</div></div>`
   const screen=route==='A03'?roleAccess:route==='A01'||route==='A02'?memberAdmin:resourceAdmin
-  $('#main').innerHTML=`<div class="page-title"><h1>${PAGES[route]}</h1>${route==='A01'?link('A03','접근 권한 설정','','ShieldCheck'):btn('변경 이력','ad:log','quiet','Clock')}</div><div class="ad-content">${screen.view(route)}</div>`
+  $('#main').innerHTML=`<div class="page-title"><h1>${PAGES[route]}</h1>${route==='A01'?link('A03','접근 권한 설정','','ShieldCheck'):btn('변경 이력','ad:log','quiet','Clock')}</div><div class="ad-content">${auth.teamTabs("관리할 팀")}${screen.view(route)}</div>`
   $$('.ad-content tr,.am-approval-row').forEach(row=>{
    const title=row.querySelector('tbody th,td strong,div strong')?.textContent
    if(title)row.querySelectorAll('[data-act]').forEach(b=>b.setAttribute('aria-label',title+' '+b.textContent))

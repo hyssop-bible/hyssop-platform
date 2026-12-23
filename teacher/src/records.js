@@ -1,17 +1,17 @@
 const recordsUI = (() => {
   const lessons = [
-    { date: '2026.12.12', title: currentLessonName, team: '1팀' },
-    { date: '2026.11.14', title: '돌아온 아들', team: '1팀' }
+    { date: '2026.12.12', title: currentLessonName, team: teamName },
+    { date: '2026.11.14', title: previousLessonName, team: teamName }
   ];
   const questions = [
-    { name: '주제 설명과 연극', prompt: '주제 설명과 연극에서 어떤 장면을 보았나요?' },
+    isTeamTwo?{name:'말씀과 그림 활동',prompt:'말씀을 함께 읽거나 성막의 위치를 찾을 때 어떤 표현을 보았나요?'}:{ name: '주제 설명과 연극', prompt: '주제 설명과 연극에서 어떤 장면을 보았나요?' },
     { name: '전체 활동', prompt: '전체 활동에서 어떤 참여와 표현을 보았나요?' },
     { name: '개별수업', prompt: '개별수업에서 어떤 반응과 도움이 있었나요?' }
   ];
   const book=createRecordBook(lessons);
   const surveyQuestions=book.questions;
   let notesOpen=false, sharingOpen=false, focusSharing=false;
-  const directions = ['2과 복습', '3과 진행', '계속 의논'];
+  const directions = isTeamTwo?['이번 말씀 복습','다음 주제 진행','계속 의논']:['2과 복습', '3과 진행', '계속 의논'];
   const states = lessons.map((_, index) => ({
     record: {
       status: ['','', ''],
@@ -35,7 +35,7 @@ const recordsUI = (() => {
     },
     feedback: index === 0 ? [
       { activity: '그림 고르기', suggestion: '보기 수 줄이기', status: '제안', id: 1, example: true },
-      { activity: '연극 복습', suggestion: '기다리는 시간 늘리기', status: '제안', id: 2, example: true }
+      { activity: isTeamTwo?'성막 스티커':'연극 복습', suggestion: '기다리는 시간 늘리기', status: '제안', id: 2, example: true }
     ] : [],
     feedbackDraft: { activity: '그림 고르기', suggestion: '' },
     surveyOpen: 0
@@ -106,7 +106,7 @@ const recordsUI = (() => {
   const note = (body, tone = 'info', name = 'Info') => `<div class="hy-message ${tone}">${icon(name,18)}<span>${body}</span></div>`;
   const blank = message => `<div class="empty rc-empty">${icon('ClipboardList',26)}<p>${message}</p></div>`;
   const rowLink = (title, subtitle, screen, name, status = '') => `<a class="hy-item rc-link" href="#${screen}">${icon(name,22)}<span><strong>${title}</strong><small>${subtitle}</small></span>${status}${icon('ChevronRight',18)}</a>`;
-  const lessonSelect = () => `<div class="rc-context"><label class="hy-field"><span>수업 회차</span><select class="hy-input rc-select" id="rc-lesson" data-rc-scope="view" data-rc-key="lesson">${lessons.map((item,i) => `<option value="${i}"${i === selectedLesson ? ' selected' : ''}>${item.date} · ${item.title} (${item.team})</option>`).join('')}</select></label>${badge('info','1팀')}</div>`;
+  const lessonSelect = () => `<div class="rc-context"><label class="hy-field"><span>수업 회차</span><select class="hy-input rc-select" id="rc-lesson" data-rc-scope="view" data-rc-key="lesson">${lessons.map((item,i) => `<option value="${i}"${i === selectedLesson ? ' selected' : ''}>${item.date} · ${item.title} (${item.team})</option>`).join('')}</select></label>${badge('info',teamName)}</div>`;
 
   const actualFiles = () => selectedLesson === 0 && typeof usedFiles === 'function' ? usedFiles() || [] : [];
   const materials = () => {
@@ -145,7 +145,7 @@ const recordsUI = (() => {
     return `<div class="stack">
       ${book.form(selectedLesson,lessonSelect())}
       <details class="rb-detail rb-notes" ${notesOpen?'open':''}><summary>수업 자료와 개인 메모 (선택)</summary><div class="stack">
-      ${panel(`<div class="hy-split"><h2>실제 진행</h2>${badge('private','개인 기록')}</div><p><strong>${lesson().title}</strong> · 주제 설명과 연극, 전체 활동, 개별수업</p><h3>사용한 자료</h3>${materials()}`)}
+      ${panel(`<div class="hy-split"><h2>실제 진행</h2>${badge('private','개인 기록')}</div><p><strong>${lesson().title}</strong> · ${questions[0].name}, 전체 활동, 개별수업</p><h3>사용한 자료</h3>${materials()}`)}
       ${note('이 기록과 학생별 관찰 원문은 개인 기록에 남습니다. '+(ownerId()?'저장 후 이 브라우저에서 내 계정으로 다시 볼 수 있습니다. ':'이번 창에만 남는 미리보기입니다. ')+'팀에 나눌 내용은 아래에서 따로 작성할 수 있습니다.','private','LockKeyhole')}
       ${panel(`
         ${heading('수업 전체 메모')}
@@ -219,7 +219,7 @@ const recordsUI = (() => {
     const items = model.feedback.filter(item=>feedbackFilter==='전체'||item.status===feedbackFilter);
     return `<div class="stack">${lessonSelect()}
       ${panel(`<h2>수업 개선 제안</h2>
-        ${select('활동','feedbackDraft','activity',['그림 고르기','연극 복습','전체 활동','개별수업','기타'],draft.activity)}
+        ${select('활동','feedbackDraft','activity',['그림 고르기',isTeamTwo?'성막 스티커':'연극 복습','전체 활동','개별수업','기타'],draft.activity)}
         ${area('제안할 의견','feedbackDraft','suggestion',draft.suggestion,'도움이 된 점이나 바꾸고 싶은 점')}
         <div class="hy-row rc-end">${btn('의견 추가','r:feedback-add','','Plus')}</div>`)}
       ${panel(`<div class="hy-split"><h2>활동별 의견</h2>${badge('info',`${items.length}개`)}</div>

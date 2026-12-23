@@ -10,7 +10,7 @@ function createRecordBook(lessons) {
     ['학부모 만족도','가정 복습 자료가 도움이 되었나요?', [['도움이 됨',5],['보통',2],['보완 필요',1]]],
     ['일회성 의견 수렴','다음 모임은 어느 시간대가 편하신가요?', [['토요일 오전',3],['토요일 오후',4]]]
   ];
-  const lessonQuestions = ['목자가 양을 찾는 장면에서 어떤 반응을 보았나요?', '아들이 돌아오는 장면에서 어떤 반응을 보았나요?'];
+  const lessonQuestions = isTeamTwo?['성막을 놓을 자리를 어떻게 찾았나요? 어떤 설명이 이해에 도움이 되었나요?', '모세와 성막을 배울 때 어떤 말이나 그림에 반응했나요?']:['목자가 양을 찾는 장면에서 어떤 반응을 보았나요?', '아들이 돌아오는 장면에서 어떤 반응을 보았나요?'];
   const text = v=>typeof v==='string';
   const choice = (q,v)=>v===''||q.options.includes(v);
   const valid = row=>row && ['google','native'].includes(row.source) &&
@@ -287,8 +287,8 @@ function createRecordBook(lessons) {
       const sampleA=s==='A';
       const answers=sampleA?['그림 선택','스스로 참여']:['말·몸짓','기다릴 시간'];
       row.answers=row.answers.map((a,n)=>a||answers[n]);
-      if(!row.scene)row.scene=[['두 그림 중 목자가 양을 안은 그림을 가리켰어요.','조금 기다리니 양을 가리키며 손을 흔들었어요.'],['아들을 맞는 그림을 골랐어요.','잠시 뒤 아버지 인형 쪽으로 손을 뻗었어요.']][i][sampleA?0:1];
-      if(!row.next)row.next=sampleA?'다음에도 그림 두 장을 놓고 기다려 보기':'대답하기 전에 기다릴 시간을 더 주기';
+      if(!row.scene)row.scene=isTeamTwo?[['성막 그림을 골라 가운데 자리를 짚었어요.','장막을 손으로 하나씩 따라가다 가운데서 멈췄어요.'],['돌판 그림을 보고 모세를 가리켰어요.','성막 카드 쪽을 바라보고 손을 뻗었어요.']][i][sampleA?0:1]:[['두 그림 중 목자가 양을 안은 그림을 가리켰어요.','조금 기다리니 양을 가리키며 손을 흔들었어요.'],['아들을 맞는 그림을 골랐어요.','잠시 뒤 아버지 인형 쪽으로 손을 뻗었어요.']][i][sampleA?0:1];
+      if(!row.next)row.next=isTeamTwo?'다음에는 성막과 장막을 나란히 두고 차이 살펴보기':sampleA?'다음에도 그림 두 장을 놓고 기다려 보기':'대답하기 전에 기다릴 시간을 더 주기';
       row.dirty=true;
       render();toast('빈칸에 예시 답변을 넣었습니다.');
       return;

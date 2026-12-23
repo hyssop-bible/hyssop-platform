@@ -3,34 +3,34 @@ const peopleUI = (() => {
     {
       letter: 'A', name: '가상 학생 A', teacher: '교사 A', assistant: '교사 B',
       checked: '2026. 11. 14.', modes: '그림으로 표현 · 실물 고르기',
-      memo: '그림 두 장을 보여 주고 한 장을 선택하도록 기다리기. 짧은 문장으로 질문하기.',
-      alternate: '양 인형을 직접 손에 쥐고 움직여 보는 활동',
+      memo: isTeamTwo?'성막과 열두 지파 그림을 한 장씩 보여 주고 스티커를 고를 시간을 주기.':'그림 두 장을 보여 주고 한 장을 선택하도록 기다리기. 짧은 문장으로 질문하기.',
+      alternate: isTeamTwo?'큰 성막 그림을 열두 지파 가운데에 올려 보는 활동':'양 인형을 직접 손에 쥐고 움직여 보는 활동',
       period: '2026. 12. 01. – 12. 31.', handover: false,
       records: [
         { month: '12', type: '성경수업', date: '12.12 토', title: currentLessonName, status: '미확인', activity: '확인 전', material: '확인 전' },
-        { month: '11', type: '성경수업', date: '11.14 토', title: '돌아온 아들', status: '참여', activity: '전체수업 연극 · 개별 그림 카드 선택', material: '그림 카드 (가상 예시)' }
+        { month: '11', type: '성경수업', date: '11.14 토', title: previousLessonName, status: '참여', activity: isTeamTwo?'전체수업 · 성막 그림 선택':'전체수업 연극 · 개별 그림 카드 선택', material: '그림 카드 (가상 예시)' }
       ],
-      observation: { activity: '개별수업 · 그림 고르기', status: '미관찰', question: '', expression: '', help: '확인 어려움', next: '그림 두 장 중 고르기', saved: false }
+      observation: { activity: isTeamTwo?'개별수업 · 성막 스티커 붙이기':'개별수업 · 그림 고르기', status: '미관찰', question: '', expression: '', help: '확인 어려움', next: isTeamTwo?'성막과 말씀 카드 중 한 장 고르기':'그림 두 장 중 고르기', saved: false }
     },
     {
       letter: 'B', name: '가상 학생 B', teacher: '교사 A', assistant: '교사 C',
       checked: '2026. 11. 14.', modes: '손짓 · 따라 하기',
-      memo: '한 번에 하나씩 제안하고 손짓으로 답할 시간을 주기.',
-      alternate: '역할 놀이 대신 인형을 놓아 보고 가리키기',
+      memo: isTeamTwo?'말씀 카드를 한 장씩 제시하고 손짓으로 답할 시간을 주기.':'한 번에 하나씩 제안하고 손짓으로 답할 시간을 주기.',
+      alternate: isTeamTwo?'성막 색칠 또는 성막의 자리를 손으로 가리키기':'역할 놀이 대신 인형을 놓아 보고 가리키기',
       period: '2026. 12. 01. – 12. 31.', handover: true,
       records: [
         { month: '12', type: '성경수업', date: '12.12 토', title: currentLessonName, status: '미확인', activity: '확인 전', material: '확인 전' },
-        { month: '11', type: '성경수업', date: '11.14 토', title: '돌아온 아들', status: '참여', activity: '전체수업 연극 · 개별 실물 활동', material: '인형 (가상 예시)' }
+        { month: '11', type: '성경수업', date: '11.14 토', title: previousLessonName, status: '참여', activity: isTeamTwo?'전체수업 · 성막 색칠':'전체수업 연극 · 개별 실물 활동', material: isTeamTwo?'성막 활동지 (가상 예시)':'인형 (가상 예시)' }
       ],
-      observation: { activity: '개별수업 · 인형 활동', status: '미관찰', question: '', expression: '', help: '확인 어려움', next: '', saved: false }
+      observation: { activity: isTeamTwo?'개별수업 · 말씀 카드 선택':'개별수업 · 인형 활동', status: '미관찰', question: '', expression: '', help: '확인 어려움', next: isTeamTwo?'말씀 카드 한 장을 고르고 따라 쓰기':'', saved: false }
     }
   ];
   let allFamilies = [
-    { name: '가상 가정 A', date: '12.08', subject: '집에서 편했던 놀이', text: '집에서는 작은 인형을 숨겨 놓았다가 찾는 활동을 함께 해 보았어요.', unread: true, reply: '', saved: false },
+    { name: '가상 가정 A', date: '12.08', subject: '집에서 편했던 놀이', text: isTeamTwo?'집에서는 그림 카드 중 마음에 드는 한 장을 골라 보았어요.':'집에서는 작은 인형을 숨겨 놓았다가 찾는 활동을 함께 해 보았어요.', unread: true, reply: '', saved: false },
     { name: '가상 가정 B', date: '12.07', subject: '12월 수업 준비물 문의', text: '이번 수업에 따로 가져갈 준비물이 있을까요?', unread: true, reply: '', saved: false }
   ];
   let notice = {
-    title: '12월 성경수업 안내', body: '안녕하세요. 12월 12일 토요일 1팀 성경수업에서는 ‘'+currentLessonName+'’ 이야기를 함께 나눕니다. 목자가 양을 돌보는 모습을 살펴보고 간단한 그림 놀이를 합니다. 편하게 참여할 수 있도록 준비하겠습니다.',
+    title: '12월 성경수업 안내', body: '안녕하세요. 12월 12일 토요일 '+teamName+' 성경수업에서는 ‘'+currentLessonName+'’ 이야기를 함께 나눕니다. '+(isTeamTwo?'열두 지파 가운데 성막 스티커를 붙여 보고, 말씀이 육신 되어 오신 예수님과 열두 제자를 살펴봅니다.':'목자가 양을 돌보는 모습을 살펴보고 간단한 그림 놀이를 합니다.')+' 편하게 참여할 수 있도록 준비하겠습니다.',
     scope: '선택 전', drawing: false, saved: false, lessonDate:''
   };
   let review = {
@@ -38,6 +38,11 @@ const peopleUI = (() => {
     question: '양을 다시 찾았을 때 어떤 마음이었을까요?', method: '말, 손짓, 표정 등 가정에서 편한 방식으로 참여해요.', saved: false, attached: false
   };
   let students=allStudents,families=allFamilies
+  if(isTeamTwo)Object.assign(review,{
+    title:'가운데 성막을 놓아 보아요',materials:'종이, 색연필 또는 작은 스티커',
+    steps:'1. 종이에 열두 지파를 함께 그려 보아요.\n2. 성막 그림을 열두 지파 가운데에 놓아요.\n3. 우리 가운데 오신 예수님 이야기를 함께 읽어요.',
+    question:'성막을 어디에 놓았나요? 우리 가운데 누가 오셨나요?'
+  });
   function syncScope(){
     const person=students[selected],home=families[selectedFamily]
     students=allStudents.filter(s=>access.assigned(s.letter))
@@ -46,7 +51,7 @@ const peopleUI = (() => {
     selectedFamily=Math.max(0,families.indexOf(home))
     if(!recipients().includes(notice.scope))notice.scope='선택 전'
   }
-  const recipients=()=>['선택 전',...(families.length===allFamilies.length?['1팀 가상 가정 전체']:[]),...families.map(f=>f.name)]
+  const recipients=()=>['선택 전',...(families.length===allFamilies.length?[teamName+' 가상 가정 전체']:[]),...families.map(f=>f.name)]
   let selected = 0;
   let selectedFamily = 0;
   let familyFilter = '전체';
@@ -87,14 +92,14 @@ const peopleUI = (() => {
   const familyCount = () => families.filter(f => f.unread).length;
 
   function profileIntro() {
-    return '<div class="pp-identity hy-panel hy-split"><div class="hy-row"><span class="pp-avatar">'+esc(student().letter)+'</span><div>'+title(student().name)+subtitle('1팀 · 담당 학생 (가상)')+'</div></div>'+
+    return '<div class="pp-identity hy-panel hy-split"><div class="hy-row"><span class="pp-avatar">'+esc(student().letter)+'</span><div>'+title(student().name)+subtitle(teamName+' · 담당 학생 (가상)')+'</div></div>'+
       field('학생 선택','selected',student().name,students.map(s=>s.name))+'</div>';
   }
   function studentHome() {
     return '<div class="pp-split"><div class="stack">'+panel(
-      '<div class="section-title">'+title('내 담당 학생')+badge('info',students.length+'명')+'</div><div class="hy-list">'+students.map((s,i)=>item('UserRound',s.name,'1팀 · '+s.teacher+' 주담당','p:student:'+i)).join('')+'</div>'
-    )+panel(title('이번 수업 준비')+'<div class="pp-context"><div class="pp-context-icon">'+icon('BookOpen',24)+'</div><div><strong>'+currentLessonName+'</strong>'+subtitle('12월 12일 토요일 · 1팀')+'</div></div>'+
-      '<p>그림 카드와 실물 활동, 질문 뒤 기다리는 시간을 마련합니다.</p>'+link('T03-3','개별수업 준비','secondary','ArrowRight'))+'</div><div class="stack">'+panel(
+      '<div class="section-title">'+title('내 담당 학생')+badge('info',students.length+'명')+'</div><div class="hy-list">'+students.map((s,i)=>item('UserRound',s.name,teamName+' · '+s.teacher+' 주담당','p:student:'+i)).join('')+'</div>'
+    )+panel(title('이번 수업 준비')+'<div class="pp-context"><div class="pp-context-icon">'+icon('BookOpen',24)+'</div><div><strong>'+currentLessonName+'</strong>'+subtitle('12월 12일 토요일 · '+teamName)+'</div></div>'+
+      '<p>'+(isTeamTwo?'성막 스티커와 말씀 카드, 질문 뒤 기다리는 시간을 마련합니다.':'그림 카드와 실물 활동, 질문 뒤 기다리는 시간을 마련합니다.')+'</p>'+link('T03-3','개별수업 준비','secondary','ArrowRight'))+'</div><div class="stack">'+panel(
       title('기록 바로가기')+'<div class="hy-list">'+item('CalendarDays','수업 참여 기록','날짜별 참여 및 실제 활동','p:go:T04-3')+item('NotebookPen','학생별 관찰 기록','표현과 도움, 다음 시도','p:go:T04-4')+item('UsersRound','담당 교사','주담당·보조와 인수인계','p:go:T04-2')+'</div>'
       )+message('private','LockKeyhole','가상 학생의 예시 화면입니다. 선택한 학생의 정보만 상세 화면에 표시합니다.')+'</div></div>';
   }
@@ -106,7 +111,7 @@ const peopleUI = (() => {
     )+panel(
       title('담당과 최근 기록')+
       '<div class="hy-list">'+item('UsersRound','담당 교사',s.teacher+' · '+s.assistant,'p:go:T04-2')+
-      item('CalendarDays','수업 참여 기록','11월 14일 · 돌아온 아들','p:go:T04-3')+
+      item('CalendarDays','수업 참여 기록','11월 14일 · '+previousLessonName,'p:go:T04-3')+
       item('NotebookPen','관찰 기록',s.observation.saved?'개인 초안 저장됨':'이번 회차 기록하기','p:go:T04-4')+'</div>'
     )+'</div><div class="hy-panel hy-split"><div>'+title('12월 12일 · '+currentLessonName)+subtitle('공통 목표에 맞는 개별수업 준비')+'</div>'+link('T03-3','개별수업 준비','','ArrowRight')+'</div></div>';
   }
@@ -134,8 +139,8 @@ const peopleUI = (() => {
     return '<div class="stack">'+profileIntro()+recordsUI.history(student().letter)+message('private','LockKeyhole','교사 개인 초안 · 예시 기록이며 회의록과 가정 화면에 공유되지 않습니다.')+
       '<div class="pp-split"><div class="stack">'+panel(
       '<div class="section-title">'+title('관찰 장면')+badge(o.saved?'success':'notice',o.saved?'초안 저장됨':'작성 중')+'</div>'+
-      '<div class="pp-context"><div class="pp-context-icon">'+icon('CalendarDays')+'</div><div><strong>12월 12일 · '+currentLessonName+'</strong>'+subtitle('1팀 성경수업')+'</div></div>'+
-      field('활동','obs.activity',o.activity,['개별수업 · 그림 고르기','개별수업 · 인형 활동','전체수업 · 연극','전체수업 · 활동'])+
+      '<div class="pp-context"><div class="pp-context-icon">'+icon('CalendarDays')+'</div><div><strong>12월 12일 · '+currentLessonName+'</strong>'+subtitle(teamName+' 성경수업')+'</div></div>'+
+      field('활동','obs.activity',o.activity,isTeamTwo?['개별수업 · 성막 스티커 붙이기','개별수업 · 말씀 카드 선택','전체수업 · 성막과 열두 지파','전체수업 · 말씀 이야기']:['개별수업 · 그림 고르기','개별수업 · 인형 활동','전체수업 · 연극','전체수업 · 활동'])+
       field('관찰 상태','obs.status',o.status,['미관찰','직접 관찰','확인 어려움','안 다룸'])+
       area('어떤 질문을 했나요?','obs.question',o.question,'질문이나 활동 상황을 입력')+
       area('어떤 말·손짓·그림 선택이 있었나요?','obs.expression',o.expression,'관찰한 표현을 그대로 기록')
@@ -161,19 +166,19 @@ const peopleUI = (() => {
   function announcement() {
     const online=!!classData.id('T')
     const useDraft=online&&access.allowed('T03-6')&&draft
-    const context=online?'<div class="pp-context"><div class="pp-context-icon">'+icon('CalendarDays',24)+'</div><div><strong>1팀 가정통신문</strong>'+subtitle(notice.lessonDate?fmt(notice.lessonDate,true):'수업 정보를 확인하고 내용을 작성하세요.')+'</div></div>':''
+    const context=online?'<div class="pp-context"><div class="pp-context-icon">'+icon('CalendarDays',24)+'</div><div><strong>'+teamName+' 가정통신문</strong>'+subtitle(notice.lessonDate?fmt(notice.lessonDate,true):'수업 정보를 확인하고 내용을 작성하세요.')+'</div></div>':''
     const actions=online?
       hint('초안은 내 계정에만 저장됩니다. 받을 계정을 확인한 후 보내세요.')+
       btn('가정에 보내기','p:publish','','ArrowRight')+btn('부모님 공간에서 보기','p:notice-full','secondary','Eye')+
       '<div class="hy-row">'+btn('초안 저장','p:save-notice','quiet','Check')+btn('간단 미리보기','p:notice-preview','quiet','Eye')+'</div>':''
     return '<div class="pp-split"><div class="stack">'+panel(
       '<div class="section-title">'+title('보호자용 안내문')+(online?'<small id="ex-note-state">'+(notice.saved?'초안 저장됨':'자동 저장')+'</small>':badge(notice.saved?'success':'notice',notice.saved?'초안 저장됨':'작성 중'))+'</div>'+
-      (online?context:'<div class="pp-context"><div class="pp-context-icon">'+icon('CalendarDays',24)+'</div><div><strong>12월 12일 토요일 · 1팀</strong>'+subtitle('주제 · '+currentLessonName)+'</div></div>')+
+      (online?context:'<div class="pp-context"><div class="pp-context-icon">'+icon('CalendarDays',24)+'</div><div><strong>12월 12일 토요일 · '+teamName+'</strong>'+subtitle('주제 · '+currentLessonName)+'</div></div>')+
       (useDraft?btn('수업 초안에서 가져오기','p:import','secondary','BookOpen'):online&&access.allowed('T03-6')?link('T03-6','수업 초안 열기','quiet'):'')+
       field('제목','notice.title',notice.title)+area('안내 내용','notice.body',notice.body,'가정에 전할 내용을 작성해 주세요.',7)
     )+panel(
       title('첨부 후보')+
-      (access.file(2)&&resourceAdmin.drawing()?'<label class="hy-choice"><input type="checkbox" data-pp-bind="notice.drawing" '+(notice.drawing?'checked':'')+'><span>목자와 양 그림 카드 (공유 검토 예시)</span></label>':message('notice','LockKeyhole','현재 첨부할 수 있는 그림 카드가 없습니다.'))+
+      (access.file(2)&&resourceAdmin.drawing()?'<label class="hy-choice"><input type="checkbox" data-pp-bind="notice.drawing" '+(notice.drawing?'checked':'')+'><span>'+(isTeamTwo?'성막 그림 카드':'목자와 양 그림 카드')+' (공유 검토 예시)</span></label>':message('notice','LockKeyhole','현재 첨부할 수 있는 그림 카드가 없습니다.'))+
       '<div class="pp-blocked">'+icon('LockKeyhole')+'<span>교사용 사진 · 공유 동의 확인 전</span>'+badge('private','보류')+'</div>'+
       (review.attached?'<div class="pp-blocked">'+icon('BookOpenCheck')+'<span>'+esc(review.title)+'</span>'+btn('연결 해제','p:detach-review','quiet','X')+'</div>':link('T07-3','가정 복습 활동 준비','secondary','Plus'))
     )+'</div><div class="stack">'+panel(
@@ -203,7 +208,7 @@ const peopleUI = (() => {
   function homeReview() {
     return '<div class="pp-split"><div class="stack">'+panel(
       '<div class="section-title">'+title('가정에서 함께할 활동')+badge(review.attached?'success':'notice',review.attached?'안내문 연결됨':'작성 중')+'</div>'+
-      '<div class="pp-context">'+icon('BookOpen',24)+'<div><strong>'+currentLessonName+'</strong>'+subtitle('12월 12일 · 1팀')+'</div></div>'+
+      '<div class="pp-context">'+icon('BookOpen',24)+'<div><strong>'+currentLessonName+'</strong>'+subtitle('12월 12일 · '+teamName)+'</div></div>'+
       field('활동 제목','review.title',review.title)+field('준비물','review.materials',review.materials)+
       area('놀이 순서','review.steps',review.steps,'집에서 쉽게 할 수 있는 순서를 적어 주세요.',5)+
       area('질문 한 가지','review.question',review.question)+area('참여 방법','review.method',review.method)
@@ -243,7 +248,7 @@ const peopleUI = (() => {
         student().request=assignmentDraft; closeDialog(); render(); toast('배정 확인 요청을 초안으로 남겼습니다.'); break;
       case 'record': {
         const row=student().records[Number(value)];
-        dialog(row.date+' · '+row.title,'<div class="hy-stack">'+badge('info','가상 참여 기록')+meta('수업 목표',row.title===currentLessonName?'목자가 양을 돌보는 모습을 살펴보기':'돌아온 아들을 맞이하는 아버지의 마음 살펴보기')+meta('참여 상태',row.status)+meta('실제 활동',row.activity)+meta('사용 자료',row.material)+meta('담당 교사',student().teacher)+'</div>',row.month==='12'?btn('관찰 기록 열기','p:open-observation','','ArrowRight'):btn('참여 목록으로','p:close','secondary'));
+        dialog(row.date+' · '+row.title,'<div class="hy-stack">'+badge('info','가상 참여 기록')+meta('수업 목표',row.title===currentLessonName?(isTeamTwo?lessonGoal:'목자가 양을 돌보는 모습을 살펴보기'):(isTeamTwo?'모세와 율법, 성막을 살펴보기':'돌아온 아들을 맞이하는 아버지의 마음 살펴보기'))+meta('참여 상태',row.status)+meta('실제 활동',row.activity)+meta('사용 자료',row.material)+meta('담당 교사',student().teacher)+'</div>',row.month==='12'?btn('관찰 기록 열기','p:open-observation','','ArrowRight'):btn('참여 목록으로','p:close','secondary'));
         break;
       }
       case 'open-observation': closeDialog(); go('T04-4'); break;
@@ -255,8 +260,8 @@ const peopleUI = (() => {
       case 'save-notice': notice.saved=true; if(!classData.saveNotice(notice,review)){notice.saved=false;break} render(); toast('가정 안내문을 초안으로 저장했습니다.'); break;
       case 'notice-full': familyUI.preview(notice,review); break;
       case 'notice-preview': {
-        const attachment = notice.drawing&&access.file(2)&&resourceAdmin.drawing()?'<div class="pp-blocked">'+icon('Image')+'<span>목자와 양 그림 카드 · 예시 첨부</span></div>':'';
-        dialog('부모님 화면 미리보기','<div class="hy-stack">'+message(notice.scope==='선택 전'?'notice':'info','Eye','수신 범위 · '+notice.scope)+'<div class="pp-parent-preview hy-stack"><div>'+subtitle('우슬초 · 1팀')+'<h3>'+esc(notice.title||'제목 없는 안내문')+'</h3>'+subtitle(classData.id('T')?(notice.lessonDate?fmt(notice.lessonDate,true):'가정통신문'):'12월 12일 토요일 · 성경수업')+'</div><p>'+esc(notice.body)+'</p>'+attachment+(review.attached?reviewCard():'')+'</div></div>',btn('닫기','p:close','secondary')+btn('부모님 공간에서 보기','p:notice-full','','ArrowRight'));
+        const attachment = notice.drawing&&access.file(2)&&resourceAdmin.drawing()?'<div class="pp-blocked">'+icon('Image')+'<span>'+(isTeamTwo?'성막 그림 카드':'목자와 양 그림 카드')+' · 예시 첨부</span></div>':'';
+        dialog('부모님 화면 미리보기','<div class="hy-stack">'+message(notice.scope==='선택 전'?'notice':'info','Eye','수신 범위 · '+notice.scope)+'<div class="pp-parent-preview hy-stack"><div>'+subtitle('우슬초 · '+teamName)+'<h3>'+esc(notice.title||'제목 없는 안내문')+'</h3>'+subtitle(classData.id('T')?(notice.lessonDate?fmt(notice.lessonDate,true):'가정통신문'):'12월 12일 토요일 · 성경수업')+'</div><p>'+esc(notice.body)+'</p>'+attachment+(review.attached?reviewCard():'')+'</div></div>',btn('닫기','p:close','secondary')+btn('부모님 공간에서 보기','p:notice-full','','ArrowRight'));
         break;
       }
       case 'family': selectedFamily=Number(value); go('T07-2'); break;

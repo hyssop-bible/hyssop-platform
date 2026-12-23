@@ -122,3 +122,8 @@ body.is-student{--sd-gap:clamp(16px,4vw,48px);--sd-dark:#32482b;--hy-focus:#2358
  .is-student .sd-modal .dialog-actions{margin-top:8px}
  .is-student .sd-modal{max-height:calc(100dvh - 20px)}
 }
+
+/* Keep both illustrated cards legible and the tent scene intact on a small screen. */
+.sd-today .sd-teamtwo{width:min(100%,580px,70svh)}
+.sd-today .sd-teamtwo svg{width:100%;margin-left:0}
+.sd-lesson-name{margin:0 0 12px;font-size:clamp(1rem,2vw,1.25rem);font-weight:650;color:var(--hy-muted);word-break:keep-all}

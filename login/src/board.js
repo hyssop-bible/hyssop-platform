@@ -5,6 +5,8 @@ const board=(()=>{
  const samples=[
   {uid:'winter',kind:'공지',by:'우슬초 교사팀',title:christmasNotice,at:'2026-12-08T09:00:00+09:00',
    body:christmasText},
+  {uid:'tent',kind:'이야기',by:'2팀 교사',title:'열두 지파 가운데 성막을 놓아 보세요',at:'2026-12-07T18:00:00+09:00',
+   body:'2팀에서는 지난 시간에 배운 성막을 다시 살펴봅니다. 가정에서도 종이 한 장에 장막을 그려 보고 가운데에 성막을 놓아 보세요. 손으로 짚거나 눈길로 가운데를 찾아도 좋아요.'},
   {uid:'lamb',kind:'질문',by:'학부모 A',title:'집에서도 양 찾기 놀이를 해 보고 싶어요',at:'2026-12-07T17:30:00+09:00',
    body:'이번 주 말씀을 집에서도 함께 나눠 보고 싶습니다. 양 인형이 없을 때는 어떤 걸로 놀이하면 좋을까요?'},
   {uid:'answer',parent:'lamb',by:'우슬초 선생님',body:'종이에 양을 그려 책이나 쿠션 뒤에 살짝 숨겨 보세요. 찾은 곳을 손으로 가리키거나 함께 꺼내 봐도 좋아요.',at:'2026-12-07T18:40:00+09:00'},
@@ -21,13 +23,16 @@ const board=(()=>{
  const teacher=()=>route==='T08'
  function author(key=route){
   if(!allowed(key))return ''
-  if(integrated)return auth.identity(key[0])
+  if(integrated){
+   const owner=auth.identity(key[0])
+   return owner&&isTeamTwo?'2/'+owner:owner
+  }
   return key==='T08'?'teacher':'parent-'+familyKey().toLowerCase()
  }
  function displayName(){
   const name=auth.personalName()
   const role=teacher()?'교사':'학부모'
-  return name?name+' · '+role:teacher()?'우슬초 선생님':role+' '+familyKey()
+  return (isTeamTwo?'2팀 · ':'')+(name?name+' · '+role:teacher()?'우슬초 선생님':role+' '+familyKey())
  }
  let filter='전체',query='',editing=null
  function reset(){filter='전체';query='';editing=null}

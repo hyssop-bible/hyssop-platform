@@ -558,6 +558,11 @@ body.is-student{--sd-gap:clamp(16px,4vw,48px);--sd-dark:#32482b;--hy-focus:#2358
  .is-student .sd-modal{max-height:calc(100dvh - 20px)}
 }
 
+/* Keep both illustrated cards legible and the tent scene intact on a small screen. */
+.sd-today .sd-teamtwo{width:min(100%,580px,70svh)}
+.sd-today .sd-teamtwo svg{width:100%;margin-left:0}
+.sd-lesson-name{margin:0 0 12px;font-size:clamp(1rem,2vw,1.25rem);font-weight:650;color:var(--hy-muted);word-break:keep-all}
+
 .sa-shell {
   display: grid;
   gap: 24px;
@@ -1000,6 +1005,12 @@ body.is-student{--sd-gap:clamp(16px,4vw,48px);--sd-dark:#32482b;--hy-focus:#2358
   margin:0 auto;
   width:min(100%,720px);
 }
+.sm-story{position:relative;aspect-ratio:16/9;background:#f5f7ef}
+.student-root .sm-story .tent-scene,.sm-story .sm-bible{position:absolute;inset:0;width:100%;height:100%}
+.student-root .sm-story .sm-bible svg{height:100%;width:100%}
+.sm-story .sm-bible,.sm-story[data-step="0"] .tent-center,.sm-story[data-step="2"] .tent-scene{opacity:0}
+.sm-story[data-step="2"] .sm-bible{opacity:1}
+.sm-story:not(.sm-still) :is(.tent-center,.tent-scene,.sm-bible){transition:opacity .55s ease}
 .student-root .sm-caption {
   text-align:center;
   font-size:1.5rem;
@@ -1247,12 +1258,55 @@ function go(id){
  else location.hash=id
 }
 
+// Team selection is a demo profile switch, not an authentication mechanism.
+// Reloading the workspace also clears transient selections, open records and media.
+const isTeamTwo=new URLSearchParams(location.search).get('team')==='2'
+const teamName=isTeamTwo?'2팀':'1팀'
+const otherTeam=isTeamTwo?'1팀':'2팀'
+const currentLessonName=isTeamTwo?'우리 가운데 거하신 예수님':'길 잃은 양'
+const previousLessonName=isTeamTwo?'모세와 율법, 성막':'돌아온 아들'
+const lessonRef=isTeamTwo?'요한복음 1장 14절':'요한복음 10장 11절'
+const lessonGoal=isTeamTwo?'성막과 열두 지파를 살펴보고 우리 가운데 오신 예수님을 배웁니다.':'목자가 양을 끝까지 돌보는 모습을 통해 하나님의 사랑을 알아봅니다.'
+const lessonTheme=isTeamTwo?'은혜와 진리':'하나님의 사랑'
+const teamTwoArt=(()=>{
+ const tents=[[119,59],[180,50],[240,59],[73,87],[51,124],[66,160],[287,87],[309,124],[294,160],[115,185],[180,195],[245,185]]
+ return `<svg class="tent-scene" viewBox="0 0 360 230" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <circle cx="258" cy="36" r="23" fill="#efbc59"/>
+ <path fill="#fff" d="M38 43q-1-9 11-9c3-16 25-18 31-5q16-3 17 14zM185 26q0-8 10-8c4-11 21-12 25 1q9 0 10 7z"/>
+ <path d="M6 124Q59 60 114 78Q162 41 207 69Q254 41 288 66L318 63L351 127Z" fill="#e8caaa"/>
+ <path fill="#efd9ad" d="M9 126Q38 91 91 96Q135 66 202 89Q259 62 312 101L352 128Z"/>
+ <ellipse fill="#f3dfb9" cx="180" cy="139" rx="178" ry="77"/>
+ <ellipse fill="#faedcf" cx="180" cy="133" rx="145" ry="62"/>
+ ${tents.map(([x,y],i)=>`<g transform="translate(${x} ${y})" stroke-linejoin="round">
+ <ellipse cy="14" rx="24" ry="5" fill="#b98753" opacity=".22"/>
+ <path d="M-21 12L-8-10 11-9 22 12Z" fill="${['#b17a55','#759487','#bd8158'][i%3]}" stroke="#73573f" stroke-width="1.7"/>
+ <path d="M-21 12L-8-10 4 12Z" fill="#fff5db" stroke="#73573f" stroke-width="1.7"/>
+ <path d="M-13 12L-8 1-4 12Z" fill="#73573f"/></g>`).join('')}
+ <g class="tent-center"><path fill="#dbc094" d="M104 155L123 108H239L264 155L250 169H116Z"/>
+ <g stroke="#79503c" stroke-width="2.3" stroke-linejoin="round">
+ <path fill="#fff9eb" d="M102 151L118 99H242L258 151V160H102Z"/>
+ <path fill="#8c5442" d="M133 112L153 80H217L236 112V140H133Z"/>
+ <path fill="#c77950" d="M128 113L150 74H218L241 113Z"/>
+ <path d="M150 74L175 113H128Z" fill="#ffe3a6"/>
+ <path d="M133 113H175V141H133Z" fill="#fff2d9"/>
+ <path d="M144 141V114H165V141" fill="#527b8e"/>
+ <path d="M102 139H258V161H102Z" fill="#fff8e6"/>
+ <path d="M100 136V163M126 136V163M152 136V163M208 136V163M234 136V163M260 136V163"/>
+ <path d="M153 137H207V161H153Z" fill="#984960"/>
+ <path stroke="#e9ac57" d="M163 139V161M197 139V161"/>
+ <path stroke="#fff2dc" d="M172 139V161M188 139V161"/>
+ <path d="M176 137H184V161H176Z" fill="#60708b" stroke="none"/>
+ </g></g></svg>`
+})()
+
 const studioUI=(()=>{
   const colors=[
     ['#f08d6d','주황'], ['#eed581','노랑'], ['#b4c672','연두'],
     ['#a3b9d1','하늘'], ['#c1a4c2','보라'], ['#a77855','갈색']
   ]
-  const regions=[
+  const regions=isTeamTwo?[
+    ['roof','지붕'], ['wall','벽'], ['curtain','휘장'], ['door','입구'], ['court','울타리'], ['ground','땅'], ['sun','해']
+  ]:[
     ['sun','해'], ['grass','풀'], ['body','양털'], ['wool','머리털'],
     ['face','얼굴'], ['ear','귀'], ['leg','다리'], ['bell','방울'], ['flower','꽃']
   ]
@@ -1303,7 +1357,7 @@ const studioUI=(()=>{
        new Date(item.date).toISOString()!==item.date)return false
     if(item.mode==='color')return item.fills&&typeof item.fills==='object'&&!Array.isArray(item.fills)&&
       Object.entries(item.fills).every(([id,value])=>regions.some(([region])=>region===id)&&isColor(value))
-    return item.mode==='trace'&&['목자','양'].includes(item.word)&&typeof item.image==='string'&&
+    return item.mode==='trace'&&(isTeamTwo?['성막','말씀']:['목자','양']).includes(item.word)&&typeof item.image==='string'&&
       item.image.length<1900000&&item.image.startsWith(png)&&/^[A-Za-z0-9+/]+={0,2}$/.test(item.image.slice(png.length))
   }
   function readWork(path){
@@ -1343,6 +1397,27 @@ const studioUI=(()=>{
     modal.dataset.workId=id
     return true
   }
+
+  function tabernacle(fills={},editable=false){
+    const fill=name=>`fill="${isColor(fills[name])?fills[name]:'#fff'}" ${editable?`data-sa-region="${name}"`:''}`
+    return `<svg class="sa-lamb" viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="울타리 안에 있는 성막 그림">
+      <g stroke="#756856" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="382" cy="48" r="28" ${fill('sun')}/>
+        <path d="M25 216l205-75 205 75-205 65z" ${fill('ground')}/>
+        <path d="M25 195v21l205 65v-22zM435 195v21l-205 65v-22z" ${fill('court')}/>
+        <path d="M28 195l110-40m185 0 109 40" fill="none" stroke-width="8" pointer-events="none"/>
+        <path d="M105 105L230 63l125 42v108l-125 34-125-34z" ${fill('wall')}/>
+        <path d="M230 64v182" fill="none" stroke="#a99b8c" pointer-events="none"/>
+        <path d="M87 106L230 38l143 68-18 22-125-59-125 59z" ${fill('roof')}/>
+        <path d="M147 133l65-22v112l-65-17z" ${fill('curtain')}/>
+        <path d="M164 132l31-10v95l-31-8z" ${fill('door')}/>
+        <path d="M250 140l78-26m-78 46 78-26m-78 52 78-26" fill="none" stroke="#a99b8c" pointer-events="none"/>
+      </g>
+    </svg>`
+  }
+  const colorArt=(fills={},editable=false)=>isTeamTwo?tabernacle(fills,editable):lamb(fills,editable)
+  const colorLabel=isTeamTwo?'성막 색칠하기':'양 그림 색칠하기'
+  const sampleFills=isTeamTwo?{roof:'#f08d6d',wall:'#eed581',curtain:'#c1a4c2',door:'#a3b9d1',court:'#a77855',ground:'#b4c672',sun:'#eed581'}:{body:'#b4c672',wool:'#fff',face:'#f08d6d',sun:'#eed581',grass:'#b4c672',flower:'#c1a4c2'}
 
   function lamb(fills={},editable=false){
     const fill=(name)=>`fill="${isColor(fills[name])?fills[name]:'#fff'}" ${editable?`data-sa-region="${name}"`:''}`
@@ -1391,21 +1466,21 @@ const studioUI=(()=>{
     const modes=modeList()
     if(!modes.length)return `<p class="sa-info">오늘은 말씀 그림을 함께 봐요.</p>${btn('말씀 보기','art:home','large')}`
     return `<div class="sa-choose">${modes.map(mode=>`<button type="button" class="sa-mode" data-act="art:mode:${mode}">
-      ${mode==='color'?lamb({body:'#b4c672',wool:'#fff',face:'#f08d6d',sun:'#eed581',grass:'#b4c672',flower:'#c1a4c2'}):`<span class="sa-letter" aria-hidden="true">${esc(studentWord())}</span>`}
-      <strong>${mode==='color'?'양 그림 색칠하기':esc(studentWord())+' 글자 따라 쓰기'}</strong>
+      ${mode==='color'?colorArt(sampleFills):`<span class="sa-letter" aria-hidden="true">${esc(studentWord())}</span>`}
+      <strong>${mode==='color'?colorLabel:esc(studentWord())+' 글자 따라 쓰기'}</strong>
     </button>`).join('')}</div>`
   }
   function editor(mode){
     if(mode==='trace')traceDraft()
     return `<div class="sa-editor">
       <div class="sa-editor-intro">
-        <h1>${mode==='color'?'양 그림 색칠하기':esc(studentWord())+' 따라 쓰기'}</h1>
+        <h1>${mode==='color'?colorLabel:esc(studentWord())+' 따라 쓰기'}</h1>
         ${modeList().length>1?button('활동 고르기','choose','secondary'):''}
       </div>
       <p class="sa-prompt">${mode==='color'?'색을 고르고 그림을 눌러요.':'글자를 따라 천천히 그려요.'}</p>
       <div class="sa-workarea">
         <div class="sa-drawing" id="sa-drawing">
-          ${mode==='color'?lamb(current().fills,true):`<canvas id="sa-canvas" width="800" height="420" role="img" aria-label="${esc(current().word)} 글자 따라 쓰기 그림"></canvas>`}
+          ${mode==='color'?colorArt(current().fills,true):`<canvas id="sa-canvas" width="800" height="420" role="img" aria-label="${esc(current().word)} 글자 따라 쓰기 그림"></canvas>`}
         </div>
         ${palette()}
       </div>
@@ -1424,7 +1499,7 @@ const studioUI=(()=>{
     return new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'long',day:'numeric'}).format(new Date(date))
   }
   function picture(work,preview=false){
-    return work.mode==='color'?lamb(work.fills):`<img src="${esc(work.image)}" alt="${esc(work.word)} 따라 쓰기 작품" ${preview?'class="sa-full-art"':'loading="lazy"'}>`
+    return work.mode==='color'?colorArt(work.fills):`<img src="${esc(work.image)}" alt="${esc(work.word)} 따라 쓰기 작품" ${preview?'class="sa-full-art"':'loading="lazy"'}>`
   }
   const shareLabel=shown=>shown?'가족과 선생님도 볼 수 있어요.':'나만 볼 수 있어요.'
   function gallery(){
@@ -1736,8 +1811,8 @@ const studentMedia=(()=>{
  let selected='',audio=null,frame=0,owner='',playing=false
  let looping=false,volume=.65,muted=false,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
  const allowed=kind=>['video','music'].includes(kind)&&studentAllows(kind)
- const duration=()=>selected==='video'?5.175:24
- const title=kind=>kind==='video'?'목자와 양':'평온한 들판'
+ const duration=()=>selected==='video'&&!isTeamTwo?5.175:24
+ const title=kind=>kind==='video'?(isTeamTwo?currentLessonName:'목자와 양'):'평온한 들판'
  const format=seconds=>`${Math.floor(seconds/60)}:${String(Math.floor(seconds%60)).padStart(2,'0')}`
  const sheep=(x,y,size,cls='')=>`<g transform="translate(${x} ${y}) scale(${size})"><g class="${cls}">
    <ellipse cx="0" cy="33" rx="42" ry="7" fill="#aabd80"/>
@@ -1748,7 +1823,26 @@ const studentMedia=(()=>{
    <path d="M22-25Q34-38 46-25Q32-16 22-25" fill="#fffdfa"/>
    <circle cx="39" cy="-12" r="2.4" fill="#493e36"/><path d="M38-3q4 3 8-1" stroke="#7d6250" stroke-width="1.7" fill="none" stroke-linecap="round"/>
  </g></g>`
- const scene=()=>`<svg viewBox="0 0 640 360" role="img" aria-label="푸른 들판에 함께 있는 목자와 양 두 마리">
+ const story=[
+  ['열두 지파의 장막','이스라엘 열두 지파가 장막을 쳤어요.'],
+  ['장막들 한가운데 있는 성막','사람들이 사는 장막 가운데 성막이 있었어요.'],
+  ['펼친 성경책','예수님이 우리 가운데 오셨어요.']
+ ]
+ const storyScene=()=>`<div class="sm-story" role="img" aria-label="열두 지파의 장막과 성막">
+   ${teamTwoArt}<div class="sm-bible">${teamTwoWord}</div>
+  </div>`
+ function showStory(time,caption){
+  const scene=document.querySelector('.sm-player .sm-story')
+  if(!scene)return
+  const index=time<8?0:time<16?1:2
+  if(scene.dataset.step!==String(index)){
+   scene.dataset.step=String(index)
+   scene.setAttribute('aria-label',story[index][0])
+   caption.textContent=story[index][1]
+  }
+  scene.classList.toggle('sm-still',reduced)
+ }
+ const scene=()=>isTeamTwo?storyScene():`<svg viewBox="0 0 640 360" role="img" aria-label="푸른 들판에 함께 있는 목자와 양 두 마리">
   <rect width="640" height="360" fill="#e7f0f6"/>
   <circle cx="529" cy="65" r="35" fill="#eed581"/>
   <g class="sm-cloud" fill="#fff"><path d="M55 65Q43 52 65 48Q68 24 93 30Q109 29 116 47Q147 39 150 65Z"/><path d="M350 59Q345 45 365 44Q368 24 387 29Q410 26 414 44Q435 43 432 59Z"/></g>
@@ -1783,14 +1877,14 @@ const studentMedia=(()=>{
  </svg>`
  const card=kind=>`<button class="sm-choice" type="button" aria-label="${title(kind)}, ${kind==='video'?'영상 보기':studentActivities.music}" data-act="sm:open:${kind}">
    <span class="sm-picture">${kind==='video'?scene():musicArt()}</span>
-   <span class="sm-choice-copy"><strong>${title(kind)}</strong><span>${kind==='video'?'영상 보기 · 0:05':studentActivities.music+' · 0:24'}</span></span>
+   <span class="sm-choice-copy"><strong>${title(kind)}</strong><span>${kind==='video'?(isTeamTwo?'그림 이야기 · 0:24':'영상 보기 · 0:05'):studentActivities.music+' · 0:24'}</span></span>
    <span class="sm-next" aria-hidden="true">›</span></button>`
  const control=(label,action,classes='',state='')=>`<button class="sm-control ${classes}" type="button" data-act="sm:${action}" ${state}>${label}</button>`
  function view(){
   if(!allowed(selected)){leave();selected=''}
   if(!selected){
    const choices=['video','music'].filter(allowed)
-   return `<section class="sm-media"><h1>${PAGES.S05}</h1>${choices.length?`<div class="sm-choices">${choices.map(card).join('')}</div>`:
+   return `<section class="sm-media"><h1>${PAGES.S05}</h1>${isTeamTwo?'<p>성막 그림 이야기를 보거나 편안한 음악을 들어요.</p>':''}${choices.length?`<div class="sm-choices">${choices.map(card).join('')}</div>`:
    `<p>오늘 준비된 영상과 음악이 없어요.</p>${control('오늘 말씀 보기','word','sm-primary')}`}</section>`
   }
   const isVideo=selected==='video'
@@ -1798,8 +1892,8 @@ const studentMedia=(()=>{
   return `<section class="sm-media sm-player">
    <div class="sm-heading"><h1>${title(selected)}</h1>${control('목록 보기','list')}</div>
    <div class="sm-stage ${isVideo?'sm-video-stage':'sm-music-stage'}">${isVideo?scene():musicArt()}</div>
-   ${isVideo?`<p class="sm-caption" id="smCaption">나는 선한 목자라.</p>`:''}
-   <audio id="smAudio" preload="metadata" aria-label="${title(selected)}" src="${isVideo?CLIPS.lamb:MUSIC}"></audio>
+   ${isVideo?`<p class="sm-caption" id="smCaption">${isTeamTwo?story[0][1]:"나는 선한 목자라."}</p>`:''}
+   <audio id="smAudio" preload="metadata" aria-label="${title(selected)}" src="${isVideo&&!isTeamTwo?CLIPS.lamb:MUSIC}"></audio>
    <div class="sm-seek">
     <span aria-hidden="true" id="smTime">0:00</span>
     <input type="range" id="smSeek" aria-label="재생 위치" aria-valuetext="0초" min="0" max="${length}" value="0" step="0.1">
@@ -1840,6 +1934,7 @@ const studentMedia=(()=>{
   document.getElementById('smTime').textContent=format(time)
   if(selected==='video'){
    const caption=document.getElementById('smCaption')
+   if(isTeamTwo)return showStory(time,caption)
    const text=time<1.6?'나는 선한 목자라.':'목자가 양을 돌보듯이 예수님은 우리를 사랑하세요.'
    if(caption.textContent!==text)caption.textContent=text
    const cloud=document.querySelector('.sm-player .sm-cloud')
@@ -1986,8 +2081,8 @@ const studentMedia=(()=>{
 const studentIds=['S01','S02','S03','S04','S05','S06']
 const studentSymbols=['House','LayoutGrid','Pointer','Brush','Play','Images']
 const studentPlans={
- A:{pick:true,color:true,trace:true,video:true,music:true,choices:2,first:0,word:'목자',large:false,guided:false},
- B:{pick:true,color:true,trace:false,video:false,music:false,choices:2,first:1,word:'양',large:true,guided:true}
+ A:{pick:true,color:true,trace:true,video:true,music:true,choices:2,first:0,word:isTeamTwo?'성막':'목자',large:false,guided:false},
+ B:{pick:true,color:true,trace:false,video:false,music:false,choices:2,first:1,word:isTeamTwo?'말씀':'양',large:true,guided:true}
 }
 let studentProfile='A'
 const studentKey=()=>studentProfile
@@ -1996,23 +2091,33 @@ const studentWord=()=>studentPlan().word
 const studentAllows=kind=>studentOnly?studentPlan()[kind]===true:access.activity(kind)
 const studentOnly=ENTRY==='S01'
 const isStudent=()=>studentIds.includes(route)
-const studentActivities={pick:'그림 고르기',color:'양 그림 색칠하기',trace:'글자 따라 쓰기',video:'말씀 영상',music:PAGES.S05}
-const pickQuestions=[
+const studentActivities={pick:isTeamTwo?'성막과 말씀 찾기':'그림 고르기',color:isTeamTwo?'성막 색칠하기':'양 그림 색칠하기',trace:'글자 따라 쓰기',video:isTeamTwo?'성막 그림 이야기':'말씀 영상',music:PAGES.S05}
+const pickQuestions=isTeamTwo?[
+ {q:'이스라엘 백성들 가운데에는 무엇이 있었을까요?',clip:'tabernacle',choices:['tabernacle','tent','word'],answer:'tabernacle'},
+ {q:'말씀을 찾아볼까요?',clip:'word',choices:['tent','word','tabernacle'],answer:'word'},
+ {q:'성막을 찾아볼까요?',clip:'tabernacle',choices:['word','tabernacle','tent'],answer:'tabernacle'}
+]:[
  {q:'양을 돌보는 사람은 누구일까요?',clip:'shepherd',choices:['shepherd','sheep','leaf']},
  {q:'양을 찾아볼까요?',clip:'sheep',choices:['sheep','leaf','shepherd']},
  {q:'나뭇잎을 찾아볼까요?',clip:'leaf',choices:['sheep','leaf','shepherd']}
 ]
 const studentRoute=kind=>({pick:'S03',color:'S04',trace:'S04',video:'S05',music:'S05'})[kind]
 const canOpen=id=>!studentOnly?access.allowed(id):id==='S03'?studentAllows('pick'):id==='S04'?(studentAllows('color')||studentAllows('trace')):id==='S05'?(studentAllows('video')||studentAllows('music')):true
+const teamTwoTabernacle=`<svg viewBox="0 0 240 180" aria-hidden="true"><ellipse cx="120" cy="149" rx="93" ry="15" fill="#ebdfcc"/><g stroke="#765b4b" stroke-width="3" stroke-linejoin="round"><path d="M37 74L122 30l82 44v72H37z" fill="#cfc1aa"/><path d="M30 76L122 25l92 51-18 14-74-42-75 42z" fill="#a95f4f"/><path d="M91 83h63v63H91z" fill="#e9c981"/><path d="M92 84l20 2v61H92zm41 2l21-2v63h-21z" fill="#9275a0"/><path d="M37 146h166" stroke="#765b4b" stroke-width="5" stroke-linecap="round"/></g></svg>`
+const teamTwoTent=`<svg viewBox="0 0 240 180" aria-hidden="true"><ellipse cx="121" cy="150" rx="90" ry="13" fill="#ebdfcc"/><path d="M28 145L118 44l94 101Z" fill="#d5bc87" stroke="#896d42" stroke-width="3" stroke-linejoin="round"/><path d="M118 44v101H73l45-88 44 88h-44" fill="#a78b61" stroke="#896d42" stroke-width="3"/><path d="M118 35v16m-99 85h17m175 0h11" stroke="#896d42" stroke-width="3" stroke-linecap="round"/></svg>`
+const teamTwoWord=`<svg viewBox="0 0 240 180" aria-hidden="true"><g stroke="#765b4b" stroke-width="3" stroke-linejoin="round"><rect x="44" y="32" width="152" height="117" rx="11" fill="#bfa270"/><path d="M120 45Q86 31 52 46v92q38-11 68 5 30-16 68-5V46q-34-15-68-1Z" fill="#fff9ea"/><path d="M120 45v98" fill="none"/><path d="M64 66q22-7 41 1m-41 17q22-7 41 1m-41 17q22-7 41 1m31-36q22-7 41-1m-41 18q22-7 41-1m-41 18q22-7 41-1" stroke="#baad92" stroke-linecap="round"/></g></svg>`
+const teamTwoShort='예수님이 우리 가운데 오셨어요.'
+const teamTwoLong='말씀이 사람의 몸으로 오셔서 우리와 함께 지내셨어요.'
 const studentUI=(()=>{
- const art={sheep:LAMB,shepherd:SHEPHERD,leaf:`<svg viewBox="0 0 240 200" aria-hidden="true">
+ const art={tabernacle:teamTwoTabernacle,tent:teamTwoTent,word:teamTwoWord,sheep:LAMB,shepherd:SHEPHERD,leaf:`<svg viewBox="0 0 240 200" aria-hidden="true">
  <path d="M57 156C15 54 122 55 184 15Q229 160 87 174Z" fill="#a6c36b" stroke="#577439" stroke-width="4"/>
  <path d="M38 189Q112 103 166 56M72 147l2-42m20 17 47 6m-19-35 5-29" fill="none" stroke="#516b3b" stroke-width="7" stroke-linecap="round"/></svg>`}
- const names={sheep:'양',shepherd:'목자',leaf:'나뭇잎'}
- let returnTo='',opener=null,index=0,picked='',expanded=false,sound=null,soundControl=null
+ const names={tabernacle:'성막',tent:'장막',word:'말씀',sheep:'양',shepherd:'목자',leaf:'나뭇잎'}
+ let returnTo='',opener=null,index=0,picked='',expanded=false,sound=null,soundControl=null,utterance=null
  const kinds=()=>Object.keys(studentActivities).filter(studentAllows)
  function stopSound(){
   if(sound){sound.onended=null;sound.pause();sound=null}
+  if(utterance){utterance.onend=null;utterance.onerror=null;window.speechSynthesis?.cancel();utterance=null}
   if(soundControl){soundControl.innerHTML=soundControl.dataset.labelHtml;soundControl.setAttribute('aria-pressed','false');soundControl=null}
  }
  function quiet(){
@@ -2023,6 +2128,17 @@ const studentUI=(()=>{
  function listen(key,button){
   const active=button===soundControl;stopSound()
   if(active)return
+  if(isTeamTwo){
+   const speech=window.speechSynthesis
+   const localVoice=speech?.getVoices().find(voice=>voice.localService&&voice.lang.startsWith('ko'))
+   if(!localVoice||!window.SpeechSynthesisUtterance){toast('기기에서 한국어 음성을 사용할 수 없어요. 화면의 글을 함께 읽어 보세요.');return}
+   const message=key==='intro'?teamTwoShort:key==='verse'?teamTwoLong:pickQuestions[index].q
+   const reading=new SpeechSynthesisUtterance(message)
+   reading.voice=localVoice;reading.lang='ko-KR';reading.rate=.85;utterance=reading
+   soundControl=button;button.dataset.labelHtml=button.innerHTML
+   button.innerHTML=icon('Pause',24)+'멈추기';button.setAttribute('aria-pressed','true')
+   reading.onend=stopSound;reading.onerror=stopSound;speech.speak(reading);return
+  }
   const s=new Audio(READINGS[key]);sound=s;soundControl=button
   button.dataset.labelHtml=button.innerHTML
   button.innerHTML=icon('Pause',24)+'멈추기';button.setAttribute('aria-pressed','true')
@@ -2088,20 +2204,21 @@ const studentUI=(()=>{
  function home(){
   const primary=kinds().length&&canOpen('S02')?'<button data-act="sd:jump:S02" class="hy-btn large">활동 시작 '+icon('ArrowRight',23)+'</button>':
    kinds().length?btn('활동 고르기','sd:menu','large','LayoutGrid'):canOpen('S06')?link('S06','내 작품','large','Images'):''
-  const title=expanded?'나는 선한 목자라<br>선한 목자는 양들을 위하여<br>목숨을 버리거니와':'나는 선한 목자라'
+  const title=isTeamTwo?(expanded?teamTwoLong:teamTwoShort):expanded?'나는 선한 목자라<br>선한 목자는 양들을 위하여<br>목숨을 버리거니와':'나는 선한 목자라'
   return `<section class="sd-today ${expanded?'expanded':''}">
-   <div class="sd-scene" role="img" aria-label="들판에서 목자가 양 세 마리를 돌보고 있어요.">${FIELD}</div>
+   ${isTeamTwo?`<p class="sd-lesson-name">${teamName} · ${currentLessonName}</p>`:''}
+   <div class="sd-scene ${isTeamTwo?'sd-teamtwo':''}" role="img" aria-label="${isTeamTwo?'이스라엘 백성들의 장막 가운데 있는 성막':'들판에서 목자가 양 세 마리를 돌보고 있어요.'}">${isTeamTwo?teamTwoArt:FIELD}</div>
    <h1>${title}</h1>
-   <div class="sd-source"><span>요한복음 10장 11절${expanded?'':' 앞부분'} · 개역한글</span><button data-act="sd:verse" aria-expanded="${expanded}">${expanded?'짧게 보기':'한 절 보기'}${icon(expanded?'Minus':'Plus',18)}</button></div>
-   <div class="sd-actions">${listenButton(expanded?'verse':'intro','말씀 듣기')}${primary}</div>
+   <div class="sd-source"><span>${isTeamTwo?lessonRef+' · 쉬운 말 풀이':'요한복음 10장 11절'+(expanded?'':' 앞부분')+' · 개역한글'}</span><button data-act="sd:verse" aria-expanded="${expanded}">${expanded?'짧게 보기':isTeamTwo?'자세히 보기':'한 절 보기'}${icon(expanded?'Minus':'Plus',18)}</button></div>
+   <div class="sd-actions">${listenButton(expanded?'verse':'intro',isTeamTwo?'풀이 듣기':'말씀 듣기')}${primary}</div>
   </section>`
  }
  function activityArt(k){
-  if(k==='pick')return `<div class="sd-pair">${SHEPHERD}${LAMB}</div>`
+  if(k==='pick')return `<div class="sd-pair">${isTeamTwo?teamTwoTabernacle+teamTwoWord:SHEPHERD+LAMB}</div>`
   if(k==='trace')return `<b class="sd-trace">${studentWord()}</b>`
-  if(k==='color')return `<div class="sd-swatch">${LAMB}<span><i></i><i></i><i></i></span></div>`
+  if(k==='color')return `<div class="sd-swatch">${isTeamTwo?teamTwoTabernacle:LAMB}<span><i></i><i></i><i></i></span></div>`
   if(k==='music')return `<svg viewBox="0 0 200 130" aria-hidden="true"><path d="M65 104V35L149 15V87" fill="none" stroke="#567846" stroke-linejoin="round" stroke-width="10"/><path d="M65 55L149 35" stroke="#567846" stroke-width="10"/><ellipse fill="#759754" cx="51" cy="104" rx="19" ry="15"/><ellipse fill="#759754" cx="135" cy="88" rx="19" ry="15"/></svg>`
-  return MEADOW
+  return isTeamTwo?teamTwoWord:MEADOW
  }
  function activities(){
   const items=kinds()
@@ -2113,7 +2230,7 @@ const studentUI=(()=>{
  function pictures(){
   const {q,clip,choices}=pickQuestions[index]
   return `<section class="sd-pictures"><div class="sd-question"><h1>${q}</h1>${listenButton(clip,'질문 듣기')}</div>
-  ${picked?`<div class="sd-picked"><div aria-hidden="true">${art[picked]}</div><h2 tabindex="-1" id="sd-result">${names[picked]}${picked==='shepherd'?'를':'을'} 골랐어요.</h2></div>
+  ${picked?`<div class="sd-picked"><div aria-hidden="true">${art[picked]}</div><h2 tabindex="-1" id="sd-result">${isTeamTwo?(picked===pickQuestions[index].answer?names[picked]+'을 찾았어요!':names[picked]+'을 골랐어요. 다시 찾아볼까요?'):names[picked]+(picked==='shepherd'?'를':'을')+' 골랐어요.'}</h2></div>
    <div class="sd-actions">${btn('다시 고르기','sd:retry','secondary large','RotateCcw')}${btn('다음 그림','sd:next','large','ArrowRight')}</div>`:
   `<div class="sd-images">${choices.slice(0,studentPlan().choices).map(k=>`<button data-act="sd:pick:${k}"><span aria-hidden="true">${art[k]}</span><strong>${names[k]}</strong></button>`).join('')}</div>
   <p>${studentPlan().guided?'손으로 가리켜도 좋아요. 선생님과 함께 골라요.':'그림을 하나 눌러 보세요.'}</p>`}
@@ -2147,7 +2264,7 @@ const studentUI=(()=>{
  }
  function rest(){
   quiet()
-  dialog('잠깐 쉬어요',`<div class="sd-pause">${LAMB}<p>준비되면 다시 시작해요.</p></div>`,btn('이어서 하기','close','large','Play'),'sd-modal sd-rest')
+  dialog('잠깐 쉬어요',`<div class="sd-pause">${isTeamTwo?teamTwoTabernacle:LAMB}<p>준비되면 다시 시작해요.</p></div>`,btn('이어서 하기','close','large','Play'),'sd-modal sd-rest')
  }
  function act(action,el){
   const [prefix,a,x]=action.split(':')

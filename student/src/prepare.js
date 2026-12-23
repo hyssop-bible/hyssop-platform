@@ -7,9 +7,9 @@ const teacherTools=(()=>{
   const plan=studentPlan()
   const available=Object.keys(studentActivities).filter(k=>access.permits(studentRoute(k))&&resourceAdmin.activity(k))
   const count=Object.keys(studentActivities).filter(studentAllows).length
-  const details={pick:pickQuestions[plan.first].q,color:'양과 들판',trace:plan.word,video:'목자와 양 · 5초',music:'평온한 들판 · 24초'}
+  const details={pick:pickQuestions[plan.first].q,color:isTeamTwo?'성막 · 지붕과 휘장':'양과 들판',trace:plan.word,video:isTeamTwo?'우리 가운데 거하신 예수님 · 24초':'목자와 양 · 5초',music:'평온한 들판 · 24초'}
   return `<section class="prep"><div class="prep-title"><div><h2>디지털 교구 준비</h2>
-   <p>학생에게 보여 줄 활동을 선택하세요.</p></div>
+   <p>${isTeamTwo?teamName+' · '+currentLessonName+'에 사용할 활동을 선택하세요.':'학생에게 보여 줄 활동을 선택하세요.'}</p></div>
    ${btn('학생 화면으로 보기','prep:preview','','Eye')}</div>
    <div class="prep-layout">
    <div><h3>오늘의 활동 <span>${count}개</span></h3>
@@ -23,7 +23,7 @@ const teacherTools=(()=>{
    <div class="prep-settings"><h3>학생별 설정</h3>
     ${field('미리 볼 학생',select('tool-profile','미리 볼 학생',access.roster.filter(access.assigned).map(k=>[k,'학생 '+k]),studentProfile).replace('<select ','<select data-plan="profile" '))}
     ${studentAllows('pick')?setting('first','첫 번째 질문',pickQuestions.map(({q},i)=>[String(i),q]))+setting('choices','한 번에 보여 줄 그림',[['2','두 장'],['3','세 장']]):''}
-    ${studentAllows('trace')?setting('word','따라 쓸 글자',['목자','양']):''}
+    ${studentAllows('trace')?setting('word','따라 쓸 글자',isTeamTwo?['성막','말씀']:['목자','양']):''}
     <div class="prep-check">${check('large','큰 글자로 시작')+check('guided','함께 고르는 방법 안내')}</div>
    </div></div>
    ${hint('미리보기에는 학생 이름과 교사 기록이 나오지 않습니다. 미리보기 끝내기 또는 Esc 키로 돌아오세요.','LockKeyhole')}

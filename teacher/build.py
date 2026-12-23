@@ -49,7 +49,7 @@ def modules(folder,names):
     return [folder/(name+'.js') for name in names.split()]
 for space,entry in [('통합','A01'), ('학생','S01'), ('교사','T01'), ('부모님','P01')]:
     template = read(src/'page.html').replace('/*ENTRY*/',embed(entry))
-    scripts = [src/'shared.js']
+    scripts = [src/'shared.js', src/'teams.js']
     styles = [system/'tokens.css', system/'components.css', src/'app.css']
     data = dict(assets, PAGES=student_pages, CLIPS={'lamb':clips['lamb']})
     if entry=='S01':

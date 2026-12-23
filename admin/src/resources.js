@@ -15,7 +15,7 @@ const resourceAdmin=(()=>{
   const defaultPermissions=(team='approved',family='pending')=>({team,family,external:'pending'})
   const baseFiles=files.map(f=>({
     key:String(f.id),name:f.name,type:f.type,session:sessions[f.session].name,version:f.version,
-    source:f.source,team:sessions[f.session].team,audience:sessions[f.session].team==='2팀'?'teachers':'team',permissions:defaultPermissions('approved',f.id===2?'approved':'pending'),
+    source:f.source,team:sessions[f.session].team,audience:f.session===3?'teachers':'team',permissions:defaultPermissions('approved',f.id===2?'approved':'pending'),
     history:['시안 초기값 · 수업용 보관'+(f.id===2?' 및 가정 공유':'')+' 승인']
   }))
   const meetingResource={
@@ -45,7 +45,7 @@ const resourceAdmin=(()=>{
   const canUse=(r,p)=>!!r&&r.permissions[p]==='approved'&&consentValid(r,p)&&(p!=='team'||r.audience!=='draft')
   const teacherFile=i=>{
     const item=byKey(String(i))
-    return canUse(item,'team')&&(item.audience==='teachers'||['1팀','공동'].includes(item.team))
+    return canUse(item,'team')&&(item.audience==='teachers'||[teamName,'공동'].includes(item.team))
   }
   const drawing=()=>canUse(byKey('2'),'family')
   const meeting=()=>canUse(meetingResource,'team')

@@ -23,7 +23,7 @@ const exchange=(()=>{
    toast(field==='scope'?'받을 가정을 선택해 주세요.':'통신문 제목과 내용을 모두 입력해 주세요.');return
   }
   dialog('가정에 보내기',`<h3>${esc(note.title)}</h3>${showMessage(note.body)}
-    ${note.drawing&&access.file(2)&&resourceAdmin.drawing()?'<p>첨부 · 목자와 양 그림 카드</p>':''}
+    ${note.drawing&&access.file(2)&&resourceAdmin.drawing()?'<p>첨부 · '+(isTeamTwo?'성막 그림 카드':'목자와 양 그림 카드')+'</p>':''}
     ${review.attached?'<p>가정 복습 · '+esc(review.title)+'</p>':''}
     <fieldset class="ex-targets"><legend>받는 계정</legend>${targets.map(m=>`<label class="hy-choice"><input type="checkbox" data-addr value="${esc(m.id)}" checked><span>가정 ${m.key} · ${esc(person(m))}</span></label>`).join('')}</fieldset>
     ${hint('같은 브라우저에서 선택한 계정에만 전달됩니다. 보낸 후 초안을 수정해도 이미 보낸 내용은 그대로 남아요.')}`,

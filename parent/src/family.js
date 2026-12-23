@@ -9,7 +9,7 @@ const familyUI=(()=>{
  const symbols=['House','CalendarDays','Heart','Images','BookOpen','MessageCircle','ClipboardList']
  const homeLink=`<a href="#P01" class="brand" aria-label="우슬초 부모님 홈"><span><img alt="" src="${LOGO}"></span>우슬초</a>`
  const initial={
-  title:'12월 성경수업 안내',body:'안녕하세요, 우슬초 1팀입니다.\n\n이번 토요일에는 아이들과 함께 ‘'+currentLessonName+'’ 이야기를 나눕니다. 목자가 잃어버린 양을 찾는 연극을 보고 그림 카드로 이야기를 다시 떠올려 볼 거예요.\n\n편안하게 움직일 수 있는 옷을 입혀 주세요. 아이가 익숙한 작은 인형이 있다면 함께 가져와도 좋습니다.\n\n토요일에 반갑게 뵙겠습니다.',
+  title:'12월 성경수업 안내',body:'안녕하세요, 우슬초 '+teamName+'입니다.\n\n이번 토요일에는 아이들과 함께 ‘'+currentLessonName+'’ 이야기를 나눕니다. '+(isTeamTwo?'열두 지파 가운데 성막 스티커를 붙여 보고 말씀이 육신 되어 우리 가운데 오신 예수님과 열두 제자를 배워요. 말씀 카드도 함께 골라 볼 거예요.\n\n편안한 옷과 개인 물병을 준비해 주세요.':'목자가 잃어버린 양을 찾는 연극을 보고 그림 카드로 이야기를 다시 떠올려 볼 거예요.\n\n편안하게 움직일 수 있는 옷을 입혀 주세요. 아이가 익숙한 작은 인형이 있다면 함께 가져와도 좋습니다.')+'\n\n토요일에 반갑게 뵙겠습니다.',
   drawing:true,review:null
  }
  const createState=()=>({read:new Set(['story','last']),confirmed:new Set(),calendar:lessonDay,filter:'전체',practice:'lamb',notes:[],draft:{topic:'수업 준비',body:''},answers:{}})
@@ -44,7 +44,7 @@ const familyUI=(()=>{
   previewCopy=null
  }
  function preview(note,activity){
-  const audience={'가상 가정 A':['A'],'가상 가정 B':['B'],'1팀 가상 가정 전체':['A','B']}[note.scope]
+  const audience={'가상 가정 A':['A'],'가상 가정 B':['B'],[teamName+' 가상 가정 전체']:['A','B']}[note.scope]
   const missing=[['title','가정통신문 제목을 입력해 주세요.'],['body','안내 내용을 입력해 주세요.'],['scope','받을 가정을 먼저 선택해 주세요.']].find(([k])=>k==='scope'?!audience:!note[k].trim())
   if(missing){
    closeDialog()
@@ -91,14 +91,14 @@ const familyUI=(()=>{
    <div class="tools">${integrated?platform.changeRole():''}
    <a class="role-hop" href="#T07-1" aria-label="${edit?'통신문 수정':'교사 공간 가정통신문 작성'}">${icon('PencilLine',16)}<span>${edit?'통신문 수정':'교사 공간'}</span></a>
    <button class="bell" data-act="fm:bell" aria-label="공지사항, 읽지 않은 글 ${unread()}개">${icon('Bell',21)}${unread()?'<i></i>':''}</button>
-   ${auth.operator()?`<button class="account" data-act="fm:family" aria-label="가상 가정 ${selected} 변경"><i>${icon('Heart',18)}</i><span>가정 ${selected}</span>${icon('ChevronDown',15)}</button>`:`<span class="lg-family">${icon('Heart',18)}가정 ${selected}</span>`}${auth.logoutButton()}</div></div>`
+   ${auth.operator()?`<button class="account" data-act="fm:family" aria-label="가상 가정 ${selected} 변경"><i>${icon('Heart',18)}</i><span>${isTeamTwo?teamName+' · ':''}가정 ${selected}</span>${icon('ChevronDown',15)}</button>`:`<span class="lg-family">${icon('Heart',18)}${isTeamTwo?teamName+' · ':''}가정 ${selected}</span>`}${auth.logoutButton()}</div></div>`
  }
  const help=()=>auth.familyPreview()?dialog('부모님 화면 미리보기','<p>통신문의 내용과 첨부 자료를 확인해 보세요. 여기서 바꾼 확인 상태와 작성한 문의는 가정에 반영되지 않습니다.</p>',btn('미리보기 끝내기','auth:back')):!auth.operator()?dialog('부모님 공간 이용 안내',`<p>가정 ${selected}의 소식과 가정통신문을 확인하세요. 가정별로 읽은 글과 확인한 통신문이 따로 표시됩니다.</p>${hint('다른 가정을 보려면 로그아웃한 뒤 해당 계정으로 로그인하세요.')}`):dialog('부모님 공간 이용 안내',`<p>12월 8일 기준의 가상 가정으로 수업 소식과 가정 활동을 체험합니다. 상단의 하트 아이콘에서 가정을 바꿀 수 있어요.</p><p>직접 쓴 가정통신문을 보려면 교사 공간에서 제목과 내용을 작성하고 수신 대상을 고른 뒤 ‘부모님 공간에서 보기’를 눌러 주세요.</p>${hint('실제로 전송되지 않습니다. 실제 개인정보는 입력하지 마세요.','LockKeyhole')}`,link('T07-1','가정통신문 작성','','PencilLine'))
  function view(){
   const id=route.split('-')[0]
   if(id==='P07')return board.view()
   const body=(id==='P01'||id==='P02')?bulletin.view(route):(id==='P03'||id==='P04')?storiesUI.view(id):practiceUI.view(id)
-  return (route==='P01'||route.includes('-')?'':`<div class="page-title"><h1>${PAGES[id]}</h1><small>1팀 · 가정 ${selected}</small></div>`)+(route==='P03'?exchange.art(selected):'')+body
+  return (route==='P01'||route.includes('-')?'':`<div class="page-title"><h1>${PAGES[id]}</h1><small>${teamName} · 가정 ${selected}</small></div>`)+(route==='P03'?exchange.art(selected):'')+body
  }
  function render(){
   const active=document.activeElement?.dataset?.act
@@ -109,7 +109,7 @@ const familyUI=(()=>{
  function act(a,x,el){
   switch(a){
   case 'help':return help()
-  case 'family':return dialog('가정 선택',`<div class="hy-list">${Object.keys(homes).filter(k=>memberAdmin.enabled("P",k)).map(k=>row('fm:switch:'+k,'가상 가정 '+k,'1팀 · 학생 '+k,'Heart',k===selected?badge('success','선택됨'):'')).join('')}</div>${hint('가정을 바꾸면 해당 가정의 소식, 수업 이야기와 작성한 문의만 보입니다.')}`)
+  case 'family':return dialog('가정 선택',`<div class="hy-list">${Object.keys(homes).filter(k=>memberAdmin.enabled("P",k)).map(k=>row('fm:switch:'+k,'가상 가정 '+k,teamName+' · 학생 '+k,'Heart',k===selected?badge('success','선택됨'):'')).join('')}</div>${hint('가정을 바꾸면 해당 가정의 소식, 수업 이야기와 작성한 문의만 보입니다.')}`)
   case 'switch':selected=x;return go('P01')
   case 'menu':return dialog('부모님 전체 메뉴',`<nav aria-label="부모님 전체 메뉴">${ids.map(id=>nav(id)).join('')}</nav>`,btn('시안 이용 안내','fm:help','quiet','CircleHelp')+btn('역할 전환','ad:switch','secondary','UsersRound')+(integrated?'':link('T07-1','교사 공간','secondary','PencilLine')))
   case 'bell':return dialog('소식과 공지',bulletin.rows(bulletin.list()),link('P01-all','전체 보기','secondary'))
