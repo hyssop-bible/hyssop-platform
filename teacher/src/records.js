@@ -108,7 +108,7 @@ const recordsUI = (() => {
   const rowLink = (title, subtitle, screen, name, status = '') => `<a class="hy-item rc-link" href="#${screen}">${icon(name,22)}<span><strong>${title}</strong><small>${subtitle}</small></span>${status}${icon('ChevronRight',18)}</a>`;
   const lessonSelect = () => `<div class="rc-context"><label class="hy-field"><span>수업 회차</span><select class="hy-input rc-select" id="rc-lesson" data-rc-scope="view" data-rc-key="lesson">${lessons.map((item,i) => `<option value="${i}"${i === selectedLesson ? ' selected' : ''}>${item.date} · ${item.title} (${item.team})</option>`).join('')}</select></label>${badge('info',teamName)}</div>`;
 
-  const actualFiles = () => selectedLesson === 0 && typeof usedFiles === 'function' ? usedFiles() || [] : [];
+  const actualFiles = () => lessonArchive.usedFor(selectedLesson).map(([id,v])=>files[id].name+' · '+v);
   const materials = () => {
     const files = actualFiles();
     return files.length
@@ -465,8 +465,24 @@ const recordsUI = (() => {
 
   function view(id) {
     const pages = {'T05':overview,'T05-1':recordForm,'T05-2':meetingPage,'T05-3':surveyPage,'T05-4':feedbackPage};
-    return `<div class="rc-view">${(pages[id]||overview)()}</div>`;
+    const returnLink=access.allowed('T06-2')?txt('bundle:'+selectedLesson,'수업 모아보기',true):'';
+    return `<div class="rc-view">${returnLink?`<div class="la-return">${returnLink}</div>`:''}${(pages[id]||overview)()}</div>`;
   }
 
-  return {view,act,stopTimer,accountChanged,history(s){state();return book.history(s)},currentLesson(){selectedLesson=0;feedbackFilter='전체'}};
+  // Never put student-level responses or private notes in the class archive.
+  function archiveInfo(index){
+    if(!access.allowed('T05')||!lessons[index])return {};
+    state();
+    const {meeting,feedback}=currentRecords[index];
+    return {
+      decision:access.allowed('T05-2')?meeting.saved:null,
+      suggestions:access.allowed('T05-4')?feedback:[],
+      progress:access.allowed('T04-4')&&access.allowed('T05-1')?book.progress(index):''
+    };
+  }
+  function currentLesson(index=0){
+    if(!lessons[index])return;
+    selectedLesson=index;feedbackFilter='전체';notesOpen=sharingOpen=focusSharing=false;
+  }
+  return {view,act,stopTimer,accountChanged,history(s){state();return book.history(s)},currentLesson,archiveInfo};
 })();

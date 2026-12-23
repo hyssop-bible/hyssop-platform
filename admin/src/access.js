@@ -47,6 +47,8 @@ const access=(()=>{
   if(x==='r'&&['agenda-add','survey-sharing','submit','preview','withdraw'].includes(v))return allowed('T05-2')
   if(x==='go'||(x==='p'&&v==='go'))return allowed(x==='go'?v:z)
   if(x==='addFiles')return allowed('T03-4')
+  if(x==='archive')return allowed('T06-2')
+  if(x==='l'&&v==='use')return allowed('T03-4')&&file(z)
   if(['find','allResults','bundle','ask'].includes(x))return allowed('T06')
   if(x==='connect')return allowed('T03-4')&&file(v)
   if(x==='file')return file(v)

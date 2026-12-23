@@ -56,11 +56,11 @@ for space,entry in [('통합','A01'), ('학생','S01'), ('교사','T01'), ('부�
         template = re.sub(r'(?m)^[ \t]*<footer>.*?</footer>\n?', '', template.replace('교사 공간','학생 공간'))
     else:
         data.update(PAGES={**pages,**student_pages,**admin_pages},CLIPS=clips,FAMILY_ART=parents_art)
-        scripts += modules(src,'model home calendar lesson library people record-book records')
+        scripts += modules(src,'model home calendar lesson library archive people record-book records')
         scripts += modules(parent,'family bulletin practice stories')
         scripts += modules(admin,'members resources access platform')
         styles += [admin/'members.css',admin/'resources.css',admin/'platform.css']
-        styles += [src/'people.css',src/'records.css',parent/'family.css',parent/'stories.css',src/'refresh.css']
+        styles += [src/'people.css',src/'records.css',parent/'family.css',parent/'stories.css',src/'refresh.css',src/'archive.css']
     scripts += modules(student,'studio media student')
     scripts += [student/'start.js'] if entry=='S01' else [student/'prepare.js',root/'login'/'src'/'accounts.js',root/'login'/'src'/'session.js',root/'login'/'src'/'class-data.js',root/'login'/'src'/'exchange.js',root/'login'/'src'/'board.js',src/'main.js']
     styles += [student/(name+'.css') for name in ['student','studio','media']]

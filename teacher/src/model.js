@@ -70,9 +70,17 @@ const lessonFiles=isTeamTwo?[
  ['사랑을 전하는 그림 카드','그림 카드',1,'개인 PC','1판','개별수업','반가운 마음을 전하는 표정과 동작을 담은 카드입니다.'],
  ['연극 장면 순서','영상',0,'개인 PC','1판','전체수업','교사 연습용 장면 순서입니다. 양을 세어 보고, 빠진 양을 찾고, 다시 만납니다.']
 ]
+// Append only. Older stored drafts and permissions refer to the original numeric IDs.
+lessonFiles.push(
+ [currentLessonName+' 발표 자료','PPT',0,'Google Drive','2판','전체수업',isTeamTwo?'① 모세와 율법　② 열두 지파와 성막　③ 우리 가운데 오신 예수님':'① 목자가 양을 세어요　② 길을 잃은 양을 찾아요　③ 목자와 양이 다시 만나요'],
+ [isTeamTwo?'성막 배치판 사진':'아버지와 아들 인형 사진','사진',1,'개인 PC','1판','수업 사진',isTeamTwo?'개별수업에서 장막과 성막을 놓은 모습입니다.':'역할극에 사용한 인형 두 개를 마주 놓은 모습입니다.'],
+ [previousLessonName+' 발표 자료','PPT',1,'Google Drive','2판','전체수업',isTeamTwo?'① 모세가 받은 율법　② 두 돌판　③ 성막의 모습':'① 집을 떠난 아들　② 아들을 기다리는 아버지　③ 아들을 반갑게 맞아 주어요'],
+ [isTeamTwo?'성막을 찾아보아요':'아들을 맞이하는 장면 찾기','활동지',1,'Google Drive','1판','개별수업',isTeamTwo?'성막이 있는 그림을 골라 손가락으로 짚어 보세요.':'아버지가 아들을 반기는 그림을 골라 보세요.']
+)
 const files=lessonFiles.map(([name,type,session,source,version,group,body],id)=>({id,name,type,session,source,version,group,body}))
 const recent=[0,1,2,3,4]
-const linked=new Map([0,1,2,3].map(i=>[i,files[i].version]))
+const baseLinks=[0,1,2,3,11]
+const linked=new Map(baseLinks.map(i=>[i,files[i].version]))
 const used=new Map(),printed=new Set(),candidates=new Map()
 const usedFiles=()=>[...used].filter(([i])=>access.file(i)).map(([i,v])=>files[i].name+' · '+v)
 let decision=null,draft=null

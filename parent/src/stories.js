@@ -137,5 +137,5 @@ const storiesUI = (() => {
     else if(action==='ask'&&currentRecord(key)){closeDialog();askTeacher(lessons[key].title)}
     else if(action==='practice'&&currentRecord(key)){closeDialog();openPractice(key)}
   }
-  return {view,act}
+  return {view,act,lessonIllustration:()=>art(isTeamTwo?'tabernacle':'welcome','11월 수업 교구 예시')}
 })()

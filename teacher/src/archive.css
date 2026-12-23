@@ -1,0 +1,72 @@
+/* Keep the teacher's lesson notebook aligned with the paper-like home view. */
+.la-index,.lesson-archive{min-width:0;overflow-wrap:anywhere;word-break:keep-all;line-height:1.6}
+.la-index h2,.la-after>h2{font-size:1.32rem;font-weight:700;letter-spacing:-.04em;line-height:1.4;margin:0}
+.la-index ul{list-style:none;padding:0;margin:16px 0 0;border-top:1px solid var(--hy-control-line)}
+.la-index li,.la-heading{display:flex;gap:20px;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--hy-line)}
+.la-index h3{font-size:1.2rem;letter-spacing:-.03em;margin:4px 0}
+.la-index .hy-btn,.lesson-archive .hy-btn{flex:none;min-height:44px}
+.la-index p,.la-index small,.lesson-archive small,.lesson-archive .la-meta{font-size:.93rem;line-height:1.55;color:var(--hy-muted);margin:0}
+.la-heading{padding:4px 0 22px;border-color:var(--hy-control-line);margin:0 0 24px}
+.la-heading h2{font-size:clamp(1.5rem,2.5vw,1.95rem);letter-spacing:-.04em;line-height:1.35;margin:6px 0 0}
+.la-heading .hy-field{max-width:100%;min-width:0}
+.la-heading .hy-input{width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}
+.la-columns{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:clamp(30px,4vw,58px)}
+.la-columns>div{min-width:0}
+.la-columns>div>*+*{margin-top:30px}
+.lesson-archive .section-title{min-height:48px;padding-bottom:8px;border-bottom:1px solid var(--hy-line);gap:4px 12px}
+.lesson-archive .text-btn,.la-return .text-btn{min-height:44px;text-align:start;font-size:.93rem}
+.la-columns .hy-item{background:transparent;padding:12px 0;gap:12px;min-width:0;border:0;text-align:left}
+.la-columns .hy-item small{margin-top:2px;font-size:.875rem}
+.la-file{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--hy-line)}
+.la-file .hy-item{flex:1;white-space:normal;min-width:0}
+.la-file .hy-item .tile{background:transparent;border-radius:0;width:24px;flex:none}
+.la-file .hy-item>span{min-width:0}
+.la-file .hy-item strong{font-weight:620;font-size:1rem;line-height:1.45}
+.la-file .hy-item:hover strong,.la-task button:hover strong{text-decoration:underline;text-underline-offset:4px;color:var(--hy-primary)}
+.la-file .hy-btn{padding-inline:12px;font-size:.9rem}
+.la-file:has(.hy-btn) .hy-item>svg{display:none}
+.la-prep .la-meta,.la-used>.la-meta,.la-photos>.la-meta,.la-conclusion p,.la-feedback p{margin:14px 0 0}
+.la-prep h3{font-size:1.1rem;line-height:1.5;letter-spacing:-.025em;margin:8px 0}
+.la-prep p,.la-conclusion p,.la-minutes p{line-height:1.65;white-space:pre-line;overflow-wrap:anywhere}
+.la-minutes h3{font-size:1rem;margin:14px 0 4px}
+.la-progress .section-title{border:0;min-height:36px}
+.la-progress .section-title>strong{font-size:.938rem;color:var(--hy-primary)}
+.la-task{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--hy-line);color:var(--hy-primary)}
+.la-task label{display:grid;place-items:center;cursor:pointer;flex:none;width:44px;min-height:54px;margin-inline:-10px -5px}
+.la-task input{width:21px;height:21px;margin:0;cursor:pointer}
+.la-task button{flex:1;text-align:start;min-width:0;color:var(--hy-ink);padding:12px 0;background:none;border:0;line-height:1.5}
+.la-task strong{font-weight:600}
+.la-task small,.la-feedback small{display:block}
+.la-task small{margin-top:2px;font-size:.875rem}
+.la-task svg{flex:none}
+.la-task:has(:checked) button{color:var(--hy-muted)}
+.la-after{margin-top:38px;border-top:1px solid var(--hy-control-line);padding-top:22px}
+.la-after>h2{margin-bottom:14px}
+.la-observation .rb-progress{margin-top:13px}
+.la-observation .hy-progress{margin-block:10px}
+.la-jumps,.la-top{display:none}
+.lesson-archive :is(.la-prep,.la-progress,.la-used,.la-after,.la-heading){scroll-margin-top:86px}
+.la-return{display:flex;justify-content:flex-end;margin:-10px 0 8px}
+@media(max-width:1000px){
+ .la-jumps,.la-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+ .la-jumps{margin:-12px 0 20px;gap:0 6px;border-bottom:1px solid var(--hy-line)}
+ .la-top{margin-top:24px;justify-content:flex-end}
+ .la-jumps .text-btn{font-size:.9rem;padding:0 1px}
+ .la-columns{grid-template-columns:minmax(0,1fr);gap:26px}
+ .la-columns>div:empty{display:none}
+ .la-columns>div>*+*{margin-top:26px}
+ .la-after{margin-top:28px}
+}
+@media(max-width:620px){
+ .la-heading,.la-index li{flex-direction:column;align-items:stretch;gap:14px}
+ .la-heading{padding-top:0;margin-bottom:18px}
+ .la-heading .hy-field{display:flex;flex-direction:column;align-items:stretch}
+ .la-file{gap:8px}
+ .la-jumps .text-btn{font-size:clamp(.83rem,3.9vw,.92rem)}
+ .la-file .hy-btn{padding-inline:10px}
+ .la-file .hy-item .tile{display:none}
+ .la-index p,.lesson-archive .la-meta{font-size:.9rem}
+ .la-index li{padding:18px 0}
+ .la-after>h2{margin-bottom:6px}
+ .la-return{margin:0 0 4px}
+}

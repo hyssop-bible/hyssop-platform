@@ -36,7 +36,7 @@ function render(){
  $('#main').innerHTML=`${route==='T01'||active==='T08'?'':title+nav}${content}`
  platform.filter($('.workspace'))
  const cur=$('.subnav [aria-current]')
- if(cur)cur.parentElement.scrollLeft=Math.max(0,cur.offsetLeft-(cur.parentElement.clientWidth-cur.clientWidth)/2)
+ if(cur&&cur.offsetLeft+cur.offsetWidth>cur.parentElement.clientWidth)cur.parentElement.scrollLeft=Math.max(0,cur.offsetLeft-(cur.parentElement.clientWidth-cur.clientWidth)/2)
  if(!modal.open){
   if(savedFocus)$$('[data-act]').find(el=>el.dataset.act===savedFocus&&el.offsetWidth)?.focus({preventScroll:true})
   else if(old?.id)document.getElementById(old.id)?.focus({preventScroll:true})
@@ -135,11 +135,11 @@ document.addEventListener('change',e=>{
  if(t.matches('[data-ar]'))return resourceAdmin.change(t)
  if(t.matches('[data-plan]'))return teacherTools.change(t)
  if(t.dataset.task!=null){
-  tasks[+t.dataset.task].done=t.checked;render()
+  tasks[+t.dataset.task].done=t.checked;lessonArchive.save();render()
   $('[data-task="'+t.dataset.task+'"]')?.focus({preventScroll:true})
  }else if(t.id==='mine'){mine=t.checked;render()}
  else if(t.matches('[data-filter]')){filters[t.dataset.filter]=t.value;refreshResults()}
- else if(t.id==='sessionPick'){librarySession=+t.value;render()}
+ else if(t.id==='sessionPick'){lessonArchive.choose(+t.value);render()}
  else if(t.id==='courseTeam'||t.id==='courseYear')changeCourse()
  else if(t.id==='albumTarget'){albumTarget=t.value;render()}
 })

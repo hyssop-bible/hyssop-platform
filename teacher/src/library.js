@@ -33,7 +33,7 @@ function resultHTML(){
  return switchArchive+(hits.length?`<div class="hy-stack">${heading('검색 결과 '+hits.length+'건',txt('reset','조건 지우기'))}
  ${sessions.map((s,i)=>{
   const found=hits.filter(n=>files[n].session===i)
-  return found.length?panel(s.name,`<small>${fmt(s.day,true)} · ${s.team} · ${s.type}</small><div class="hy-list">${found.map(n=>fileRow(n)).join('')}</div>`,txt('bundle:'+i,'같은 수업 자료 보기',true)):''}).join('')}</div>`:empty('일치하는 자료가 없어요. 다른 단어나 조건으로 찾아보세요.',btn('조건 지우기','reset','secondary')))
+  return found.length?panel(s.name,`<small>${fmt(s.day,true)} · ${s.team} · ${s.type}</small><div class="hy-list">${found.map(n=>fileRow(n)).join('')}</div>`,txt('bundle:'+i,'수업 모아보기',true)):''}).join('')}</div>`:empty('일치하는 자료가 없어요. 다른 단어나 조건으로 찾아보세요.',btn('조건 지우기','reset','secondary')))
 }
 function refreshResults(){
  const results=$('#searchResults')
@@ -41,7 +41,12 @@ function refreshResults(){
  results.innerHTML=route==='T06'&&!Object.values(filters).some(Boolean)?libraryLanding():resultHTML()
 }
 function libraryLanding(){
- return `<div class="stack"><div class="cols">${sessions.slice(0,2).map((s,i)=>panel(s.name,`<p class="details">${fmt(s.day,true)} · ${s.team} 성경수업</p><p>${i===0?(isTeamTwo?'교안 · 성막 배치판 · 그림 카드 · 활동지':'교안 · 대본 · 그림 카드 · 활동지'):'교안 · 그림 카드 · 수업 후기'}</p><div>${btn('회차 자료 열기','bundle:'+i,'secondary','FolderOpen')}</div>`,badge('success',s.theme))).join('')}</div>${panel('최근 자료',recentList(4),more('T01-4'))}</div>`
+ const rows=sessions.slice(0,2).map((s,i)=>`<li>
+  <div><small>${fmt(s.day,true)} · ${s.team}</small><h3>${s.name}</h3>
+   <p>${i?'수업을 마친 뒤 남긴 자료와 기록':'수업 자료와 준비할 일'}</p></div>
+  ${btn('수업 모아보기','bundle:'+i,i?'secondary':'','FolderOpen')}</li>`).join('')
+ return `<div class="stack"><section class="la-index"><h2>수업별 자료와 결정 사항</h2>
+  <ul>${rows}</ul></section>${panel('최근 자료',recentList(4),more('T01-4'))}</div>`
 }
 function searchPage(id){
  const options=[['year','연도',['2026','2025']],['team','팀',['1팀','2팀','공동']],['activity','수업 유형',['성경수업','활동수업','행사']],['type','자료 종류',[...new Set(files.map(f=>f.type))]],['source','보관 위치',['개인 PC','텔레그램','Google Drive']]]
@@ -50,12 +55,6 @@ function searchPage(id){
  <div class="filter-row">${options.map(([key,title,list])=>select('f-'+key,title,[['',title],...list],filters[key]).replace('<select',`<select data-filter="${key}"`)).join('')}</div></div>
  <div id="searchResults" aria-live="polite">${id==='T06'&&!Object.values(filters).some(Boolean)?libraryLanding():resultHTML()}</div></div>`
 }
-function bundlePage(){
- const s=sessions[librarySession],group=files.filter(f=>access.file(f.id)).filter(f=>f.session===librarySession||(!librarySession&&linked.has(f.id)))
- return `<div class="stack"><div class="hy-split">${select('sessionPick','수업 선택',sessions.map((s,i)=>[i,s.day+' · '+s.team+' · '+s.name]),librarySession)}${librarySession===0?btn('기존 자료 연결','addFiles','secondary','Plus'):txt('bundle:0','이번 수업으로 돌아가기',true)}</div>
- ${panel(s.name,`<p class="details">${s.theme} · ${s.type}</p><div class="hy-list">${group.map(f=>`<div class="split-file">${fileRow(f.id)}${!librarySession&&linked.has(f.id)?badge('success',linked.get(f.id)+' 연결'):''}</div>`).join('')}</div>`,librarySession===0?more('T03-4','교안 및 활동지'):'')}
- ${hint('자료 이름을 눌러 원본 위치와 판본을 확인하세요. 수업 사용 여부는 교안 및 활동지에서 따로 표시합니다.')}</div>`
-}
 function filePreview(i,old=false){
  if(!access.file(i))return
  const f=files[i],s=sessions[f.session],v=old?'1판':f.version
@@ -63,11 +62,11 @@ function filePreview(i,old=false){
  if(idx!==-1)recent.splice(idx,1)
  recent.unshift(i)
  if(route==='T01'||route==='T01-4'||route==='T06')render()
- const art=f.id===2||f.id===7?`<div class="preview-art">${isTeamTwo?teamTwoArt:LAMB}${f.id===2&&!isTeamTwo?icon('Leaf',72):''}</div>`:f.id===10?btn('장면 넘겨 보기','scene:0','secondary','Play'):''
+ const art=f.id===12?`<div class="preview-art">${storiesUI.lessonIllustration()}</div><small>수업 사진을 대신한 예시 그림입니다.</small>`:f.id===2||f.id===7?`<div class="preview-art">${isTeamTwo?teamTwoArt:LAMB}${f.id===2&&!isTeamTwo?icon('Leaf',72):''}</div>`:f.id===10?btn('장면 넘겨 보기','scene:0','secondary','Play'):''
  dialog(f.name,`<div class="hy-row">${badge('info',f.type)}${badge(old?'notice':'success',old?'이전 판본':v+' · 현재 판본')}${linked.has(i)?badge('success',linked.get(i)+' 연결'):''}</div><p class="details">${s.day} · ${s.team} · ${s.name}<br>원본 위치　${f.source} / ${s.name} / ${f.name}</p>
  <div class="paper"><h3>${f.name} · ${v}</h3>${art}<p>${old?oldText[i]:f.body}</p></div>
- <div class="hy-split">${txt('bundle:'+f.session,'같은 수업 자료 보기',true)}${oldText[i]?txt('file:'+i+':'+(old?'new':'old'),old?'현재 판본 보기':'이전 판본 보기'):''}</div>${used.has(i)?hint('수업 기록지에 '+used.get(i)+' 사용 표시가 남아 있습니다.'):''}`,
- linked.get(i)===v?link('T03-4','연결한 자료 확인','secondary','BookOpen'):btn('이번 수업에 '+v+' 연결','connect:'+i+':'+v,'','Link2'))
+ <div class="hy-split">${txt('bundle:'+f.session,'같은 수업 자료 보기',true)}${oldText[i]?txt('file:'+i+':'+(old?'new':'old'),old?'현재 판본 보기':'이전 판본 보기'):''}</div>${used.has(i)?hint('이번 수업 기록지에 '+used.get(i)+' 사용 표시가 남아 있습니다.'):''}`,
+ linked.get(i)===v?link('T03-4','연결한 자료 확인','secondary','BookOpen'):btn((f.session===0?'이번':'12월 12일')+' 수업에 '+v+' 연결','connect:'+i+':'+v,'','Link2'))
 }
 function album(){
  return `<div class="stack"><div class="hy-split"><h2>12월 12일 · ${teamName}</h2>${select('albumTarget','검토할 용도',['가정용','후기용'],albumTarget)}</div>
@@ -99,7 +98,7 @@ function answerHTML(){
  return panel('자료에 담긴 내용',`<div>${badge('info',files[match].type)} <small>자료 내용 예시</small></div><p>${files[match].body}</p>${hint('실제 진행 여부를 확인할 수 있는 기록은 포함하지 않았습니다.')}<h3>근거 자료</h3>${fileRow(match)}`)
 }
 function library(id){
- if(id==='T06-2')return bundlePage()
+ if(id==='T06-2')return lessonArchive.view()
  if(id==='T06-3')return album()
  if(id==='T06-4')return reviewList()
  if(id==='T06-5')return `<div class="stack">${panel('어떤 자료를 찾으세요?',`${hint('AI 연결 전 시안입니다. 예시 질문과 키워드에 따라 준비한 자료만 보여 줍니다.')}<div class="searchline"><input class="hy-input" id="question" value="${esc(question)}" placeholder="수업이나 자료에 관해 물어보세요" aria-label="자료에 대한 질문">${btn('찾기','ask','','Search')}</div><div class="hy-row">${[isTeamTwo?'지난번 율법 수업은 어떻게 했나요?':'지난번 사랑 수업은 어떻게 했나요?',currentLessonName+' 활동은 무엇인가요?','작년 성탄절 자료가 있나요?'].map((q,i)=>txt('ask:'+i,q)).join('')}</div>`)}${answerHTML()}</div>`
@@ -109,10 +108,11 @@ function libraryAction(a,x,z){
  const i=+x
  switch(a){
  case 'reset':resetFilter();render();$('#archiveQuery').focus();break
- case 'bundle':librarySession=i;go('T06-2');break
+ case 'bundle':lessonArchive.choose(i);go('T06-2');break
+ case 'archive':return lessonArchive.act(x)
  case 'file':filePreview(i,z==='old');break
  case 'addFiles':dialog('기존 자료 연결',`<p class="details">연결할 원본과 판본을 차례로 확인하세요.</p><div class="hy-list">${files.filter(f=>!linked.has(f.id)).map(f=>fileRow(f.id)).join('')||empty('모든 자료를 연결했습니다.')}</div>`);break
- case 'connect':linked.set(i,z);closeDialog();render();toast(files[i].name+' '+z+' 연결을 마쳤어요.');break
+ case 'connect':linked.set(i,z);closeDialog();render();if(lessonArchive.save())toast(files[i].name+' '+z+' 연결을 마쳤어요.');break
  case 'media':dialog(media[i].name,`<div class="media-art large">${media[i].art}</div>${hint('시안용 삽화입니다.')}`);break
  case 'scene':dialog(files[10].name+' · '+(i+1)+' / 3',`<div class="media-art large">${isTeamTwo?[icon('UsersRound',90),teamTwoArt,icon('BookOpen',90)][i]:[LAMB,icon('Leaf',96),MEADOW][i]}</div><h3>${isTeamTwo?['열두 지파를 살펴봐요','가운데에 성막을 놓아요','말씀을 함께 읽어요'][i]:['양을 세어 봐요','길을 잃은 양을 찾아요','다시 만나서 기뻐요'][i]}</h3>`,btn(i===2?'처음부터':'다음 장면','scene:'+((i+1)%3)));break
  case 'reviewYear':reviewYear=x;render();break

@@ -64,7 +64,7 @@ function resetLessonDrafts(){
  courseTeam=teamName;courseYear='2026';newLessonDraft()
 }
 function lessonAccountChanged(){
- lessonOwner=lessonAccountId();resetLessonDrafts();recordsUI.accountChanged()
+ lessonOwner=lessonAccountId();resetLessonDrafts();recordsUI.accountChanged();lessonArchive.reset()
  if(!lessonOwner)return
  try{
   const data=localDemo.read('data.lesson.'+lessonOwner,null)
@@ -166,13 +166,13 @@ function lesson(id){
   return `<div class="stack"><div class="hy-split">${hint('자료명을 누르면 판본을 확인할 수 있어요. 사용 표시한 판본만 기록지에 남습니다.')}${btn('자료 연결','addFiles','secondary','Plus')}</div>
   ${groups.map(([title,personal])=>panel(title,`<div class="hy-list">${[...linked].filter(([i])=>access.file(i)).filter(([i])=>(files[i].group==='개별수업')===personal).map(([i,v])=>`<div class="split-file"><div>${fileRow(i,true)}<small>연결 ${v}${used.has(i)?' · 사용 '+used.get(i):''}</small></div>
   <div class="hy-row"><label class="hy-choice"><input type="checkbox" data-print="${i}" ${printed.has(i+'-'+v)?'checked':''}>인쇄 완료</label>${btn(used.get(i)===v?'사용 취소':used.has(i)?v+'으로 변경':'사용 표시','l:use:'+i,used.get(i)===v?'quiet':'secondary',used.get(i)===v?'CircleCheck':'Check')}</div></div>`).join('')||empty('연결한 자료가 없습니다.')}</div>`)).join('')}
-  <div class="hy-split"><p>실제 사용 자료 <b>${usedFiles().length}개</b></p>${link('T05-1','수업 기록지로 이동','','NotebookPen')}</div></div>`
+  <div class="hy-split"><p>실제 사용 자료 <b>${usedFiles().length}개</b></p>${txt('bundle:0','수업 모아보기',true)}${link('T05-1','수업 기록지로 이동','','NotebookPen')}</div></div>`
  }
  if(id==='T03-5')return teacherTools.view()
  if(id==='T03-6')return draftPage()
  return `<div class="stack">${sessionHeading()}<div class="cols"><div class="stack">
  ${panel('수업 순서',stepsHTML(),more('T03-2','전체수업'))}${panel('개별수업',`<b>${activities[chosenActivity][0]}</b><small>준비물 · ${activities[chosenActivity][1]}</small>`,more('T03-3','활동 고르기'))}</div>
- <div class="stack">${taskPanel()}${access.allowed('T06')?panel('수업 자료',`<div class="hy-list">${[...linked.keys()].filter(access.file).slice(0,3).map(i=>fileRow(i,true)).join('')}</div>${link('T03-4','교안 및 활동지 보기','secondary','BookOpen')}`,badge('info',[...linked.keys()].filter(access.file).length+'개 연결')):''}</div></div></div>`
+ <div class="stack">${taskPanel()}${access.allowed('T06')?panel('수업 자료',`<div class="hy-list">${[...linked.keys()].filter(access.file).slice(0,3).map(i=>fileRow(i,true)).join('')}</div>${link('T03-4','교안 및 활동지 보기','secondary','BookOpen')}${txt('bundle:0','수업 모아보기',true)}`,badge('info',[...linked.keys()].filter(access.file).length+'개 연결')):''}</div></div></div>`
 }
 function lessonAction(x,z,el){
  const i=+z
@@ -203,7 +203,13 @@ function lessonAction(x,z,el){
   render();dialog(prior?'초안을 수정했어요':'초안을 만들었어요',`<h3>${esc(draft.title)}</h3><p>${draft.date?fmt(draft.date,true)+' 일정에 추가했습니다.':'날짜를 입력하면 달력에 나타납니다.'}</p>`,draft.date?btn('달력에서 보기','day:'+draft.date,'','CalendarDays'):btn('확인','close'));break
  case 'stage':{const [time,name,owner,desc,num]=stages[i];dialog(name,`<small>${time} · ${owner}</small><p>${desc}</p><h3>단계별 자료</h3>${fileRow(num)}`,i===3?link('T03-3','개별수업 보기'):btn('순서로 돌아가기','close','secondary'));break}
  case 'activity':chosenActivity=i;render();dialog(activities[i][0],`<p>이번 수업의 개별 활동으로 선택했어요.</p><small>준비물　${activities[i][1]}</small><p>${activities[i][2]}</p>${hint(activities[i][3])}`,i<2?btn('학생 화면으로 보기','l:play:'+i):link('T03','이번 수업 보기'));break
- case 'use':if(used.get(i)===linked.get(i)){used.delete(i);toast('사용 표시를 해제했어요.')}else{used.set(i,linked.get(i));toast('수업 기록지에 반영했어요.')}render();break
+ case 'use':{
+  if(!access.allowed('T03-4')||!access.file(i)||!linked.has(i))return
+  const wasUsed=used.get(i)===linked.get(i)
+  if(wasUsed)used.delete(i);else used.set(i,linked.get(i))
+  if(lessonArchive.save())toast(wasUsed?'사용 표시를 해제했어요.':'수업 기록지에 반영했어요.')
+  render();break
+ }
  case 'play':teacherTools.launch(i?'trace':'pick');break
  }
 }
@@ -212,6 +218,7 @@ document.addEventListener('change',e=>{
  if(el.dataset.print!=null){
   const i=+el.dataset.print,key=i+'-'+linked.get(i)
   if(el.checked)printed.add(key);else printed.delete(key)
+  lessonArchive.save()
  }
  if(el.hasAttribute('data-draft-file'))cacheDraft()
 })

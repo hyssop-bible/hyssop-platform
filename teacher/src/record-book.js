@@ -313,7 +313,7 @@ function createRecordBook(lessons) {
       toast(owner?'내 계정에 임시 저장했습니다.':'이 창에서만 임시 저장했습니다.');
     }else focusResult();
   }
-  return {reset,act,change,overview,form,stats,questions,history,
+  return {reset,act,change,overview,form,stats,questions,history,progress,
     toggleSample(){specialIndex=specialIndex<0?Number($('#rb-special')?.value||0):-1;}
   };
 }

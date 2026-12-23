@@ -46,7 +46,7 @@ function homeAction(a,x){
  if(a==='task'){
   const t=tasks[+x]
   dialog(t.title,`<p>${fmt(t.due,true)}까지 · ${t.role} 담당</p>${t.file==null?link('T07-1','가정 안내문 열기','secondary','MessageCircle'):fileRow(t.file)}`,btn(t.done?'완료 취소':'준비 완료 표시','toggle:'+x))
- }else if(a==='toggle'){tasks[x].done=!tasks[x].done;closeDialog();render()}
+ }else if(a==='toggle'){tasks[x].done=!tasks[x].done;closeDialog();lessonArchive.save();render()}
  else if(a==='notice'){
   const t=notices[+x];t.read=true
   render()
