@@ -24,7 +24,7 @@ steps=[
 cross={
     'P01':'P02 P05 P07','P02':'P01 P06','P03':'P05 P06','P04':'P03 P06','P05':'P06 P03','P06':'P01 P03 P07','P07':'T08 P01 A03',
     'S01':'S02 S05','S02':'S03 S04','S03':'S02 S01','S04':'S06 S02','S05':'S01 S02','S06':'S04 S01',
-    'A01':'A02 A03','A02':'A03 A01','A03':'A04 A02 T08 P07','A04':'A05 A03','A05':'A04 A03','A06':'A03 A04 T05-3',
+    'A01':'A02 A03','A02':'A03 A01','A03':'A04 A02 T08 P07','A04':'A05 A03','A05':'A04 A03',
 }
 rows=json.loads(read('teacher.json'))
 for r in json.loads(read('roles.json')):
@@ -33,8 +33,8 @@ for r in json.loads(read('roles.json')):
     rows.append(r)
 index={r['id']:r for r in rows}
 mains=[r for r in rows if '-' not in r['id']]
-assert len(index)==len(rows)==56 and len(mains)==27
-assert Counter(r['id'][0] for r in mains)=={'T':8,'P':7,'S':6,'A':6}
+assert len(index)==len(rows)==55 and len(mains)==26
+assert Counter(r['id'][0] for r in mains)=={'T':8,'P':7,'S':6,'A':5}
 for r in rows:
     assert all(r[k] for k in ('id','name','kind','goal','screen','blocks','action','result','empty','rule','next'))
     assert len(r['blocks'])==3 and all(len(x)==3 for x in r['blocks'])

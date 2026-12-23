@@ -1,6 +1,6 @@
 const isAdmin=()=>route[0]==='A'
 const platform=(()=>{
- const marks=['UsersRound','UserRound','ShieldCheck','FolderOpen','Images','Link2']
+ const marks=['UsersRound','UserRound','ShieldCheck','FolderOpen','Images']
  const ids=roleMenus('A')
  const wordmark=`<a href="#A01" class="brand" aria-label="우슬초 관리자 홈"><span><img alt="" src="${LOGO}"></span>우슬초</a>`
  const changeRole=()=>auth.previewControl()+(auth.operator()?`<button class="ad-hop" data-act="ad:switch" aria-label="역할 전환" aria-haspopup="dialog">${icon('UsersRound',19)}<span>역할 전환</span>${icon('ChevronDown',15)}</button>`:'')

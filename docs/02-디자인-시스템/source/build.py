@@ -17,7 +17,7 @@ def dump(value):
 
 definitions = json.loads(read(phase1/'teacher.json')) + json.loads(read(phase1/'roles.json'))
 menus = {key:[r['name'] for r in definitions if r['id'].startswith(key) and '-' not in r['id']] for key in 'TPSA'}
-assert [len(m) for m in menus.values()] == [8,7,6,6]
+assert [len(m) for m in menus.values()] == [8,7,6,5]
 logo='data:image/png;base64,'+base64.b64encode((styles/'assets/hyssop.png').read_bytes()).decode('ascii')
 tokens=read(styles/'tokens.css')
 css='\n'.join([tokens,read(styles/'components.css'),read(src/'guide.css')])

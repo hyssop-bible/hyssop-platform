@@ -36,7 +36,7 @@ const localDemo=(()=>{
   resourceAdmin.restoreState(data.resources)
   access.hidden.clear()
   for(const rule of data.hidden)access.hidden.add(rule)
-  if(Array.isArray(data.history))adminHistory.splice(0,adminHistory.length,...data.history.filter(x=>typeof x==='string').slice(0,200))
+  if(Array.isArray(data.history))adminHistory.splice(0,adminHistory.length,...data.history.filter(x=>typeof x==='string'&&!x.endsWith(' 연동 준비 상태 검토')).slice(0,200))
  }
  function savePlans(){
   if(integrated)try{write('plans',studentPlans)}catch{toast(warn)}

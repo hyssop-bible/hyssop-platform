@@ -34,7 +34,7 @@ parents_art = read(parent / 'pasture.svg').replace('<!-- sheep -->',lamb[lamb.in
 clips = {name: 'data:audio/mpeg;base64,' + base64.b64encode((root / 'parent' / 'assets' / (name+'.mp3')).read_bytes()).decode() for name in ['lamb','son','woods']}
 admin = root/'admin'/'src'
 admin_pages = {r['id']: r['name'] for r in roles if r['id'].startswith('A')}
-assert list(admin_pages)==[f'A{i:02}' for i in range(1,7)]
+assert list(admin_pages)==[f'A{i:02}' for i in range(1,6)]
 student = root/'student'/'src'
 student_pages = {row['id']: row['name'] for row in roles if row['id'].startswith('S')}
 assert list(student_pages) == [f'S{i:02}' for i in range(1, 7)]
