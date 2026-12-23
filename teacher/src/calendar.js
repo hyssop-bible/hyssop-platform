@@ -3,12 +3,12 @@ const agenda=[
  ['2026-08-01','하계 수양회 첫째 날','오전 10시','수양관','공동','행사','T02-3'],
  ['2026-08-02','하계 수양회 둘째 날','오전 10시','수양관','공동','행사','T02-3'],
  ['2026-11-14','돌아온 아들','오후 2시','우슬초 교실','1팀','수업','past'],
- ['2026-12-09','1팀 수업 준비 회의','오후 8시','우슬초 교실','1팀','회의','prep'],
- [lessonDay,'목자와 양 성경수업','오후 2시','우슬초 교실','1팀','수업','T03'],
+ [prepMeeting.day,prepMeeting.name,prepMeeting.time,prepMeeting.place,'1팀','회의','prep'],
+ [lessonDay,currentLessonName+' 성경수업','오후 2시','우슬초 교실','1팀','수업','T03'],
  [lessonDay,'2팀 말씀 나눔','오후 2시','모둠 교실','2팀','수업','other'],
  ['2026-12-16','12월 교사 회의','오후 8시','회의실','1팀','회의','T05-2'],
- ['2026-12-19','성탄절 공동 활동','오후 2시','다목적실','공동','행사','garden'],
  ['2026-12-23','다음 수업 의논','오후 8시','회의실','1팀','회의','T03-6'],
+ [christmasEvent.day,christmasEvent.name,christmasEvent.time,christmasEvent.place,'공동','행사','garden'],
  ['2027-01-06','1월 수업 준비 회의','오후 8시','회의실','1팀','회의','T03-6']
 ]
 function events(){
@@ -29,10 +29,10 @@ function calendar(id){
   const program=[
    ['하계 수양회 첫째 날','8월 1일 토요일','말씀과 찬양','이야기 그림 카드','색연필, 그림 카드','모둠 진행'],
    ['하계 수양회 둘째 날','8월 2일 일요일','함께 복습하기','그림 퀴즈','문제판, 스티커','복습 준비'],
-   ['성탄절 공동 활동','12월 19일 토요일','겨울 정원 만들기','작품 이야기 나누기','색종이, 가위, 색연필','재료 준비']
+   [christmasEvent.name,fmt(christmasEvent.day)+'요일','겨울 정원 만들기','작품 이야기 나누기','색종이, 가위, 색연필','재료 준비']
   ][camp]
-  return `<div class="stack">${tabs(['수양회 첫째 날','수양회 둘째 날','성탄절 활동'].map((name,i)=>['camp:'+i,name]),'camp:'+camp,'행사 선택')}
-  <div class="cols">${panel(program[0],`<p class="details">${program[1]} · ${camp<2?'수양관':'다목적실'}</p><div class="hy-stack">${[2,3].map((n,i)=>`<div class="hy-row">${badge('success',camp<2?['10:00','11:00'][i]:['14:00','15:00'][i])}${program[n]}</div>`).join('')}</div>`)}
+  return `<div class="stack">${tabs(['수양회 첫째 날','수양회 둘째 날',christmasEvent.name].map((name,i)=>['camp:'+i,name]),'camp:'+camp,'행사 선택')}
+  <div class="cols">${panel(program[0],`<p class="details">${program[1]} · ${camp<2?'수양관':christmasEvent.place}</p><div class="hy-stack">${[2,3].map((n,i)=>`<div class="hy-row">${badge('success',camp<2?['10:00','11:00'][i]:['14:00','15:00'][i])}${program[n]}</div>`).join('')}</div>`)}
   ${panel('교사 준비',`<p>담당　${program[5]}</p><p>준비물　${program[4]}</p>${camp===2?fileRow(5):btn('진행안 보기','campPlan','secondary','FileText')}`)}</div></div>`
  }
  const group=id==='T02-2',filter=group?team:'전체'
@@ -72,7 +72,7 @@ function calendarAction(a,x,z){
  else if(a==='event'){
   if(x==='task')return homeAction('task',z)
   if(x==='draft')return openLessonDraft(Number(z))
-  if(x==='prep')return dialog('1팀 수업 준비 회의','<p>12월 9일 오후 8시 · 우슬초 교실</p><ol><li>연극 역할과 대본 검토</li><li>그림 카드 인쇄 수량과 활동별 준비물 확인</li></ol>',link('T01-3','준비할 일 확인'))
+  if(x==='prep')return dialog(prepMeeting.name,'<p>'+eventWhen(prepMeeting)+' · '+prepMeeting.place+'</p><ol><li>연극 역할과 대본 검토</li><li>그림 카드 인쇄 수량과 활동별 준비물 확인</li></ol>',link('T01-3','준비할 일 확인'))
   if(x==='other')return dialog('2팀 말씀 나눔','<p>12월 12일 오후 2시 · 모둠 교실</p><p>2팀 공용 일정입니다. 담당 교사만 수업 기록을 볼 수 있어요.</p>')
   if(x==='past'){librarySession=1;return go('T06-2')}
   if(x==='garden'||x==='T02-3'){camp=x==='garden'?2:+date.slice(-2)-1;return go('T02-3')}

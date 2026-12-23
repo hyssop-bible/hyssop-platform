@@ -7,7 +7,7 @@ const peopleUI = (() => {
       alternate: '양 인형을 직접 손에 쥐고 움직여 보는 활동',
       period: '2026. 12. 01. – 12. 31.', handover: false,
       records: [
-        { month: '12', type: '성경수업', date: '12.12 토', title: '목자와 양', status: '미확인', activity: '확인 전', material: '확인 전' },
+        { month: '12', type: '성경수업', date: '12.12 토', title: currentLessonName, status: '미확인', activity: '확인 전', material: '확인 전' },
         { month: '11', type: '성경수업', date: '11.14 토', title: '돌아온 아들', status: '참여', activity: '전체수업 연극 · 개별 그림 카드 선택', material: '그림 카드 (가상 예시)' }
       ],
       observation: { activity: '개별수업 · 그림 고르기', status: '미관찰', question: '', expression: '', help: '확인 어려움', next: '그림 두 장 중 고르기', saved: false }
@@ -19,7 +19,7 @@ const peopleUI = (() => {
       alternate: '역할 놀이 대신 인형을 놓아 보고 가리키기',
       period: '2026. 12. 01. – 12. 31.', handover: true,
       records: [
-        { month: '12', type: '성경수업', date: '12.12 토', title: '목자와 양', status: '미확인', activity: '확인 전', material: '확인 전' },
+        { month: '12', type: '성경수업', date: '12.12 토', title: currentLessonName, status: '미확인', activity: '확인 전', material: '확인 전' },
         { month: '11', type: '성경수업', date: '11.14 토', title: '돌아온 아들', status: '참여', activity: '전체수업 연극 · 개별 실물 활동', material: '인형 (가상 예시)' }
       ],
       observation: { activity: '개별수업 · 인형 활동', status: '미관찰', question: '', expression: '', help: '확인 어려움', next: '', saved: false }
@@ -30,7 +30,7 @@ const peopleUI = (() => {
     { name: '가상 가정 B', date: '12.07', subject: '12월 수업 준비물 문의', text: '이번 수업에 따로 가져갈 준비물이 있을까요?', unread: true, reply: '', saved: false }
   ];
   let notice = {
-    title: '12월 성경수업 안내', body: '안녕하세요. 12월 12일 토요일 1팀 성경수업에서는 ‘목자와 양’ 이야기를 함께 나눕니다. 목자가 양을 돌보는 모습을 살펴보고 간단한 그림 놀이를 합니다. 편하게 참여할 수 있도록 준비하겠습니다.',
+    title: '12월 성경수업 안내', body: '안녕하세요. 12월 12일 토요일 1팀 성경수업에서는 ‘'+currentLessonName+'’ 이야기를 함께 나눕니다. 목자가 양을 돌보는 모습을 살펴보고 간단한 그림 놀이를 합니다. 편하게 참여할 수 있도록 준비하겠습니다.',
     scope: '선택 전', drawing: false, saved: false, lessonDate:''
   };
   let review = {
@@ -93,7 +93,7 @@ const peopleUI = (() => {
   function studentHome() {
     return '<div class="pp-split"><div class="stack">'+panel(
       '<div class="section-title">'+title('내 담당 학생')+badge('info',students.length+'명')+'</div><div class="hy-list">'+students.map((s,i)=>item('UserRound',s.name,'1팀 · '+s.teacher+' 주담당','p:student:'+i)).join('')+'</div>'
-    )+panel(title('이번 수업 준비')+'<div class="pp-context"><div class="pp-context-icon">'+icon('BookOpen',24)+'</div><div><strong>목자와 양</strong>'+subtitle('12월 12일 토요일 · 1팀')+'</div></div>'+
+    )+panel(title('이번 수업 준비')+'<div class="pp-context"><div class="pp-context-icon">'+icon('BookOpen',24)+'</div><div><strong>'+currentLessonName+'</strong>'+subtitle('12월 12일 토요일 · 1팀')+'</div></div>'+
       '<p>그림 카드와 실물 활동, 질문 뒤 기다리는 시간을 마련합니다.</p>'+link('T03-3','개별수업 준비','secondary','ArrowRight'))+'</div><div class="stack">'+panel(
       title('기록 바로가기')+'<div class="hy-list">'+item('CalendarDays','수업 참여 기록','날짜별 참여 및 실제 활동','p:go:T04-3')+item('NotebookPen','학생별 관찰 기록','표현과 도움, 다음 시도','p:go:T04-4')+item('UsersRound','담당 교사','주담당·보조와 인수인계','p:go:T04-2')+'</div>'
       )+message('private','LockKeyhole','가상 학생의 예시 화면입니다. 선택한 학생의 정보만 상세 화면에 표시합니다.')+'</div></div>';
@@ -108,7 +108,7 @@ const peopleUI = (() => {
       '<div class="hy-list">'+item('UsersRound','담당 교사',s.teacher+' · '+s.assistant,'p:go:T04-2')+
       item('CalendarDays','수업 참여 기록','11월 14일 · 돌아온 아들','p:go:T04-3')+
       item('NotebookPen','관찰 기록',s.observation.saved?'개인 초안 저장됨':'이번 회차 기록하기','p:go:T04-4')+'</div>'
-    )+'</div><div class="hy-panel hy-split"><div>'+title('12월 12일 · 목자와 양')+subtitle('공통 목표에 맞는 개별수업 준비')+'</div>'+link('T03-3','개별수업 준비','','ArrowRight')+'</div></div>';
+    )+'</div><div class="hy-panel hy-split"><div>'+title('12월 12일 · '+currentLessonName)+subtitle('공통 목표에 맞는 개별수업 준비')+'</div>'+link('T03-3','개별수업 준비','','ArrowRight')+'</div></div>';
   }
   function assignment() {
     const s=student();
@@ -134,7 +134,7 @@ const peopleUI = (() => {
     return '<div class="stack">'+profileIntro()+recordsUI.history(student().letter)+message('private','LockKeyhole','교사 개인 초안 · 예시 기록이며 회의록과 가정 화면에 공유되지 않습니다.')+
       '<div class="pp-split"><div class="stack">'+panel(
       '<div class="section-title">'+title('관찰 장면')+badge(o.saved?'success':'notice',o.saved?'초안 저장됨':'작성 중')+'</div>'+
-      '<div class="pp-context"><div class="pp-context-icon">'+icon('CalendarDays')+'</div><div><strong>12월 12일 · 목자와 양</strong>'+subtitle('1팀 성경수업')+'</div></div>'+
+      '<div class="pp-context"><div class="pp-context-icon">'+icon('CalendarDays')+'</div><div><strong>12월 12일 · '+currentLessonName+'</strong>'+subtitle('1팀 성경수업')+'</div></div>'+
       field('활동','obs.activity',o.activity,['개별수업 · 그림 고르기','개별수업 · 인형 활동','전체수업 · 연극','전체수업 · 활동'])+
       field('관찰 상태','obs.status',o.status,['미관찰','직접 관찰','확인 어려움','안 다룸'])+
       area('어떤 질문을 했나요?','obs.question',o.question,'질문이나 활동 상황을 입력')+
@@ -152,10 +152,10 @@ const peopleUI = (() => {
       exchange.inbox(true)+exchange.deliveryHistory()+'</div>'
     return '<div class="stack">'+'<div class="pp-split"><div class="stack">'+panel(
       '<div class="section-title">'+title('가정통신문')+btn('안내문 작성','p:go:T07-1','','PencilLine')+'</div>'+
-      '<div class="hy-list">'+item('FileText',notice.title||'제목 없는 안내문','12월 12일 · 목자와 양','p:go:T07-1',badge(notice.saved?'success':'notice',notice.saved?'초안 저장':'작성 중'))+'</div>'
+      '<div class="hy-list">'+item('FileText',notice.title||'제목 없는 안내문','12월 12일 · '+currentLessonName,'p:go:T07-1',badge(notice.saved?'success':'notice',notice.saved?'초안 저장':'작성 중'))+'</div>'
       )+panel('<div class="section-title">'+title('가정 답장')+badge(familyCount()?'notice':'success',familyCount()+'건 확인 대기')+'</div>'+
       '<div class="hy-list">'+families.map((f,i)=>item('MessageCircle',f.name, f.date+' · '+(f.unread?'읽지 않은 답장':'답장 확인'),'p:family:'+i,f.unread?badge('info','새 답장'):'')).join('')+'</div>')+'</div>'+
-      panel('<div class="section-title">'+title('집에서 함께하기')+icon('House',21)+'</div><div class="pp-review-cover">'+icon('HeartHandshake',38)+'</div><div><strong>'+esc(review.title)+'</strong>'+subtitle('12월 12일 · 목자와 양')+'</div><p>'+esc(review.question)+'</p>'+badge(review.attached?'success':'notice',review.attached?'안내문에 연결됨':'공유용 초안')+link('T07-3','가정 복습 자료','secondary','ArrowRight')
+      panel('<div class="section-title">'+title('집에서 함께하기')+icon('House',21)+'</div><div class="pp-review-cover">'+icon('HeartHandshake',38)+'</div><div><strong>'+esc(review.title)+'</strong>'+subtitle('12월 12일 · '+currentLessonName)+'</div><p>'+esc(review.question)+'</p>'+badge(review.attached?'success':'notice',review.attached?'안내문에 연결됨':'공유용 초안')+link('T07-3','가정 복습 자료','secondary','ArrowRight')
       )+'</div>'+message('info','ShieldCheck','가정에 전달할 일정, 안내문과 복습 활동을 준비하고 대상 범위를 미리 확인합니다.')+'</div>';
   }
   function announcement() {
@@ -168,7 +168,7 @@ const peopleUI = (() => {
       '<div class="hy-row">'+btn('초안 저장','p:save-notice','quiet','Check')+btn('간단 미리보기','p:notice-preview','quiet','Eye')+'</div>':''
     return '<div class="pp-split"><div class="stack">'+panel(
       '<div class="section-title">'+title('보호자용 안내문')+(online?'<small id="ex-note-state">'+(notice.saved?'초안 저장됨':'자동 저장')+'</small>':badge(notice.saved?'success':'notice',notice.saved?'초안 저장됨':'작성 중'))+'</div>'+
-      (online?context:'<div class="pp-context"><div class="pp-context-icon">'+icon('CalendarDays',24)+'</div><div><strong>12월 12일 토요일 · 1팀</strong>'+subtitle('주제 · 목자와 양')+'</div></div>')+
+      (online?context:'<div class="pp-context"><div class="pp-context-icon">'+icon('CalendarDays',24)+'</div><div><strong>12월 12일 토요일 · 1팀</strong>'+subtitle('주제 · '+currentLessonName)+'</div></div>')+
       (useDraft?btn('수업 초안에서 가져오기','p:import','secondary','BookOpen'):online&&access.allowed('T03-6')?link('T03-6','수업 초안 열기','quiet'):'')+
       field('제목','notice.title',notice.title)+area('안내 내용','notice.body',notice.body,'가정에 전할 내용을 작성해 주세요.',7)
     )+panel(
@@ -192,7 +192,7 @@ const peopleUI = (() => {
       '<div class="hy-list">'+(families.map((g,i)=>({g,i})).filter(({g})=> familyFilter==='전체'||(familyFilter==='읽지 않음'?g.unread:!g.unread)).map(({g,i})=>item('MessageCircle',g.name,g.date+' · '+g.subject,'p:family:'+i, i===selectedFamily?badge('success','선택됨'):g.unread?badge('info','새 답장'):'')).join('')||placeholder('해당 상태의 대화가 없습니다.'))+'</div>'
     )+message('private','LockKeyhole','담당 가정의 가상 대화를 한 건씩 확인합니다.')+'</div>'+
     panel(
-      '<div class="section-title"><div>'+title(f.name)+subtitle('12월 12일 · 목자와 양')+'</div>'+badge('info',f.unread?'읽지 않음':'확인함')+'</div>'+
+      '<div class="section-title"><div>'+title(f.name)+subtitle('12월 12일 · '+currentLessonName)+'</div>'+badge('info',f.unread?'읽지 않음':'확인함')+'</div>'+
       '<div class="pp-bubble"><strong>'+esc(f.subject)+'</strong><p>'+esc(f.text)+'</p>'+subtitle('12월 '+Number(f.date.split('.')[1])+'일 · 보호자 가상 메시지')+'</div>'+
       (f.unread?btn('읽음 표시','p:read-family','secondary','Check'):subtitle('가정 메시지 확인 완료'))+
       area('교사 답글','family.reply',f.reply,'받을 가정을 확인한 후 답글을 작성해 주세요.',5)+
@@ -203,7 +203,7 @@ const peopleUI = (() => {
   function homeReview() {
     return '<div class="pp-split"><div class="stack">'+panel(
       '<div class="section-title">'+title('가정에서 함께할 활동')+badge(review.attached?'success':'notice',review.attached?'안내문 연결됨':'작성 중')+'</div>'+
-      '<div class="pp-context">'+icon('BookOpen',24)+'<div><strong>목자와 양</strong>'+subtitle('12월 12일 · 1팀')+'</div></div>'+
+      '<div class="pp-context">'+icon('BookOpen',24)+'<div><strong>'+currentLessonName+'</strong>'+subtitle('12월 12일 · 1팀')+'</div></div>'+
       field('활동 제목','review.title',review.title)+field('준비물','review.materials',review.materials)+
       area('놀이 순서','review.steps',review.steps,'집에서 쉽게 할 수 있는 순서를 적어 주세요.',5)+
       area('질문 한 가지','review.question',review.question)+area('참여 방법','review.method',review.method)
@@ -243,7 +243,7 @@ const peopleUI = (() => {
         student().request=assignmentDraft; closeDialog(); render(); toast('배정 확인 요청을 초안으로 남겼습니다.'); break;
       case 'record': {
         const row=student().records[Number(value)];
-        dialog(row.date+' · '+row.title,'<div class="hy-stack">'+badge('info','가상 참여 기록')+meta('수업 목표',row.title==='목자와 양'?'목자가 양을 돌보는 모습을 살펴보기':'돌아온 아들을 맞이하는 아버지의 마음 살펴보기')+meta('참여 상태',row.status)+meta('실제 활동',row.activity)+meta('사용 자료',row.material)+meta('담당 교사',student().teacher)+'</div>',row.month==='12'?btn('관찰 기록 열기','p:open-observation','','ArrowRight'):btn('참여 목록으로','p:close','secondary'));
+        dialog(row.date+' · '+row.title,'<div class="hy-stack">'+badge('info','가상 참여 기록')+meta('수업 목표',row.title===currentLessonName?'목자가 양을 돌보는 모습을 살펴보기':'돌아온 아들을 맞이하는 아버지의 마음 살펴보기')+meta('참여 상태',row.status)+meta('실제 활동',row.activity)+meta('사용 자료',row.material)+meta('담당 교사',student().teacher)+'</div>',row.month==='12'?btn('관찰 기록 열기','p:open-observation','','ArrowRight'):btn('참여 목록으로','p:close','secondary'));
         break;
       }
       case 'open-observation': closeDialog(); go('T04-4'); break;

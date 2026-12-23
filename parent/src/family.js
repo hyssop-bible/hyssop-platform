@@ -9,7 +9,7 @@ const familyUI=(()=>{
  const symbols=['House','CalendarDays','Heart','Images','BookOpen','MessageCircle','ClipboardList']
  const homeLink=`<a href="#P01" class="brand" aria-label="우슬초 부모님 홈"><span><img alt="" src="${LOGO}"></span>우슬초</a>`
  const initial={
-  title:'12월 성경수업 안내',body:'안녕하세요, 우슬초 1팀입니다.\n\n이번 토요일에는 아이들과 함께 ‘목자와 양’ 이야기를 나눕니다. 목자가 잃어버린 양을 찾는 연극을 보고 그림 카드로 이야기를 다시 떠올려 볼 거예요.\n\n편안하게 움직일 수 있는 옷을 입혀 주세요. 아이가 익숙한 작은 인형이 있다면 함께 가져와도 좋습니다.\n\n토요일에 반갑게 뵙겠습니다.',
+  title:'12월 성경수업 안내',body:'안녕하세요, 우슬초 1팀입니다.\n\n이번 토요일에는 아이들과 함께 ‘'+currentLessonName+'’ 이야기를 나눕니다. 목자가 잃어버린 양을 찾는 연극을 보고 그림 카드로 이야기를 다시 떠올려 볼 거예요.\n\n편안하게 움직일 수 있는 옷을 입혀 주세요. 아이가 익숙한 작은 인형이 있다면 함께 가져와도 좋습니다.\n\n토요일에 반갑게 뵙겠습니다.',
   drawing:true,review:null
  }
  const createState=()=>({read:new Set(['story','last']),confirmed:new Set(),calendar:lessonDay,filter:'전체',practice:'lamb',notes:[],draft:{topic:'수업 준비',body:''},answers:{}})

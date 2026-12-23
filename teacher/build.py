@@ -24,7 +24,7 @@ roles = json.loads(read(root / 'docs' / '01-메뉴와-화면' / 'source' / 'role
 family = {row['id']: row['name'] for row in roles if row['id'].startswith('P')}
 assert list(family) == [f'P{i:02}' for i in range(1, 8)]
 pages.update(family)
-pages.update({'P01-all': '공지 목록', 'P01-letter': '가정통신문', 'P01-garden': '공동 활동 안내',
+pages.update({'P01-all': '공지 목록', 'P01-letter': '가정통신문', 'P01-garden': '특별모임 안내',
               'P01-story': '수업 이야기 안내', 'P01-last': '지난 수업 안내'})
 icons = json.loads(read(guide / 'icons.json'))
 logo = 'data:image/png;base64,' + base64.b64encode((system / 'assets' / 'hyssop.png').read_bytes()).decode()

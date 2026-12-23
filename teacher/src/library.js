@@ -18,7 +18,7 @@ function matchFiles(opts){
   if(!access.file(f.id))return false
   const s=sessions[f.session]
   if((opts.year&&!s.day.startsWith(opts.year))||(opts.type&&f.type!==opts.type)||(opts.source&&f.source!==opts.source)||(opts.team&&s.team!==opts.team)||(opts.activity&&s.type!==opts.activity))return false
-  const all=[s.name,s.theme,s.team,s.day,s.day.replaceAll('-','.'),fmt(s.day),s.type,f.name,f.type,f.group,f.source,f.body].join(' ').normalize('NFC').toLowerCase().replaceAll(' ','')
+  const all=[s.name,f.session===0?'목자와 양':'',s.theme,s.team,s.day,s.day.replaceAll('-','.'),fmt(s.day),s.type,f.name,f.type,f.group,f.source,f.body].join(' ').normalize('NFC').toLowerCase().replaceAll(' ','')
   return words.every(w=>all.includes(w))
  }).map(f=>f.id)
 }
@@ -96,7 +96,7 @@ function library(id){
  if(id==='T06-2')return bundlePage()
  if(id==='T06-3')return album()
  if(id==='T06-4')return reviewList()
- if(id==='T06-5')return `<div class="stack">${panel('어떤 자료를 찾으세요?',`${hint('AI 연결 전 시안입니다. 예시 질문과 키워드에 따라 준비한 자료만 보여 줍니다.')}<div class="searchline"><input class="hy-input" id="question" value="${esc(question)}" placeholder="수업이나 자료에 관해 물어보세요" aria-label="자료에 대한 질문">${btn('찾기','ask','','Search')}</div><div class="hy-row">${['지난번 사랑 수업은 어떻게 했나요?','목자와 양 활동은 무엇인가요?','작년 성탄절 자료가 있나요?'].map((q,i)=>txt('ask:'+i,q)).join('')}</div>`)}${answerHTML()}</div>`
+ if(id==='T06-5')return `<div class="stack">${panel('어떤 자료를 찾으세요?',`${hint('AI 연결 전 시안입니다. 예시 질문과 키워드에 따라 준비한 자료만 보여 줍니다.')}<div class="searchline"><input class="hy-input" id="question" value="${esc(question)}" placeholder="수업이나 자료에 관해 물어보세요" aria-label="자료에 대한 질문">${btn('찾기','ask','','Search')}</div><div class="hy-row">${['지난번 사랑 수업은 어떻게 했나요?',currentLessonName+' 활동은 무엇인가요?','작년 성탄절 자료가 있나요?'].map((q,i)=>txt('ask:'+i,q)).join('')}</div>`)}${answerHTML()}</div>`
  return searchPage(id)
 }
 function libraryAction(a,x,z){

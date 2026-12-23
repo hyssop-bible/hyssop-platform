@@ -1,6 +1,6 @@
 const recordsUI = (() => {
   const lessons = [
-    { date: '2026.12.12', title: '목자와 양', team: '1팀' },
+    { date: '2026.12.12', title: currentLessonName, team: '1팀' },
     { date: '2026.11.14', title: '돌아온 아들', team: '1팀' }
   ];
   const questions = [

@@ -5,7 +5,7 @@ function homeHero(){
  <div class="hero-art">${MEADOW}</div>
  <div class="hero-content">
  <div class="hero-time"><b>D-4</b>12월 12일 (토) 오후 2시 <i></i> 1팀 성경수업</div>
- <h1>${route==='T01'&&access.allowed('T03')?'<a href="#T01-2" title="이번 수업 자세히 보기">목자와 양</a>':'목자와 양'}</h1><p>요한복음 10장 11절 <span>·</span> 하나님의 사랑</p>
+ <h1>${route==='T01'&&access.allowed('T03')?'<a href="#T01-2" title="이번 수업 자세히 보기">'+currentLessonName+'</a>':currentLessonName}</h1><p>요한복음 10장 11절 <span>·</span> 하나님의 사랑</p>
  <a class="hy-btn" href="#T03">수업 준비하기 ${icon('ArrowRight',17)}</a>
  </div></section>`
 }

@@ -3,8 +3,8 @@ const bulletin=(()=>{
  const schedule=[
   {day:'2026-11-14',name:'돌아온 아들',type:'1팀 성경수업',place:'우슬초 교실',bring:'편한 옷과 개인 물병',article:'last'},
   {day:'2026-10-24',name:'가을 숲 꾸미기',type:'공동 활동수업',place:'다목적실',bring:'주운 나뭇잎 두 장'},
-  {day:lessonDay,name:'목자와 양',type:'1팀 성경수업',place:'우슬초 교실',bring:'편안한 옷, 개인 물병',article:'letter'},
-  {day:'2026-12-19',name:'함께 만드는 겨울 정원',type:'공동 활동수업',place:'다목적실',bring:'색연필과 어린이용 가위',article:'garden'}
+  {day:lessonDay,name:currentLessonName,type:'1팀 성경수업',place:'우슬초 교실',bring:'편안한 옷, 개인 물병',article:'letter'},
+  {...christmasEvent,type:'공동 행사',bring:'색연필과 어린이용 가위',article:'garden'}
  ].sort((a,b)=>a.day.localeCompare(b.day))
  function letters(){
   const entries=classData.received()
@@ -17,7 +17,7 @@ const bulletin=(()=>{
  }
  const list=()=>[
   ...letters(),
-  {id:'garden',tag:'전체',date:'12.05',title:'성탄절 공동 활동 준비물 안내',day:'2026-12-19',body:'12월 19일 토요일에는 다목적실에서 나만의 겨울 정원을 만들어요. 색종이로 나뭇잎을 접고, 다 함께 모아 한 그루의 나무를 완성합니다.\n\n색연필과 어린이용 가위에 이름을 적어 보내 주세요. 나머지 재료는 교실에 준비해 둘게요.'},
+  {id:'garden',tag:'전체',date:'12.05',title:christmasNotice,day:christmasEvent.day,body:eventWhen(christmasEvent)+'에 '+christmasEvent.place+'에서 나만의 겨울 정원을 만들어요. 색종이로 나뭇잎을 접고, 다 함께 모아 한 그루의 나무를 완성합니다.\n\n색연필과 어린이용 가위에 이름을 적어 보내 주세요. 나머지 재료는 교실에 준비해 둘게요.'},
   {id:'story',tag:'1팀',date:'11.18',title:'11월 수업 이야기가 도착했어요',body:'11월 14일에는 ‘돌아온 아들’ 이야기를 연극으로 만났습니다. 아이와 함께 나눈 이야기를 가정별로 정리했어요.\n\n우리 아이 이야기에서 선생님이 전한 수업 장면과 집에서 해 볼 활동을 확인해 주세요.'},
   {id:'last',tag:'1팀',date:'11.10',title:'11월 성경수업 안내',day:'2026-11-14',body:'이번 토요일에는 돌아온 아들을 기쁘게 맞이하는 아버지의 이야기를 배웁니다. 두 팔을 벌려 반가운 마음을 표현하고 인형으로 역할놀이를 해 볼 예정입니다. 함께 움직이기 편한 옷을 입혀 주세요.'}
  ].filter(item=>item.id!=='story'||access.allowed('P03'))
@@ -29,7 +29,7 @@ const bulletin=(()=>{
  function scheduleRows(items){
   return `<div class="hy-list">${items.map(e=>`<button class="upcoming" data-act="fm:day:${e.day}">
    <span class="datebox ${e.type.startsWith('1')?'green':'yellow'}"><b>${+e.day.slice(-2)}</b>${week[dayOf(e.day)]}요일</span>
-   <span><strong>${e.name}</strong><small>${e.type} · 오후 2시</small></span>${icon('ChevronRight',17)}</button>`).join('')}</div>`
+   <span><strong>${e.name}</strong><small>${e.type} · ${e.time||'오후 2시'}</small></span>${icon('ChevronRight',17)}</button>`).join('')}</div>`
  }
  const previewNote=()=>auth.operator()&&familyUI.hasPreview()?`<div class="fm-preview"><span>${icon('Eye',17)}가정 ${familyKey()} 미리보기 · 발송 전</span><div class="hy-row">${integrated?more('T07-1','통신문 수정'):''}${txt('fm:finish','미리보기 종료')}</div></div>`:''
  function home(){
@@ -43,7 +43,7 @@ const bulletin=(()=>{
    ${previewNote()}
    <section class="hero"><div class="hero-art">${FAMILY_ART}</div><div class="hero-content">
    <div class="hero-time"><b>${icon('BookOpen',15)} 가정통신문</b>1팀 성경수업</div>
-   <h1>${esc(letter.title)}</h1><p>${letter.uid?esc(letter.body):familyUI.hasPreview()?esc(letter.body):'12월 12일 (토) 오후 2시　·　목자와 양'}</p>
+   <h1>${esc(letter.title)}</h1><p>${letter.uid?esc(letter.body):familyUI.hasPreview()?esc(letter.body):'12월 12일 (토) 오후 2시　·　'+currentLessonName}</p>
    <a class="hy-btn" href="#P01-letter${letter.uid?'~'+letter.uid:''}">${state().confirmed.has(statusKey('letter'))?'통신문 다시 보기':'가정통신문 읽기'}${icon('ArrowRight',17)}</a></div></section>
    ${board.home('P07')}
    <div class="cols fm-board">${panel('소식과 공지',rows(list().slice(0,3)),more('P01-all'),'home-card')}${access.allowed('P02')?panel('다가오는 일정',scheduleRows(schedule.filter(e=>e.day>=today)),more('P02','달력 보기'),'home-card'):''}</div>
@@ -57,7 +57,7 @@ const bulletin=(()=>{
   return `<div class="stack">${previewNote()}${more('P01','부모님 홈')}${panel('소식과 공지',`${tabs(['전체','읽지 않음','확인함'].map(v=>['fm:filter:'+v,v]),'fm:filter:'+f,'공지 표시 기준')}${items.length?rows(items):empty(f==='읽지 않음'?'새 소식을 모두 읽었습니다.':'확인한 공지가 없습니다.',txt('fm:filter:전체','지난 공지 보기'))}`,badge('info',items.length+'건'))}</div>`
  }
  function scheduleCard(e,inCalendar=false){
-  const data=[['CalendarDays','날짜',fmt(e.day,true)],['Clock','시간','오후 2시'],['House','장소',e.place],['ClipboardList','준비물',e.bring]]
+  const data=[['CalendarDays','날짜',fmt(e.day,true)],['Clock','시간',e.time||'오후 2시'],['House','장소',e.place],['ClipboardList','준비물',e.bring]]
   return panel(e.name,`<div class="fm-spec">${data.map(([s,k,v])=>`<div>${icon(s,17)}<small>${k}</small><b>${v}</b></div>`).join('')}</div>
    ${inCalendar?(e.article?link('P01-'+e.article,'관련 안내문 읽기','secondary','FileText'):link('P04','수업 앨범 보기','secondary','Images')):btn('일정에서 보기','fm:day:'+e.day,'secondary','CalendarDays')}`,badge('success',e.type))
  }

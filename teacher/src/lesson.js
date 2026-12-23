@@ -103,7 +103,7 @@ function openLessonDraft(id){
  persistLessonDraft();go('T03-6')
 }
 function sessionHeading(){
- return `<div class="lesson-banner"><div class="hy-stack"><div>${badge('success','1팀 성경수업')} <small>　12월 12일 토요일 · 오후 2시</small></div><h2>목자와 양</h2><p>${curriculum[1][2]}</p><small>2과 하나님의 사랑　·　요한복음 10장 11절</small>${link("T03-5","디지털 교구 준비","secondary prep-link","Pointer")}</div>${LAMB}</div>`
+ return `<div class="lesson-banner"><div class="hy-stack"><div>${badge('success','1팀 성경수업')} <small>　12월 12일 토요일 · 오후 2시</small></div><h2>${currentLessonName}</h2><p>${curriculum[1][2]}</p><small>2과 하나님의 사랑　·　요한복음 10장 11절</small>${link("T03-5","디지털 교구 준비","secondary prep-link","Pointer")}</div>${LAMB}</div>`
 }
 const stepsHTML=(full=false)=>`<div class="hy-list">${stages.map(([time,title,owner,desc],i)=>`<div class="step">
  <button data-act="l:stage:${i}"><time>${time}</time><span><strong>${title}</strong><small>${owner}</small></span>${icon('ChevronRight',17)}</button>${full?`<p class="details">${desc}</p>`:''}</div>`).join('')}</div>`
@@ -132,7 +132,7 @@ function lesson(id){
   const list=courseTeam==='1팀'?curriculum:[['씨앗과 말씀','마가복음 4장 14절','씨 뿌리는 이야기에서 말씀의 의미를 함께 배웁니다.'],curriculum[0],curriculum[2]]
   return `<div class="stack"><div class="hy-row">${select('courseYear','교육과정 연도',['2026','2025'],courseYear)}${select('courseTeam','교육과정 팀',['1팀','2팀'],courseTeam)}${badge('info','교육과정 예시')}</div>
   <div class="cols">${list.map(([title,verse,desc],i)=>panel(`${i+1}과　${title}`,`<small>${verse}</small><p>${desc}</p>
-  <div class="hy-row">${courseTeam==='1팀'&&i===1&&courseYear==='2026'?txt('bundle:1','11월 돌아온 아들',true)+more('T03','12월 목자와 양'):courseTeam==='2팀'&&!i&&courseYear==='2025'?txt('bundle:3','10월 작은 씨앗',true):'<small>연결된 회차 없음</small>'}</div>
+  <div class="hy-row">${courseTeam==='1팀'&&i===1&&courseYear==='2026'?txt('bundle:1','11월 돌아온 아들',true)+more('T03','12월 '+currentLessonName):courseTeam==='2팀'&&!i&&courseYear==='2025'?txt('bundle:3','10월 작은 씨앗',true):'<small>연결된 회차 없음</small>'}</div>
   <div>${btn('이 과로 수업 준비','l:unit:'+i,'secondary','Plus')}</div>`)).join('')}</div></div>`
  }
  if(id==='T03-2')return `<div class="stack">${sessionHeading()}${panel('전체수업 진행 순서',stepsHTML(true),more('T03-4','수업 자료'))}</div>`

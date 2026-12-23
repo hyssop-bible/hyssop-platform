@@ -1,7 +1,7 @@
 const practiceUI=(()=>{
  const state=familyUI.current
  const units={
-  lamb:{name:'목자와 양',ref:'요한복음 10장 11절',verse:'나는 선한 목자라',explain:'목자가 양을 돌보듯이 예수님은 우리를 사랑하세요.',question:'두 그림 중에서 양을 찾아볼까요?',materials:'준비물 없이 함께 보세요.',steps:'양을 손으로 가리켜 보세요. 목자가 양을 다시 만났을 때 어떤 마음이었을지 표정으로 표현해 보아도 좋아요.',pictures:['양','나뭇잎']},
+  lamb:{name:currentLessonName,ref:'요한복음 10장 11절',verse:'나는 선한 목자라',explain:'목자가 양을 돌보듯이 예수님은 우리를 사랑하세요.',question:'두 그림 중에서 양을 찾아볼까요?',materials:'준비물 없이 함께 보세요.',steps:'양을 손으로 가리켜 보세요. 목자가 양을 다시 만났을 때 어떤 마음이었을지 표정으로 표현해 보아도 좋아요.',pictures:['양','나뭇잎']},
   son:{name:'돌아온 아들',ref:'누가복음 15장 20절',explain:'아버지는 멀리서 돌아오는 아들을 보고 달려가 안아 주었어요.',question:'반가운 마음을 어떤 그림으로 표현하고 싶나요?',materials:'작은 인형 한 쌍',steps:'인형을 천천히 가까이 움직여요. “기다렸어”, “반가워”라고 말하며 두 팔을 벌려 반갑게 맞아 보세요.',pictures:['하트','두 손']},
   woods:{name:'가을 숲 꾸미기',ref:'공동 활동수업',explain:'노란 잎, 초록 잎이 모여 우리만의 숲을 만들었어요.',question:'나무에 붙이고 싶은 잎을 골라 볼까요?',materials:'종이와 색연필',steps:'마음에 드는 잎의 색을 골라 그림을 그려요. 함께 그린 잎을 한곳에 모아 숲을 만들어 보세요.',pictures:['노란 잎','초록 잎']}
  }
