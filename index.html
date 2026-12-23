@@ -683,7 +683,7 @@ footer span{margin:0 4px}
 .ar-overview strong small { padding-left: 3px; font-size: .9rem; }
 .ar-services {
   display:grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
+  grid-template-columns: repeat(2,minmax(0,1fr));
   border-block: 1px solid var(--hy-line);
 }
 .ar-services article {
@@ -693,8 +693,9 @@ footer span{margin:0 4px}
   align-content: start;
   padding: 18px 20px;
 }
-.ar-services article:first-child { padding-left: 0; }
-.ar-services article:not(:first-child) { border-left: 1px solid var(--hy-line); }
+.ar-services article:nth-child(odd) { padding-left: 0; }
+.ar-services article:nth-child(even) { border-left: 1px solid var(--hy-line); }
+.ar-services article:nth-child(n+3) { border-top: 1px solid var(--hy-line); }
 .ar-services article > .hy-btn { justify-self: start; }
 .ar-service-title {
   display: flex;
@@ -792,7 +793,7 @@ footer span{margin:0 4px}
   .ar-overview > div > span { font-size: .8rem; }
   .ar-overview strong { font-size: 1.35rem; }
   .ar-services { grid-template-columns: minmax(0,1fr); }
-  .ar-services article,.ar-services article:first-child { padding: 16px 0; }
+  .ar-services article,.ar-services article:nth-child(odd) { padding: 16px 0; }
   .ar-services article:not(:first-child) { border-left:0; border-top:1px solid var(--hy-line); }
   .ar-check-list > div { grid-template-columns: 1fr; gap:3px; }
   .ar-dates { grid-template-columns: 1fr; }
@@ -978,6 +979,72 @@ footer span{margin:0 4px}
   .rc-view .rc-status-control{max-width:none;flex:1}
   .rc-view .rc-end .hy-btn{width:auto;flex:1}
   .rc-view .rc-link>.hy-badge{display:none}
+}
+
+/* One submission per student and lesson. Keep writing and reviewing on the same page. */
+.rb-overview,.rb-summary,.rb-special,.rb-form,.rb-history{min-width:0;overflow-wrap:anywhere}
+.rb-columns{align-items:start}
+.rb-overview,.rb-summary,.rb-special,.rb-form{padding-block:20px;border-top:1px solid var(--hy-line)}
+.rb-form,.rb-summary,.rb-special{max-width:860px}
+.rb-overview p,.rb-form p,.rb-special p,.rb-history p{line-height:1.65}
+.rb-list button{display:grid;grid-template-columns:1fr 1fr auto;width:100%;padding:14px 2px;gap:8px;border-bottom:1px solid var(--hy-line);align-items:center;text-align:left}
+.rb-list button:hover,.rb-detail summary:hover{background:var(--hy-panel)}
+.rb-list span{font-size:.94rem;color:var(--hy-muted)}
+.rb-list span:last-child{display:flex;align-items:center;gap:6px;color:var(--hy-primary);font-weight:600}
+.rb-controls{display:grid;align-items:end;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr) minmax(5.5em,auto);gap:16px;padding-bottom:20px;border-bottom:1px solid var(--hy-line)}
+.rb-controls>div:last-child{padding-bottom:8px}
+.rb-controls .rc-context .hy-badge{display:none}
+.rb-controls .rc-select{width:100%}
+.rb-form{border-top:none;padding-top:0}
+.rb-form :is(input,textarea,button,summary,select){scroll-margin-block:110px}
+.rb-controls p{font-weight:600}
+.rb-form fieldset{min-width:0;border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px}
+.rb-form fieldset legend{font-size:1.04rem;font-weight:650;margin:0 0 9px;padding:0}
+.rb-form fieldset label{display:flex;align-items:center;gap:9px;cursor:pointer;min-height:44px}
+.rb-form fieldset input{height:18px;width:18px;margin:0;flex:none;cursor:pointer}
+.rb-form fieldset label:hover{color:var(--hy-primary)}
+.rb-form .rb-method{gap:10px}
+.rb-method label{justify-content:center;border-radius:8px;border:1px solid var(--hy-control-line);padding:10px 20px;min-height:48px;font-weight:600}
+.rb-method label:has(:checked){background:var(--hy-selected);color:var(--hy-pressed);border-color:var(--hy-primary)}
+.rb-about{background:var(--hy-panel);padding:15px 18px;border-radius:6px}
+.rb-about strong{color:var(--hy-primary)}
+.rb-about p{margin-top:4px}
+.rb-form .hy-caption,.rb-form .hy-muted,.rb-history .hy-muted{font-size:.94rem}
+.rb-form .hy-field textarea{min-height:86px;resize:vertical}
+.rb-form fieldset.rb-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px;padding-bottom:10px;border-bottom:1px solid var(--hy-line)}
+.rb-form .rb-choices label:has(:checked){color:var(--hy-primary);font-weight:650}
+.rb-submit{padding-block:8px}
+.rb-detail{border-block-start:1px solid var(--hy-line)}
+.rb-detail summary{cursor:pointer;padding:14px 0;min-height:48px;font-weight:600;color:var(--hy-primary)}
+.rb-detail summary:focus-visible{outline:3px solid var(--hy-focus);outline-offset:2px}
+.rb-history{padding:16px 0;border-top:1px solid var(--hy-line)}
+.rb-history h3{margin-bottom:12px}
+.rb-readout{margin:0}
+.rb-readout>div{display:grid;grid-template-columns:minmax(112px,23%) 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--hy-line)}
+.rb-readout dt{color:var(--hy-muted)}
+.rb-readout dd{white-space:pre-wrap;margin:0}
+.rb-special .hy-field{max-width:350px}
+.rb-results{display:grid;gap:12px}
+.rb-results>div{display:grid;grid-template-columns:8.5em 1fr 3.5em;align-items:center;gap:12px}
+.rb-results b{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.rb-results .hy-btn{justify-self:start;margin-top:6px}
+.rb-progress{font-variant-numeric:tabular-nums}
+@media(max-width:640px){
+ .rb-controls{grid-template-columns:minmax(0,1fr) auto;gap:12px}
+ .rb-controls .rc-context{grid-column:1/-1}
+ .rb-controls>div:last-child{max-width:6em}
+ .rb-form fieldset.rb-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px}
+ .rb-form .rb-method{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .rb-method label{padding:10px 3px;font-size:.96rem}
+ .rb-form fieldset.rb-method label{gap:6px}
+ .rb-readout>div{grid-template-columns:1fr;gap:5px}
+ .rb-list button{grid-template-columns:1fr auto;gap:3px 12px}
+ .rb-list span:nth-child(2){grid-row:2}
+ .rb-list span:last-child{grid-area:1/2/3/3}
+ .rb-results>div{grid-template-columns:7em 1fr 2.8em;gap:8px}
+ .rb-submit .hy-row{width:100%}
+ .rb-submit .hy-btn{flex:1;padding-inline:9px}
+ .rb-about{padding:14px}
 }
 
 /* Shared role switch. The preview is contained in a single document. */
@@ -2987,7 +3054,7 @@ const peopleUI = (() => {
   }
   function observations() {
     const o=student().observation;
-    return '<div class="stack">'+profileIntro()+message('private','LockKeyhole','교사 개인 초안 · 예시 기록이며 회의록과 가정 화면에 공유되지 않습니다.')+
+    return '<div class="stack">'+profileIntro()+recordsUI.history(student().letter)+message('private','LockKeyhole','교사 개인 초안 · 예시 기록이며 회의록과 가정 화면에 공유되지 않습니다.')+
       '<div class="pp-split"><div class="stack">'+panel(
       '<div class="section-title">'+title('관찰 장면')+badge(o.saved?'success':'notice',o.saved?'초안 저장됨':'작성 중')+'</div>'+
       '<div class="pp-context"><div class="pp-context-icon">'+icon('CalendarDays')+'</div><div><strong>12월 12일 · 목자와 양</strong>'+subtitle('1팀 성경수업')+'</div></div>'+
@@ -3156,8 +3223,335 @@ const peopleUI = (() => {
   }
   document.addEventListener('input', update);
   document.addEventListener('change', update);
-  return {selectTeacher,restoreNotice:()=>classData.restoreNotice(notice,review),review:()=>review,selectedKey:()=>student()?.letter,view: id=>{syncScope();return '<div class="pp-root">'+(screens[id]||studentHome)()+'</div>'}, act};
+  function showObservations(letter) {
+    syncScope();
+    const index=students.findIndex(s=>s.letter===letter);
+    if(index<0||!access.allowed('T04-4'))return;
+    selected=index;
+    go('T04-4');
+  }
+  return {selectTeacher,showObservations,restoreNotice:()=>classData.restoreNotice(notice,review),review:()=>review,selectedKey:()=>student()?.letter,view: id=>{syncScope();return '<div class="pp-root">'+(screens[id]||studentHome)()+'</div>'}, act};
 })();
+
+// The form and the sheet are simulated locally. No URLs, credentials or real student data.
+function createRecordBook(lessons) {
+  const channels = { google: '구글 설문지', native: '우슬초 기록지' };
+  const questions = [
+    { title:'표현 방식', question:'어떤 표현을 보았나요?', options:['말·몸짓','그림 선택','따라 하기','관찰 못 함','확인 어려움','안 다룸'] },
+    { title:'필요한 도움', question:'어떤 도움이 필요했나요?', options:['스스로 참여','기다릴 시간','보기·힌트','관찰 못 함','확인 어려움','안 다룸'] }
+  ];
+  const special = [
+    ['수양회 설문','어떤 활동에 다시 참여하고 싶으신가요?', [['그림 활동',4],['역할 놀이',3],['노래',2]]],
+    ['학부모 만족도','가정 복습 자료가 도움이 되었나요?', [['도움이 됨',5],['보통',2],['보완 필요',1]]],
+    ['일회성 의견 수렴','다음 모임은 어느 시간대가 편하신가요?', [['토요일 오전',3],['토요일 오후',4]]]
+  ];
+  const lessonQuestions = ['목자가 양을 찾는 장면에서 어떤 반응을 보았나요?', '아들이 돌아오는 장면에서 어떤 반응을 보았나요?'];
+  const text = v=>typeof v==='string';
+  const choice = (q,v)=>v===''||q.options.includes(v);
+  const valid = row=>row && ['google','native'].includes(row.source) &&
+    ['draft','pending','done'].includes(row.stage) && Number.isFinite(row.at) &&
+    Array.isArray(row.answers)&&row.answers.length===questions.length&&questions.every((q,i)=>choice(q,row.answers[i])) &&
+    ['scene','next','extra','prompt'].every(k=>text(row[k]));
+  let owner='', student='', data, editing, specialIndex, fault;
+  const storageKey=()=> 'data.recordBook.'+owner;
+  const roster=()=>access.allowed('T04-4') && access.allowed('T05-1') ? access.roster.filter(access.assigned) : [];
+  const canEdit=()=>access.permits('Tedit') && (!integrated || !!owner);
+  function reset(id) {
+    owner=id;
+    student='';
+    editing=new Map();
+    specialIndex=-1;
+    fault=false;
+    data={revision:0,lessons:lessons.map(()=>({rows:{},prompt:''}))};
+    if (!id) return;
+    try {
+      const stored=localDemo.read(storageKey());
+      if(stored===null)return;
+      if (!Number.isSafeInteger(stored.revision)||!Array.isArray(stored.lessons)||stored.lessons.length!==lessons.length||
+          !stored.lessons.every(l=>l && text(l.prompt) && l.rows && !Array.isArray(l.rows) && typeof l.rows==='object' &&
+            Object.entries(l.rows).every(([k,v])=>access.roster.includes(k)&&valid(v)))) throw Error('records');
+      data=stored;
+    } catch {
+      fault=true;
+    }
+  }
+  reset('');
+  function commit(change) {
+    if(fault||!canEdit())return false;
+    const next=structuredClone(data);
+    change(next.lessons);
+    next.revision++;
+    try {
+      if(owner) {
+        if((localDemo.read(storageKey())?.revision??0)!==data.revision){
+          toast('다른 탭에서 기록이 바뀌었습니다. 작성한 내용을 따로 복사한 뒤 새로고침해 주세요.');
+          return false;
+        }
+        localDemo.write(storageKey(),next);
+      }
+      data=next;
+      return true;
+    } catch { toast(localDemo.warn);return false; }
+  }
+  const key=(i,s)=>i+'-'+s;
+  const slot=(i,s)=>data.lessons[i].rows[s];
+  const selected=()=>roster().includes(student)?student:(student=roster()[0]||'');
+  const done=i=>roster().map(s=>slot(i,s)).filter(row=>row?.stage==='done');
+  const status=row=>!row?'미작성':row.stage==='draft'?'임시 저장':row.stage==='pending'?'반영 대기':'제출 완료';
+  const timestamp=row=>new Date(row.at).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});
+  const problem=()=>fault?'저장한 기록을 읽을 수 없습니다. 이 브라우저의 기존 기록은 그대로 두었습니다.':
+    !access.allowed('T04-4')?'학생 관리 권한과 담당 배정을 확인해 주세요.':'기록할 수 있는 담당 학생이 없습니다.';
+  function draft(i,s) {
+    const k=key(i,s);
+    if (!editing.has(k)) editing.set(k,structuredClone(slot(i,s) || {
+      source:'google',stage:'draft',answers:questions.map(()=>''),scene:'',next:'',extra:'',prompt:'',at:0
+    }));
+    return editing.get(k);
+  }
+  const formLabel=s=>'가상 학생 '+s;
+  function progress(i) {
+    if(fault||!roster().length)return hint(problem());
+    const count=done(i).length, pending=roster().filter(s=>slot(i,s)?.stage==='pending').length;
+    return `<div class="hy-split rb-progress"><span>담당 학생 기록</span><strong>제출 ${count} / ${roster().length}명${pending?' · 반영 대기 '+pending+'명':''}</strong></div>
+      <progress class="hy-progress" aria-label="담당 학생 기록 제출" value="${count}" max="${roster().length}"></progress>`;
+  }
+  function overview(i) {
+    return `<section class="rb-overview hy-stack">
+      <div class="hy-split"><h2>수업 기록지</h2>${more('T05-3','제출 현황과 통계')}</div>
+      <p>그동안 쓰던 <b>구글 설문지</b>와 정기 수업용 <b>우슬초 기록지</b> 중 한 가지로 기록합니다.</p>
+      ${progress(i)}
+      ${!fault&&roster().length?`<div class="rb-list">${roster().map(s=>{
+        const row=slot(i,s);
+        return `<button type="button" data-act="rb:open:${s}"><b>${formLabel(s)}</b><span>${row?channels[row.source]:'기록 방식 선택'}</span><span>${status(row)}${icon('ChevronRight',16)}</span></button>`;
+      }).join('')}</div>`:''}
+      <div class="hy-row">${link('T05-1','수업 기록하기','','PencilLine')}</div>
+    </section>`;
+  }
+  const answerText=row=>row.answers.map(a=>esc(a||'미입력')).join(' · ');
+  function readout(row) {
+    return `<dl class="rb-readout">${[['표현과 도움',answerText(row)],['관찰한 장면',esc(row.scene)],[esc(row.prompt),esc(row.extra)],['다음에 해 볼 일',esc(row.next)]].filter(([k,v])=>k&&v).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+  }
+  function history(s,except=-1) {
+    if(fault||!roster().includes(s))return '';
+    const previous=lessons.flatMap((l,i)=>{
+      const row=slot(i,s);
+      if(i===except||row?.stage!=='done')return [];
+      return [`<details class="rb-detail"><summary>${l.date} · ${l.title} · ${channels[row.source]}</summary>${readout(row)}</details>`];
+    });
+    return `<section class="rb-history"><h3>${except<0?'수업 기록지 모아보기':'다른 회차의 기록'} · ${formLabel(s)}</h3>
+      ${previous.length?previous.join(''):'<p class="hy-muted">아직 '+(except<0?'제출한':'다른 회차에 제출한')+' 기록이 없습니다.</p>'}</section>`;
+  }
+  function promptEditor(i) {
+    const prompt=data.lessons[i].prompt;
+    const previous=data.lessons[i+1]?.prompt;
+    return `<details class="rb-detail rb-builder"><summary>이번 수업 문항 설정</summary>
+      <div class="hy-stack">
+        <p>두 가지 공통 질문은 그대로 두고 이번 회차에 필요한 서술형 질문을 하나 더 넣을 수 있습니다. 이미 저장한 답변에는 당시 질문이 남습니다.</p>
+        ${field('추가 질문 (선택)',`<input class="hy-input" id="rb-prompt" maxlength="120" value="${esc(prompt)}" placeholder="예) 어떤 소리에 관심을 보였나요?">`)}
+        <div class="hy-row">${previous?btn('지난 문항 복사','rb:copy','secondary'):''}${btn('문항 저장','rb:prompt','secondary')}</div>
+      </div></details>`;
+  }
+  function form(i,lessonSelect) {
+    const s=selected();
+    if(fault||!s)return lessonSelect+hint(problem());
+    const saved=slot(i,s), lock=saved && saved.stage!=='draft'&&!editing.has(key(i,s));
+    const writing=canEdit()&&!lock;
+    const row=writing?draft(i,s):saved;
+    const google=row?.source==='google';
+    const prompt=row?.prompt||data.lessons[i].prompt;
+    const control=field('담당 학생',select('rb-student','담당 학생',roster().map(id=>[id,formLabel(id)+' · '+status(slot(i,id))]),s));
+    const title=`<div class="rb-controls">${lessonSelect}${control}<div><span class="hy-caption">작성 교사</span><p>${esc(auth.personalName()||'교사 A')}${integrated&&!owner?' · 미리보기':''}</p></div></div>`;
+    const readOnly=!canEdit()?hint('읽기 전용입니다. 관찰 기록 수정 권한이 있는 담당 교사로 로그인해 주세요.'):'';
+    let body='';
+    if(!writing && saved){
+      const pending=saved.stage==='pending';
+      body=`<div class="hy-split"><h2 tabindex="-1" id="rb-result">${pending?'가상 응답 시트에 담았습니다':'수업 기록을 반영했습니다'}</h2>${badge(pending?'notice':'success',status(saved))}</div>
+        <p class="hy-muted">${channels[saved.source]} · ${timestamp(saved)} · ${pending?'연계 체험용 응답입니다. 반영하면 제출 현황과 통계에 한 번만 포함됩니다.':'가상 기록입니다. 개인 답변은 회의와 가정에 공개되지 않습니다.'}</p>
+        <div class="hy-row">${pending?(canEdit()?btn('가상 응답 반영','rb:sync','','Check'):''):link('T05-3','설문 및 통계','','ClipboardList')}${!pending?btn('학생별 관찰 기록','rb:history','secondary'):''}${canEdit()?btn('기록 수정','rb:edit','secondary','PencilLine'):''}</div>
+        ${readout(saved)}`;
+    } else if (writing) {
+      const obs=(label,name,value,placeholder)=>field(label,`<textarea class="hy-input" data-rb="${name}" rows="2" maxlength="1000" placeholder="${placeholder}">${esc(value)}</textarea>`);
+      const changing=saved && saved.stage!=='draft';
+      body=`${changing?`<h2>${channels[row.source]} 기록 수정</h2>`:`<fieldset class="rb-method"><legend>기록 방식</legend>
+        ${Object.entries(channels).map(([id,label])=>`<label><input type="radio" name="rb-source" value="${id}" ${id===row.source?'checked':''}><span>${label}</span></label>`).join('')}</fieldset>`}
+        <div class="rb-about">
+          ${google?'<strong>구글 설문지 연계 체험</strong><p>예시 답변을 응답 시트에 담고, 한 번 더 눌러 기록에 반영해 보세요. 실제 구글로 전송되지 않습니다.</p>':'<strong>우슬초 기록지</strong><p>정기 수업 기록을 이곳에 직접 남깁니다. 제출하면 통계에 바로 반영되며 설문지를 따로 작성할 필요가 없습니다.</p>'}
+        </div>
+        ${!google&&!changing?promptEditor(i):''}
+        <div class="hy-split"><h2>수업에서 본 장면</h2>${btn('예시 답변 채우기','rb:example','secondary')}</div>
+        <p class="hy-caption">실제 이름이나 개인정보는 쓰지 마세요. 두 질문에서 한 가지씩 골라 주세요.</p>
+        ${questions.map((q,n)=>`<fieldset class="rb-choices"><legend>${q.question}</legend>${q.options.map(value=>`<label><input type="radio" data-rb="${n}" name="rb-q${n}" value="${value}" ${row.answers[n]===value?'checked':''}><span>${value}</span></label>`).join('')}</fieldset>`).join('')}
+        <p class="hy-caption">장면을 보지 못했으면 ‘관찰 못 함’, 반응의 뜻이 분명하지 않으면 ‘확인 어려움’, 수업에서 다루지 않았으면 ‘안 다룸’을 고릅니다.</p>
+        ${obs(lessonQuestions[i]+' (선택)','scene',row.scene,'실제로 들은 말이나 본 행동')}
+        ${!google&&prompt?obs(esc(prompt)+' (선택)','extra',row.extra,'이번 회차의 관찰 내용'):''}
+        ${obs('다음에 해 볼 일 (선택)','next',row.next,'다음 시간에 다시 살펴보거나 도와줄 점')}
+        <div class="hy-split rb-submit">
+          <span class="hy-caption" id="rb-saving" role="status">${row.dirty?'저장 전':saved?status(saved)+' · '+timestamp(saved):'작성 중'}</span>
+          <div class="hy-row">${changing?btn('수정 취소','rb:cancel','secondary'):!google?btn('임시 저장','rb:draft','secondary'):''}
+          ${google?btn('응답 시트에 담기','rb:sheet','','ArrowRight'):btn(changing?'수정한 기록 제출':'기록지 제출','rb:finish','','Check')}</div>
+        </div>`;
+    }
+    return `<section class="rb-form hy-stack">${title}${readOnly}${body}${history(s,i)}</section>`;
+  }
+  function stats(i,meeting,open) {
+    const rows=done(i);
+    const counts=roster().map(s=>slot(i,s));
+    const pending=counts.filter(r=>r?.stage==='pending').length;
+    const google=rows.filter(r=>r.source==='google').length;
+    const appointments=access.allowed('T05-2');
+    return `${!roster().length||fault?hint(problem()):`
+      <section class="rb-overview hy-stack">
+        <div class="hy-split"><h2>제출 현황</h2>${more('T05-1','수업 기록지')}</div>
+        ${progress(i)}
+        <p>구글 설문지 ${google}명 · 우슬초 기록지 ${rows.length-google}명 · 임시 저장 ${counts.filter(r=>r?.stage==='draft').length}명 · 미작성 ${counts.filter(r=>!r).length}명</p>
+        <p class="hy-muted">${pending?'‘반영 대기’ 응답은 수업 기록지에서 반영해 주세요. ':''}담당 학생의 제출된 기록만 한 번씩 셉니다. 미작성은 미참여를 뜻하지 않습니다.</p>
+      </section>
+      <section class="rb-summary hy-stack"><h2>문항별 보기</h2>
+        ${rows.length?'':'<p class="hy-muted">아직 집계할 응답이 없습니다. 수업 기록지에서 가상 응답을 반영하거나 직접 제출해 보세요.</p>'}
+        <div class="rc-question-list">${questions.map((q,n)=>`<section class="hy-stack">
+          <button class="rc-question-toggle" data-act="r:survey-open:${n}" aria-expanded="${open===n}"><strong>${q.question}</strong>${icon('ChevronDown',20)}</button>
+          ${open===n?`<div class="rb-results">
+            ${rows.length?q.options.map(o=>{
+              const count=rows.filter(r=>r.answers[n]===o).length;
+              return `<div><span>${o}</span><progress class="hy-progress" aria-label="${o}" value="${count}" max="${rows.length}"></progress><b>${count}명</b></div>`;
+            }).join(''):''}
+            ${appointments?btn(meeting.summaries.some(item=>item.title===q.title)?'회의 안건에서 빼기':'회의에 가져가기','r:survey-sharing:'+n,'secondary','MessageCircle'):''}
+          </div>`:''}</section>`).join('')}</div>
+        ${appointments?`<div class="hy-split">${hint('회의에는 질문만 담습니다. 개인 답변과 응답 수는 보이지 않습니다.','LockKeyhole')}${link('T05-2','회의록 열기','','ArrowRight')}</div>`:''}
+      </section>`}
+      <section class="rb-special hy-stack">
+        <h2>특별 설문</h2><p>수양회나 만족도 조사, 일회성 의견은 구글 설문지를 계속 활용합니다. 수업 기록과 구분해 설문별로 집계합니다.</p>
+        ${field('설문 선택',select('rb-special','설문 선택',special.map(([name],n)=>[String(n),name]),String(Math.max(0,specialIndex))))}
+        ${specialIndex<0?'<div>'+btn('예시 집계 보기','r:survey-sample','secondary','Eye')+'</div>':specialSummary()}
+      </section>`;
+  }
+  function specialSummary() {
+    const [,title,items]=special[specialIndex],total=items.reduce((sum,[,n])=>sum+n,0);
+    return `<div class="rb-results"><h3>${title}</h3><p class="hy-muted">가상 응답 ${total}건 · 실제 설문 미연결</p>
+      ${items.map(([v,n])=>`<div><span>${v}</span><progress aria-label="${v}" class="hy-progress" value="${n}" max="${total}"></progress><b>${n}건</b></div>`).join('')}
+      ${btn('예시 집계 닫기','r:survey-sample','secondary')}</div>`;
+  }
+  function focusResult() {
+    render();
+    const target=$('#rb-result')||$('.rb-method input:checked');
+    if(target) { target.focus({preventScroll:true});target.scrollIntoView({block:'center'}); }
+  }
+  function change(el,i) {
+    if(el.id==='rb-special'){
+      specialIndex=Number(el.value);
+      render();
+      return;
+    }
+    if(el.id==='rb-student'){
+      if(roster().includes(el.value))student=el.value;
+      render();
+      return;
+    }
+    const s=selected();
+    if(!s||!canEdit()||fault)return;
+    const row=editing.get(key(i,s));
+    if(!row)return;
+    if(el.name==='rb-source'){
+      if(el.value==='google'&&row.extra.trim()){
+        el.closest('fieldset').querySelector('[value="native"]').checked=true;
+        toast('추가 질문의 답변이 있습니다. 답변을 비운 뒤 전환할 수 있습니다.');
+        return;
+      }
+      row.source=el.value;
+      row.dirty=true;
+      render();
+      $('.rb-method input:checked')?.focus({preventScroll:true});
+      return;
+    }
+    const k=el.dataset.rb;
+    if(k==='0'||k==='1')row.answers[Number(k)]=el.value;
+    else if(['scene','extra','next'].includes(k))row[k]=el.value;
+    else return;
+    row.dirty=true;
+    if($('#rb-saving'))$('#rb-saving').textContent='저장 전';
+  }
+  function act(op,arg,i) {
+    if(fault||!route.startsWith('T05')||!access.allowed('T05-1'))return;
+    if(op==='open'&&roster().includes(arg)){
+      student=arg;
+      go('T05-1');
+      return;
+    }
+    const s=selected();
+    if(!s||route!=='T05-1')return;
+    if(op==='history')return peopleUI.showObservations(s);
+    if(!canEdit())return;
+    const k=key(i,s), saved=slot(i,s);
+    if(op==='edit'&&saved){draft(i,s);render();return;}
+    if(op==='cancel'){editing.delete(k);focusResult();return;}
+    if(op==='sync'&&saved?.stage==='pending'){
+      if(commit(list=>{list[i].rows[s].stage='done'})){
+        editing.delete(k);
+        focusResult();
+        toast('가상 응답을 제출 현황과 통계에 반영했습니다.');
+      }
+      return;
+    }
+    const row=editing.get(k);
+    if(!row)return;
+    if(op==='copy'&&data.lessons[i+1]?.prompt){
+      $('#rb-prompt').value=data.lessons[i+1].prompt;
+      $('#rb-prompt').focus();
+      return;
+    }
+    if(op==='prompt'&&$('#rb-prompt')){
+      const prompt=$('#rb-prompt').value.trim();
+      if(row.extra.trim()&&prompt!==(row.prompt||data.lessons[i].prompt)){
+        toast('작성 중인 추가 답변을 먼저 비워 주세요.');return;
+      }
+      const oldPrompt=data.lessons[i].prompt;
+      if(commit(list=>{list[i].prompt=prompt})){
+        // A new question must not relabel another student's in-progress answer.
+        for(const id of access.roster){
+          const pending=editing.get(key(i,id));
+          if(pending?.extra && !pending.prompt)pending.prompt=oldPrompt;
+        }
+        row.prompt=prompt;
+        render();
+        $('.rb-builder summary')?.focus({preventScroll:true});
+        toast(prompt?'이 회차의 추가 질문을 저장했습니다.':'추가 질문을 비웠습니다.');
+      }
+      return;
+    }
+    if(op==='example'){
+      const sampleA=s==='A';
+      const answers=sampleA?['그림 선택','스스로 참여']:['말·몸짓','기다릴 시간'];
+      row.answers=row.answers.map((a,n)=>a||answers[n]);
+      if(!row.scene)row.scene=[['두 그림 중 목자가 양을 안은 그림을 가리켰어요.','조금 기다리니 양을 가리키며 손을 흔들었어요.'],['아들을 맞는 그림을 골랐어요.','잠시 뒤 아버지 인형 쪽으로 손을 뻗었어요.']][i][sampleA?0:1];
+      if(!row.next)row.next=sampleA?'다음에도 그림 두 장을 놓고 기다려 보기':'대답하기 전에 기다릴 시간을 더 주기';
+      row.dirty=true;
+      render();toast('빈칸에 예시 답변을 넣었습니다.');
+      return;
+    }
+    if(!['sheet','draft','finish'].includes(op)||((op==='sheet')!==(row.source==='google')))return;
+    if(op!=='draft'){
+      const missing=row.answers.findIndex(v=>!v);
+      if(missing!==-1){
+        $(`input[name="rb-q${missing}"]`)?.focus();
+        toast(questions[missing].title+' 항목을 선택해 주세요.');
+        return;
+      }
+    }
+    const next={...row,stage:op==='draft'?'draft':op==='sheet'?'pending':'done',at:Date.now()};
+    delete next.dirty;
+    if(row.source==='google'){next.extra='';next.prompt='';}
+    else next.prompt=row.prompt||data.lessons[i].prompt;
+    if(!commit(list=>{list[i].rows[s]=next}))return;
+    editing.delete(k);
+    if(op==='draft'){
+      render();
+      toast(owner?'내 계정에 임시 저장했습니다.':'이 창에서만 임시 저장했습니다.');
+    }else focusResult();
+  }
+  return {reset,act,change,overview,form,stats,questions,history,
+    toggleSample(){specialIndex=specialIndex<0?Number($('#rb-special')?.value||0):-1;}
+  };
+}
 
 const recordsUI = (() => {
   const lessons = [
@@ -3169,11 +3563,9 @@ const recordsUI = (() => {
     { name: '전체 활동', prompt: '전체 활동에서 어떤 참여와 표현을 보았나요?' },
     { name: '개별수업', prompt: '개별수업에서 어떤 반응과 도움이 있었나요?' }
   ];
-  const surveyQuestions = [
-    { title: '표현 방식', question: '학생은 활동에 어떻게 참여하거나 표현했나요?', options: ['말·몸짓으로 표현', '그림·카드를 선택', '관찰하기 어려움', '이번에 다루지 않음'], sample: [3, 3, 1, 0] },
-    { title: '필요한 도움', question: '활동에서 어떤 도움이 필요했나요?', options: ['기다리는 시간', '보기·그림의 도움', '관찰하기 어려움', '이번에 다루지 않음'], sample: [3, 3, 0, 1] },
-    { title: '이해 확인', question: '이해한 내용을 어느 정도 확인할 수 있었나요?', options: ['직접 확인', '도움을 받아 확인', '관찰하기 어려움', '이번에 다루지 않음'], sample: [3, 3, 0, 1] }
-  ];
+  const book=createRecordBook(lessons);
+  const surveyQuestions=book.questions;
+  let notesOpen=false, sharingOpen=false, focusSharing=false;
   const directions = ['2과 복습', '3과 진행', '계속 의논'];
   const states = lessons.map((_, index) => ({
     record: {
@@ -3201,7 +3593,6 @@ const recordsUI = (() => {
       { activity: '연극 복습', suggestion: '기다리는 시간 늘리기', status: '제안', id: 2, example: true }
     ] : [],
     feedbackDraft: { activity: '그림 고르기', suggestion: '' },
-    surveySample: false,
     surveyOpen: 0
   }));
   let selectedLesson = 0;
@@ -3214,6 +3605,8 @@ const recordsUI = (() => {
   const ownerId=()=>integrated?classData.id('T'):'';
   function accountChanged() {
     recordOwner=ownerId();
+    book.reset(recordOwner);
+    notesOpen=sharingOpen=focusSharing=false;
     currentRecords=structuredClone(initialRecords);
     persistedRecords=lessons.map(()=>({}));
     selectedLesson=0;feedbackFilter='전체';feedbackId=3;stopTimer();remaining=300;
@@ -3230,6 +3623,9 @@ const recordsUI = (() => {
           if(!['status','notes','sharing'].every(k=>Array.isArray(r[k])&&r[k].length===restored[i].record[k].length&&r[k].every(s=>typeof s==='string'))||typeof r.next!=='string'||!Array.isArray(r.selected)||r.selected.length!==4||!r.selected.every(s=>typeof s==='boolean')||!Array.isArray(r.submitted)||!r.submitted.every(item=>item&&Number.isInteger(item.index)&&item.index>=0&&item.index<4&&typeof item.text==='string'))throw Error('record data');
           restored[i].record={...restored[i].record,...r,saved:true,dirty:false};
         }
+        if(Array.isArray(entry.feedback)&&entry.feedback.every(row=>row&&Number.isSafeInteger(row.id)&&['activity','suggestion','status'].every(k=>typeof row[k]==='string'))){
+          restored[i].feedback=entry.feedback;
+        }
         if(entry.meeting){
           const m=entry.meeting;
           if(!['direction','task','owner','deadline','question'].every(k=>typeof m[k]==='string')||!m.saved||!['direction','task','owner','deadline','question'].every(k=>typeof m.saved[k]==='string')||!Array.isArray(m.agenda)||!m.agenda.every(item=>item&&Number.isInteger(item.id)&&typeof item.activity==='string'&&typeof item.suggestion==='string')||!Array.isArray(m.summaries)||!m.summaries.every(item=>item&&typeof item.title==='string'&&typeof item.question==='string'))throw Error('meeting data');
@@ -3237,7 +3633,7 @@ const recordsUI = (() => {
         }
       });
       currentRecords=restored;persistedRecords=stored;
-      feedbackId=Math.max(2,...restored.flatMap(item=>item.meeting.agenda.map(agenda=>agenda.id)))+1;
+      feedbackId=Math.max(2,...restored.flatMap(item=>[...item.meeting.agenda,...item.feedback].map(entry=>entry.id)))+1;
     }catch{queueMicrotask(()=>toast(localDemo.warn));}
   }
   const state = () => {
@@ -3265,7 +3661,7 @@ const recordsUI = (() => {
   const note = (body, tone = 'info', name = 'Info') => `<div class="hy-message ${tone}">${icon(name,18)}<span>${body}</span></div>`;
   const blank = message => `<div class="empty rc-empty">${icon('ClipboardList',26)}<p>${message}</p></div>`;
   const rowLink = (title, subtitle, screen, name, status = '') => `<a class="hy-item rc-link" href="#${screen}">${icon(name,22)}<span><strong>${title}</strong><small>${subtitle}</small></span>${status}${icon('ChevronRight',18)}</a>`;
-  const lessonSelect = () => `<div class="rc-context"><label class="hy-field"><span>수업 회차</span><select class="hy-input rc-select" data-rc-scope="view" data-rc-key="lesson">${lessons.map((item,i) => `<option value="${i}"${i === selectedLesson ? ' selected' : ''}>${item.date} · ${item.title} (${item.team})</option>`).join('')}</select></label>${badge('info','1팀')}</div>`;
+  const lessonSelect = () => `<div class="rc-context"><label class="hy-field"><span>수업 회차</span><select class="hy-input rc-select" id="rc-lesson" data-rc-scope="view" data-rc-key="lesson">${lessons.map((item,i) => `<option value="${i}"${i === selectedLesson ? ' selected' : ''}>${item.date} · ${item.title} (${item.team})</option>`).join('')}</select></label>${badge('info','1팀')}</div>`;
 
   const actualFiles = () => selectedLesson === 0 && typeof usedFiles === 'function' ? usedFiles() || [] : [];
   const materials = () => {
@@ -3277,25 +3673,19 @@ const recordsUI = (() => {
 
   function overview() {
     const { record, meeting } = state();
-    const complete = record.status.filter(Boolean).length;
-    const status = record.submitted.length ? badge('success','팀 나눔 준비 완료') : record.saved ? badge('private','개인 초안 저장됨') : badge('private','개인 초안');
     return `<div class="stack">${lessonSelect()}
-      <div class="cols">
-        ${panel(`
-          <div class="hy-split"><h2>수업 기록지</h2>${status}</div>
-          <div class="rc-lesson"><div class="rc-symbol">${icon('NotebookPen',26)}</div><div><span class="hy-caption">${lesson().date} · ${lesson().team}</span><h3>${lesson().title}</h3></div></div>
-          <div class="hy-split"><span class="hy-caption">관찰 질문</span><strong>${complete}/${questions.length}</strong></div><progress class="hy-progress" value="${complete}" max="${questions.length}"></progress>
-          ${link('T05-1','수업 기록하기','','PencilLine')}`)}
+      <div class="cols rb-columns">
+        ${book.overview(selectedLesson)}
         ${access.allowed("T05-2")?panel(`
           <div class="hy-split"><h2>회의</h2>${selectedLesson === 0 ? badge('notice','12월 16일') : badge('private','일정 미등록')}</div>
           <div class="rc-lesson"><div class="rc-symbol blue">${icon('UsersRound',26)}</div><div><span class="hy-caption">${selectedLesson === 0 ? '2026.12.16 (수) · 저녁 8시' : '지난 회차'}</span><h3>${lesson().team} 수업 나눔</h3></div></div>
-          <div class="hy-split"><span class="hy-caption">나눔 질문 3개 · 공유 장면 ${record.submitted.length}개</span>${meeting.saved ? badge('success','결정 기록 있음') : badge('notice','안건 확인')}</div>
+          <div class="hy-split"><span class="hy-caption">공유 장면 ${record.submitted.length}개 · 안건 ${meeting.agenda.length+meeting.summaries.length}개</span>${meeting.saved ? badge('success','결정 기록 있음') : badge('notice','안건 확인')}</div>
           ${link('T05-2','회의 준비하기','secondary','UsersRound')}`):''}
       </div>
       ${panel(`<div class="section-title"><h2>수업에서 사용한 자료</h2>${badge('info',`${actualFiles().length}개`)}</div>${materials()}`)}
       ${panel(`<h2>팀 나눔과 돌아보기</h2><div class="hy-list">
-        ${rowLink('팀 나눔','개인 기록에서 선택한 공유 내용','T05-1','MessageCircle',record.submitted.length ? badge('success',`${record.submitted.length}개`) : badge('private','미제출'))}
-        ${rowLink('설문 및 통계','관찰 문항과 응답 분포','T05-3','ClipboardList')}
+        ${access.allowed('T05-2')?`<button class="hy-item rc-link" data-act="r:team">${icon('MessageCircle',22)}<span><strong>팀 나눔</strong><small>식별 정보가 없는 요약을 따로 준비합니다.</small></span>${icon('ChevronRight',18)}</button>`:''}
+        ${rowLink('설문 및 통계','제출 현황, 문항별 응답과 특별 설문','T05-3','ClipboardList')}
         ${rowLink('수업 피드백','활동별 의견과 다음 회의 안건','T05-4','MessageCircle')}
       </div>`)}
     </div>`;
@@ -3303,11 +3693,17 @@ const recordsUI = (() => {
 
   function recordForm() {
     const record = state().record;
-    return `<div class="stack">${lessonSelect()}
+    if(focusSharing){
+      focusSharing=false;
+      requestAnimationFrame(()=>$('.rb-sharing summary')?.focus());
+    }
+    return `<div class="stack">
+      ${book.form(selectedLesson,lessonSelect())}
+      <details class="rb-detail rb-notes" ${notesOpen?'open':''}><summary>수업 자료와 개인 메모 (선택)</summary><div class="stack">
       ${panel(`<div class="hy-split"><h2>실제 진행</h2>${badge('private','개인 기록')}</div><p><strong>${lesson().title}</strong> · 주제 설명과 연극, 전체 활동, 개별수업</p><h3>사용한 자료</h3>${materials()}`)}
       ${note('이 기록과 학생별 관찰 원문은 개인 기록에 남습니다. '+(ownerId()?'저장 후 이 브라우저에서 내 계정으로 다시 볼 수 있습니다. ':'이번 창에만 남는 미리보기입니다. ')+'팀에 나눌 내용은 아래에서 따로 작성할 수 있습니다.','private','LockKeyhole')}
       ${panel(`
-        ${heading('관찰 질문')}
+        ${heading('수업 전체 메모')}
         <div class="rc-question-list">${questions.map((q,i)=>`
           <section class="hy-stack">
             <div><h3>${i+1}. ${q.name}</h3><p class="hy-muted">${q.prompt}</p></div>
@@ -3320,6 +3716,8 @@ const recordsUI = (() => {
         ${area('다음에 해 볼 일','record','next',record.next,'다음 수업에서 시도할 일이나 살펴볼 점')}
         <div class="hy-split"><span id="rc-save-status" class="hy-caption">${record.dirty ? '변경사항 있음' : record.saved ? '개인 초안 저장됨' : '초안 작성 전'}</span>${btn('개인 초안 저장','r:save','secondary','Check')}</div>
       `)}
+      </div></details>
+      ${access.allowed('T05-2')?`<details class="rb-detail rb-sharing" ${sharingOpen?'open':''}><summary>팀에 나눌 장면 (선택) · ${record.submitted.length}개 준비</summary>
       ${panel(`
         <div class="hy-split"><h2>팀에 나눌 장면</h2>${record.submitted.length ? badge('success',`${record.submitted.length}개 준비됨`) : badge('private','선택 공유')}</div>
         <p class="hy-muted">나누고 싶은 항목과 식별 정보가 없는 요약을 작성해 주세요.</p>
@@ -3330,6 +3728,7 @@ const recordsUI = (() => {
           </section>`).join('')}</div>
         <div class="hy-row rc-end">${record.submitted.length ? btn('팀 나눔 철회','r:withdraw','secondary','X') : ''}${btn('팀 제출 미리보기','r:preview','','Eye')}</div>
       `)}
+      </details>`:''}
     </div>`;
   }
 
@@ -3366,24 +3765,7 @@ const recordsUI = (() => {
 
   function surveyPage() {
     const model = state();
-    const sample = model.surveySample;
-    const count = sample ? 7 : 0;
-    return `<div class="stack">${lessonSelect()}
-      ${panel(`<div class="hy-split"><div><h2>집계 현황</h2><p class="hy-caption">${sample ? '시연용 가상 집계 · 실제 응답 없음' : '마지막 반영 시점 · 미집계'}</p></div>${badge(sample?'info':'notice',sample?'가상 예시':'미집계')}</div>
-        <div class="rc-metric-row"><div><span class="hy-caption">응답 수</span><strong>${sample ? count : '—'}</strong></div><div><span class="hy-caption">관찰 문항</span><strong>${surveyQuestions.length}</strong></div><div><span class="hy-caption">미응답</span><strong>${sample ? 1 : '—'}</strong></div></div>
-        ${selectedLesson === 0 ? btn(sample ? '예시 집계 닫기' : '예시 집계 보기','r:survey-sample','secondary','Eye') : ''}
-      `)}
-      ${panel(`<h2>문항별 보기</h2><div class="rc-question-list">${surveyQuestions.map((q,i)=>`
-        <section class="hy-stack">
-          <button class="rc-question-toggle" data-act="r:survey-open:${i}" aria-expanded="${model.surveyOpen===i}"><span><strong>${i+1}. ${q.title}</strong><small>${q.question}</small></span>${icon('ChevronDown',20)}</button>
-          ${model.surveyOpen===i ? `<div class="rc-survey-body">${sample ? q.options.map((option,j)=>`
-            <div class="rc-survey-item"><div class="hy-split"><span>${option}</span><strong>${q.sample[j]}명</strong></div><progress class="hy-progress" value="${q.sample[j]}" max="7"></progress></div>`).join('') + '<p class="hy-caption">미응답 1명 · 총 대상 8명</p>' : '<div class="hy-message">아직 등록된 응답이 없습니다.</div>'}
-            ${btn(model.meeting.summaries.some(item=>item.title===q.title) ? '회의 안건에서 빼기' : '회의에 가져가기',`r:survey-sharing:${i}`,'secondary','ClipboardList')}</div>` : ''}
-        </section>`).join('')}</div>
-        ${note('회의에는 살펴볼 질문을 가져옵니다. 소수 응답의 내용과 개인 답변은 공용으로 공유하지 않습니다.','private','ShieldCheck')}
-      `)}
-      <div class="hy-row rc-end">${link('T05-2','회의록 열기','','ArrowRight')}</div>
-    </div>`;
+    return `<div class="stack">${lessonSelect()}${book.stats(selectedLesson,model.meeting,model.surveyOpen)}</div>`;
   }
 
   function feedbackPage() {
@@ -3471,6 +3853,11 @@ const recordsUI = (() => {
   }
 
   function updateField(event) {
+    if(event.target.matches('[data-rb],#rb-student,#rb-special,[name="rb-source"]') && route.startsWith('T05')){
+      state();
+      book.change(event.target,selectedLesson);
+      return;
+    }
     const el = event.target.closest('[data-rc-scope]');
     if (!el) return;
     const { rcScope: scope, rcKey: key } = el.dataset;
@@ -3492,7 +3879,10 @@ const recordsUI = (() => {
     } else if (scope === 'feedbackDraft') {
       current.feedbackDraft[key] = value;
     } else if (scope === 'feedback') {
-      current.feedback.find(item=>item.id===Number(key)).status = value;
+      const item=current.feedback.find(entry=>entry.id===Number(key));
+      const prior=item.status;
+      item.status=value;
+      if(!persistRecordPart('feedback'))item.status=prior;
       render();
     } else if (scope === 'view' && key === 'lesson') {
       selectedLesson = Number(value);
@@ -3500,8 +3890,18 @@ const recordsUI = (() => {
       render();
     }
   }
+  document.addEventListener('toggle',event=>{
+    if(!event.target.isConnected)return;
+    if(event.target.matches('.rb-builder[open]')){
+      const box=event.target.getBoundingClientRect();
+      const bottomBar=$('#mobile')?.offsetHeight||0;
+      if(box.bottom>window.innerHeight-bottomBar-16)event.target.scrollIntoView({block:'center'});
+    }
+    if(event.target.matches('.rb-notes'))notesOpen=event.target.open;
+    if(event.target.matches('.rb-sharing'))sharingOpen=event.target.open;
+  },true);
   document.addEventListener('input',event=>{
-    if (event.target.matches('textarea[data-rc-scope],input.hy-input[data-rc-scope]')) updateField(event);
+    if (event.target.matches('textarea[data-rc-scope],input.hy-input[data-rc-scope],textarea[data-rb]')) updateField(event);
   });
   document.addEventListener('change',event=>{
     if (!event.target.matches('textarea,input.hy-input')) updateField(event);
@@ -3510,7 +3910,12 @@ const recordsUI = (() => {
   function act(action) {
     const [,operation,arg] = action.split(':');
     const current = state();
+    if(action.startsWith('rb:'))return book.act(operation,arg,selectedLesson);
     switch (operation) {
+      case 'team':
+        sharingOpen=focusSharing=true;
+        go('T05-1');
+        break;
       case 'save': {
         const prior=current.record.saved;
         current.record.saved = true;
@@ -3523,18 +3928,24 @@ const recordsUI = (() => {
       case 'preview':
         preview();
         break;
-      case 'submit':
+      case 'submit': {
         if (!$('#rc-share-confirm')?.checked) { toast('공유 내용을 확인해 주세요.'); break; }
+        const prior=current.record.submitted;
         current.record.submitted = current.record.selected.flatMap((checked,i)=>checked?[{index:i,text:current.record.sharing[i].trim()}]:[]);
+        if(!persistRecordPart('record')){current.record.submitted=prior;break;}
         closeDialog();
         toast('팀 나눔 자료를 준비했습니다.');
         render();
         break;
-      case 'withdraw':
+      }
+      case 'withdraw': {
+        const prior=current.record.submitted;
         current.record.submitted = [];
+        if(!persistRecordPart('record')){current.record.submitted=prior;break;}
         toast('팀 나눔 자료를 철회했습니다.');
         render();
         break;
+      }
       case 'timer':
         toggleTimer();
         break;
@@ -3550,7 +3961,7 @@ const recordsUI = (() => {
         saveMeeting(true);
         break;
       case 'survey-sample':
-        current.surveySample = !current.surveySample;
+        book.toggleSample();
         render();
         break;
       case 'survey-open':
@@ -3578,6 +3989,7 @@ const recordsUI = (() => {
       case 'feedback-add':
         if (!current.feedbackDraft.suggestion.trim()) { toast('수업 개선 의견을 입력해 주세요.'); break; }
         current.feedback.unshift({...current.feedbackDraft,suggestion:current.feedbackDraft.suggestion.trim(),status:'제안',id:feedbackId++});
+        if(!persistRecordPart('feedback')){current.feedback.shift();break;}
         current.feedbackDraft.suggestion = '';
         feedbackFilter = '전체';
         toast('의견을 추가했습니다.');
@@ -3589,7 +4001,9 @@ const recordsUI = (() => {
         if (index>=0) current.meeting.agenda.splice(index,1);
         else {
           const item = current.feedback.find(feedback=>feedback.id===id);
+          const old=item.status;
           item.status = '의논 중';
+          if(!persistRecordPart('feedback')){item.status=old;break;}
           current.meeting.agenda.push({...item});
         }
         toast(index>=0?'회의 안건에서 제외했습니다.':'미정 안건으로 추가했습니다.');
@@ -3609,7 +4023,7 @@ const recordsUI = (() => {
     return `<div class="rc-view">${(pages[id]||overview)()}</div>`;
   }
 
-  return {view,act,stopTimer,accountChanged,currentLesson(){selectedLesson=0;feedbackFilter='전체'}};
+  return {view,act,stopTimer,accountChanged,history(s){state();return book.history(s)},currentLesson(){selectedLesson=0;feedbackFilter='전체'}};
 })();
 
 const isParent=()=>route.startsWith('P')
@@ -4488,7 +4902,8 @@ const resourceAdmin=(()=>{
   const services=[
     {key:'repository',name:'인터넷팀 보관함',description:'자료 보관함 및 검색 기능 검토'},
     {key:'drive',name:'Google Drive',description:'교안과 활동지 저장 경로 검토'},
-    {key:'telegram',name:'텔레그램',description:'대본과 활동지의 원본 연결 검토'}
+    {key:'telegram',name:'텔레그램',description:'대본과 활동지의 원본 연결 검토'},
+    {key:'forms',name:'구글 설문지·응답 시트',description:'연결할 설문지·응답 시트와 문항 확인, 응답 원문과 담당 교사의 조회 권한 검토'}
   ]
   const checks=[
     ['address','원본 고정 주소','원본 파일을 식별할 수 있는 주소'],
@@ -4756,7 +5171,7 @@ const access=(()=>{
  const action=a=>{
   const [x,v,z]=a.split(':')
   if(x==='l'&&['save','new','open'].includes(v)||x==='event'&&v==='draft')return allowed('T03-6')
-  if(x==='r'&&v==='agenda-add')return allowed('T05-2')
+  if(x==='r'&&['agenda-add','survey-sharing','submit','preview','withdraw'].includes(v))return allowed('T05-2')
   if(x==='go'||(x==='p'&&v==='go'))return allowed(x==='go'?v:z)
   if(x==='addFiles')return allowed('T03-4')
   if(['find','allResults','bundle','ask'].includes(x))return allowed('T06')
@@ -6882,6 +7297,7 @@ function uiAction(act,el){
   case 'st':return storiesUI.act(act,el)
   case 'pr':return practiceUI.act(x,z,el)
   case 'p':return peopleUI.act(act,el)
+  case 'rb':
   case 'r':return recordsUI.act(act,el)
   case 'close':return closeDialog()
   case 'go':return go(x)
