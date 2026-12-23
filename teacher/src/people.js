@@ -131,7 +131,7 @@ const peopleUI = (() => {
   }
   function observations() {
     const o=student().observation;
-    return '<div class="stack">'+profileIntro()+message('private','LockKeyhole','교사 개인 초안 · 예시 기록이며 회의록과 가정 화면에 공유되지 않습니다.')+
+    return '<div class="stack">'+profileIntro()+recordsUI.history(student().letter)+message('private','LockKeyhole','교사 개인 초안 · 예시 기록이며 회의록과 가정 화면에 공유되지 않습니다.')+
       '<div class="pp-split"><div class="stack">'+panel(
       '<div class="section-title">'+title('관찰 장면')+badge(o.saved?'success':'notice',o.saved?'초안 저장됨':'작성 중')+'</div>'+
       '<div class="pp-context"><div class="pp-context-icon">'+icon('CalendarDays')+'</div><div><strong>12월 12일 · 목자와 양</strong>'+subtitle('1팀 성경수업')+'</div></div>'+
@@ -300,5 +300,12 @@ const peopleUI = (() => {
   }
   document.addEventListener('input', update);
   document.addEventListener('change', update);
-  return {selectTeacher,restoreNotice:()=>classData.restoreNotice(notice,review),review:()=>review,selectedKey:()=>student()?.letter,view: id=>{syncScope();return '<div class="pp-root">'+(screens[id]||studentHome)()+'</div>'}, act};
+  function showObservations(letter) {
+    syncScope();
+    const index=students.findIndex(s=>s.letter===letter);
+    if(index<0||!access.allowed('T04-4'))return;
+    selected=index;
+    go('T04-4');
+  }
+  return {selectTeacher,showObservations,restoreNotice:()=>classData.restoreNotice(notice,review),review:()=>review,selectedKey:()=>student()?.letter,view: id=>{syncScope();return '<div class="pp-root">'+(screens[id]||studentHome)()+'</div>'}, act};
 })();

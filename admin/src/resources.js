@@ -41,7 +41,8 @@ const resourceAdmin=(()=>{
   const services=[
     {key:'repository',name:'인터넷팀 보관함',description:'자료 보관함 및 검색 기능 검토'},
     {key:'drive',name:'Google Drive',description:'교안과 활동지 저장 경로 검토'},
-    {key:'telegram',name:'텔레그램',description:'대본과 활동지의 원본 연결 검토'}
+    {key:'telegram',name:'텔레그램',description:'대본과 활동지의 원본 연결 검토'},
+    {key:'forms',name:'구글 설문지·응답 시트',description:'연결할 설문지·응답 시트와 문항 확인, 응답 원문과 담당 교사의 조회 권한 검토'}
   ]
   const checks=[
     ['address','원본 고정 주소','원본 파일을 식별할 수 있는 주소'],

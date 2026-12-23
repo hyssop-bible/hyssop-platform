@@ -101,6 +101,7 @@ function uiAction(act,el){
   case 'st':return storiesUI.act(act,el)
   case 'pr':return practiceUI.act(x,z,el)
   case 'p':return peopleUI.act(act,el)
+  case 'rb':
   case 'r':return recordsUI.act(act,el)
   case 'close':return closeDialog()
   case 'go':return go(x)

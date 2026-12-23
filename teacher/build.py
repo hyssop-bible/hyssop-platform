@@ -56,7 +56,7 @@ for space,entry in [('통합','A01'), ('학생','S01'), ('교사','T01'), ('부�
         template = re.sub(r'(?m)^[ \t]*<footer>.*?</footer>\n?', '', template.replace('교사 공간','학생 공간'))
     else:
         data.update(PAGES={**pages,**student_pages,**admin_pages},CLIPS=clips,FAMILY_ART=parents_art)
-        scripts += modules(src,'model home calendar lesson library people records')
+        scripts += modules(src,'model home calendar lesson library people record-book records')
         scripts += modules(parent,'family bulletin practice stories')
         scripts += modules(admin,'members resources access platform')
         styles += [admin/'members.css',admin/'resources.css',admin/'platform.css']

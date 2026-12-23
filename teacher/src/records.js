@@ -8,11 +8,9 @@ const recordsUI = (() => {
     { name: '전체 활동', prompt: '전체 활동에서 어떤 참여와 표현을 보았나요?' },
     { name: '개별수업', prompt: '개별수업에서 어떤 반응과 도움이 있었나요?' }
   ];
-  const surveyQuestions = [
-    { title: '표현 방식', question: '학생은 활동에 어떻게 참여하거나 표현했나요?', options: ['말·몸짓으로 표현', '그림·카드를 선택', '관찰하기 어려움', '이번에 다루지 않음'], sample: [3, 3, 1, 0] },
-    { title: '필요한 도움', question: '활동에서 어떤 도움이 필요했나요?', options: ['기다리는 시간', '보기·그림의 도움', '관찰하기 어려움', '이번에 다루지 않음'], sample: [3, 3, 0, 1] },
-    { title: '이해 확인', question: '이해한 내용을 어느 정도 확인할 수 있었나요?', options: ['직접 확인', '도움을 받아 확인', '관찰하기 어려움', '이번에 다루지 않음'], sample: [3, 3, 0, 1] }
-  ];
+  const book=createRecordBook(lessons);
+  const surveyQuestions=book.questions;
+  let notesOpen=false, sharingOpen=false, focusSharing=false;
   const directions = ['2과 복습', '3과 진행', '계속 의논'];
   const states = lessons.map((_, index) => ({
     record: {
@@ -40,7 +38,6 @@ const recordsUI = (() => {
       { activity: '연극 복습', suggestion: '기다리는 시간 늘리기', status: '제안', id: 2, example: true }
     ] : [],
     feedbackDraft: { activity: '그림 고르기', suggestion: '' },
-    surveySample: false,
     surveyOpen: 0
   }));
   let selectedLesson = 0;
@@ -53,6 +50,8 @@ const recordsUI = (() => {
   const ownerId=()=>integrated?classData.id('T'):'';
   function accountChanged() {
     recordOwner=ownerId();
+    book.reset(recordOwner);
+    notesOpen=sharingOpen=focusSharing=false;
     currentRecords=structuredClone(initialRecords);
     persistedRecords=lessons.map(()=>({}));
     selectedLesson=0;feedbackFilter='전체';feedbackId=3;stopTimer();remaining=300;
@@ -69,6 +68,9 @@ const recordsUI = (() => {
           if(!['status','notes','sharing'].every(k=>Array.isArray(r[k])&&r[k].length===restored[i].record[k].length&&r[k].every(s=>typeof s==='string'))||typeof r.next!=='string'||!Array.isArray(r.selected)||r.selected.length!==4||!r.selected.every(s=>typeof s==='boolean')||!Array.isArray(r.submitted)||!r.submitted.every(item=>item&&Number.isInteger(item.index)&&item.index>=0&&item.index<4&&typeof item.text==='string'))throw Error('record data');
           restored[i].record={...restored[i].record,...r,saved:true,dirty:false};
         }
+        if(Array.isArray(entry.feedback)&&entry.feedback.every(row=>row&&Number.isSafeInteger(row.id)&&['activity','suggestion','status'].every(k=>typeof row[k]==='string'))){
+          restored[i].feedback=entry.feedback;
+        }
         if(entry.meeting){
           const m=entry.meeting;
           if(!['direction','task','owner','deadline','question'].every(k=>typeof m[k]==='string')||!m.saved||!['direction','task','owner','deadline','question'].every(k=>typeof m.saved[k]==='string')||!Array.isArray(m.agenda)||!m.agenda.every(item=>item&&Number.isInteger(item.id)&&typeof item.activity==='string'&&typeof item.suggestion==='string')||!Array.isArray(m.summaries)||!m.summaries.every(item=>item&&typeof item.title==='string'&&typeof item.question==='string'))throw Error('meeting data');
@@ -76,7 +78,7 @@ const recordsUI = (() => {
         }
       });
       currentRecords=restored;persistedRecords=stored;
-      feedbackId=Math.max(2,...restored.flatMap(item=>item.meeting.agenda.map(agenda=>agenda.id)))+1;
+      feedbackId=Math.max(2,...restored.flatMap(item=>[...item.meeting.agenda,...item.feedback].map(entry=>entry.id)))+1;
     }catch{queueMicrotask(()=>toast(localDemo.warn));}
   }
   const state = () => {
@@ -104,7 +106,7 @@ const recordsUI = (() => {
   const note = (body, tone = 'info', name = 'Info') => `<div class="hy-message ${tone}">${icon(name,18)}<span>${body}</span></div>`;
   const blank = message => `<div class="empty rc-empty">${icon('ClipboardList',26)}<p>${message}</p></div>`;
   const rowLink = (title, subtitle, screen, name, status = '') => `<a class="hy-item rc-link" href="#${screen}">${icon(name,22)}<span><strong>${title}</strong><small>${subtitle}</small></span>${status}${icon('ChevronRight',18)}</a>`;
-  const lessonSelect = () => `<div class="rc-context"><label class="hy-field"><span>수업 회차</span><select class="hy-input rc-select" data-rc-scope="view" data-rc-key="lesson">${lessons.map((item,i) => `<option value="${i}"${i === selectedLesson ? ' selected' : ''}>${item.date} · ${item.title} (${item.team})</option>`).join('')}</select></label>${badge('info','1팀')}</div>`;
+  const lessonSelect = () => `<div class="rc-context"><label class="hy-field"><span>수업 회차</span><select class="hy-input rc-select" id="rc-lesson" data-rc-scope="view" data-rc-key="lesson">${lessons.map((item,i) => `<option value="${i}"${i === selectedLesson ? ' selected' : ''}>${item.date} · ${item.title} (${item.team})</option>`).join('')}</select></label>${badge('info','1팀')}</div>`;
 
   const actualFiles = () => selectedLesson === 0 && typeof usedFiles === 'function' ? usedFiles() || [] : [];
   const materials = () => {
@@ -116,25 +118,19 @@ const recordsUI = (() => {
 
   function overview() {
     const { record, meeting } = state();
-    const complete = record.status.filter(Boolean).length;
-    const status = record.submitted.length ? badge('success','팀 나눔 준비 완료') : record.saved ? badge('private','개인 초안 저장됨') : badge('private','개인 초안');
     return `<div class="stack">${lessonSelect()}
-      <div class="cols">
-        ${panel(`
-          <div class="hy-split"><h2>수업 기록지</h2>${status}</div>
-          <div class="rc-lesson"><div class="rc-symbol">${icon('NotebookPen',26)}</div><div><span class="hy-caption">${lesson().date} · ${lesson().team}</span><h3>${lesson().title}</h3></div></div>
-          <div class="hy-split"><span class="hy-caption">관찰 질문</span><strong>${complete}/${questions.length}</strong></div><progress class="hy-progress" value="${complete}" max="${questions.length}"></progress>
-          ${link('T05-1','수업 기록하기','','PencilLine')}`)}
+      <div class="cols rb-columns">
+        ${book.overview(selectedLesson)}
         ${access.allowed("T05-2")?panel(`
           <div class="hy-split"><h2>회의</h2>${selectedLesson === 0 ? badge('notice','12월 16일') : badge('private','일정 미등록')}</div>
           <div class="rc-lesson"><div class="rc-symbol blue">${icon('UsersRound',26)}</div><div><span class="hy-caption">${selectedLesson === 0 ? '2026.12.16 (수) · 저녁 8시' : '지난 회차'}</span><h3>${lesson().team} 수업 나눔</h3></div></div>
-          <div class="hy-split"><span class="hy-caption">나눔 질문 3개 · 공유 장면 ${record.submitted.length}개</span>${meeting.saved ? badge('success','결정 기록 있음') : badge('notice','안건 확인')}</div>
+          <div class="hy-split"><span class="hy-caption">공유 장면 ${record.submitted.length}개 · 안건 ${meeting.agenda.length+meeting.summaries.length}개</span>${meeting.saved ? badge('success','결정 기록 있음') : badge('notice','안건 확인')}</div>
           ${link('T05-2','회의 준비하기','secondary','UsersRound')}`):''}
       </div>
       ${panel(`<div class="section-title"><h2>수업에서 사용한 자료</h2>${badge('info',`${actualFiles().length}개`)}</div>${materials()}`)}
       ${panel(`<h2>팀 나눔과 돌아보기</h2><div class="hy-list">
-        ${rowLink('팀 나눔','개인 기록에서 선택한 공유 내용','T05-1','MessageCircle',record.submitted.length ? badge('success',`${record.submitted.length}개`) : badge('private','미제출'))}
-        ${rowLink('설문 및 통계','관찰 문항과 응답 분포','T05-3','ClipboardList')}
+        ${access.allowed('T05-2')?`<button class="hy-item rc-link" data-act="r:team">${icon('MessageCircle',22)}<span><strong>팀 나눔</strong><small>식별 정보가 없는 요약을 따로 준비합니다.</small></span>${icon('ChevronRight',18)}</button>`:''}
+        ${rowLink('설문 및 통계','제출 현황, 문항별 응답과 특별 설문','T05-3','ClipboardList')}
         ${rowLink('수업 피드백','활동별 의견과 다음 회의 안건','T05-4','MessageCircle')}
       </div>`)}
     </div>`;
@@ -142,11 +138,17 @@ const recordsUI = (() => {
 
   function recordForm() {
     const record = state().record;
-    return `<div class="stack">${lessonSelect()}
+    if(focusSharing){
+      focusSharing=false;
+      requestAnimationFrame(()=>$('.rb-sharing summary')?.focus());
+    }
+    return `<div class="stack">
+      ${book.form(selectedLesson,lessonSelect())}
+      <details class="rb-detail rb-notes" ${notesOpen?'open':''}><summary>수업 자료와 개인 메모 (선택)</summary><div class="stack">
       ${panel(`<div class="hy-split"><h2>실제 진행</h2>${badge('private','개인 기록')}</div><p><strong>${lesson().title}</strong> · 주제 설명과 연극, 전체 활동, 개별수업</p><h3>사용한 자료</h3>${materials()}`)}
       ${note('이 기록과 학생별 관찰 원문은 개인 기록에 남습니다. '+(ownerId()?'저장 후 이 브라우저에서 내 계정으로 다시 볼 수 있습니다. ':'이번 창에만 남는 미리보기입니다. ')+'팀에 나눌 내용은 아래에서 따로 작성할 수 있습니다.','private','LockKeyhole')}
       ${panel(`
-        ${heading('관찰 질문')}
+        ${heading('수업 전체 메모')}
         <div class="rc-question-list">${questions.map((q,i)=>`
           <section class="hy-stack">
             <div><h3>${i+1}. ${q.name}</h3><p class="hy-muted">${q.prompt}</p></div>
@@ -159,6 +161,8 @@ const recordsUI = (() => {
         ${area('다음에 해 볼 일','record','next',record.next,'다음 수업에서 시도할 일이나 살펴볼 점')}
         <div class="hy-split"><span id="rc-save-status" class="hy-caption">${record.dirty ? '변경사항 있음' : record.saved ? '개인 초안 저장됨' : '초안 작성 전'}</span>${btn('개인 초안 저장','r:save','secondary','Check')}</div>
       `)}
+      </div></details>
+      ${access.allowed('T05-2')?`<details class="rb-detail rb-sharing" ${sharingOpen?'open':''}><summary>팀에 나눌 장면 (선택) · ${record.submitted.length}개 준비</summary>
       ${panel(`
         <div class="hy-split"><h2>팀에 나눌 장면</h2>${record.submitted.length ? badge('success',`${record.submitted.length}개 준비됨`) : badge('private','선택 공유')}</div>
         <p class="hy-muted">나누고 싶은 항목과 식별 정보가 없는 요약을 작성해 주세요.</p>
@@ -169,6 +173,7 @@ const recordsUI = (() => {
           </section>`).join('')}</div>
         <div class="hy-row rc-end">${record.submitted.length ? btn('팀 나눔 철회','r:withdraw','secondary','X') : ''}${btn('팀 제출 미리보기','r:preview','','Eye')}</div>
       `)}
+      </details>`:''}
     </div>`;
   }
 
@@ -205,24 +210,7 @@ const recordsUI = (() => {
 
   function surveyPage() {
     const model = state();
-    const sample = model.surveySample;
-    const count = sample ? 7 : 0;
-    return `<div class="stack">${lessonSelect()}
-      ${panel(`<div class="hy-split"><div><h2>집계 현황</h2><p class="hy-caption">${sample ? '시연용 가상 집계 · 실제 응답 없음' : '마지막 반영 시점 · 미집계'}</p></div>${badge(sample?'info':'notice',sample?'가상 예시':'미집계')}</div>
-        <div class="rc-metric-row"><div><span class="hy-caption">응답 수</span><strong>${sample ? count : '—'}</strong></div><div><span class="hy-caption">관찰 문항</span><strong>${surveyQuestions.length}</strong></div><div><span class="hy-caption">미응답</span><strong>${sample ? 1 : '—'}</strong></div></div>
-        ${selectedLesson === 0 ? btn(sample ? '예시 집계 닫기' : '예시 집계 보기','r:survey-sample','secondary','Eye') : ''}
-      `)}
-      ${panel(`<h2>문항별 보기</h2><div class="rc-question-list">${surveyQuestions.map((q,i)=>`
-        <section class="hy-stack">
-          <button class="rc-question-toggle" data-act="r:survey-open:${i}" aria-expanded="${model.surveyOpen===i}"><span><strong>${i+1}. ${q.title}</strong><small>${q.question}</small></span>${icon('ChevronDown',20)}</button>
-          ${model.surveyOpen===i ? `<div class="rc-survey-body">${sample ? q.options.map((option,j)=>`
-            <div class="rc-survey-item"><div class="hy-split"><span>${option}</span><strong>${q.sample[j]}명</strong></div><progress class="hy-progress" value="${q.sample[j]}" max="7"></progress></div>`).join('') + '<p class="hy-caption">미응답 1명 · 총 대상 8명</p>' : '<div class="hy-message">아직 등록된 응답이 없습니다.</div>'}
-            ${btn(model.meeting.summaries.some(item=>item.title===q.title) ? '회의 안건에서 빼기' : '회의에 가져가기',`r:survey-sharing:${i}`,'secondary','ClipboardList')}</div>` : ''}
-        </section>`).join('')}</div>
-        ${note('회의에는 살펴볼 질문을 가져옵니다. 소수 응답의 내용과 개인 답변은 공용으로 공유하지 않습니다.','private','ShieldCheck')}
-      `)}
-      <div class="hy-row rc-end">${link('T05-2','회의록 열기','','ArrowRight')}</div>
-    </div>`;
+    return `<div class="stack">${lessonSelect()}${book.stats(selectedLesson,model.meeting,model.surveyOpen)}</div>`;
   }
 
   function feedbackPage() {
@@ -310,6 +298,11 @@ const recordsUI = (() => {
   }
 
   function updateField(event) {
+    if(event.target.matches('[data-rb],#rb-student,#rb-special,[name="rb-source"]') && route.startsWith('T05')){
+      state();
+      book.change(event.target,selectedLesson);
+      return;
+    }
     const el = event.target.closest('[data-rc-scope]');
     if (!el) return;
     const { rcScope: scope, rcKey: key } = el.dataset;
@@ -331,7 +324,10 @@ const recordsUI = (() => {
     } else if (scope === 'feedbackDraft') {
       current.feedbackDraft[key] = value;
     } else if (scope === 'feedback') {
-      current.feedback.find(item=>item.id===Number(key)).status = value;
+      const item=current.feedback.find(entry=>entry.id===Number(key));
+      const prior=item.status;
+      item.status=value;
+      if(!persistRecordPart('feedback'))item.status=prior;
       render();
     } else if (scope === 'view' && key === 'lesson') {
       selectedLesson = Number(value);
@@ -339,8 +335,18 @@ const recordsUI = (() => {
       render();
     }
   }
+  document.addEventListener('toggle',event=>{
+    if(!event.target.isConnected)return;
+    if(event.target.matches('.rb-builder[open]')){
+      const box=event.target.getBoundingClientRect();
+      const bottomBar=$('#mobile')?.offsetHeight||0;
+      if(box.bottom>window.innerHeight-bottomBar-16)event.target.scrollIntoView({block:'center'});
+    }
+    if(event.target.matches('.rb-notes'))notesOpen=event.target.open;
+    if(event.target.matches('.rb-sharing'))sharingOpen=event.target.open;
+  },true);
   document.addEventListener('input',event=>{
-    if (event.target.matches('textarea[data-rc-scope],input.hy-input[data-rc-scope]')) updateField(event);
+    if (event.target.matches('textarea[data-rc-scope],input.hy-input[data-rc-scope],textarea[data-rb]')) updateField(event);
   });
   document.addEventListener('change',event=>{
     if (!event.target.matches('textarea,input.hy-input')) updateField(event);
@@ -349,7 +355,12 @@ const recordsUI = (() => {
   function act(action) {
     const [,operation,arg] = action.split(':');
     const current = state();
+    if(action.startsWith('rb:'))return book.act(operation,arg,selectedLesson);
     switch (operation) {
+      case 'team':
+        sharingOpen=focusSharing=true;
+        go('T05-1');
+        break;
       case 'save': {
         const prior=current.record.saved;
         current.record.saved = true;
@@ -362,18 +373,24 @@ const recordsUI = (() => {
       case 'preview':
         preview();
         break;
-      case 'submit':
+      case 'submit': {
         if (!$('#rc-share-confirm')?.checked) { toast('공유 내용을 확인해 주세요.'); break; }
+        const prior=current.record.submitted;
         current.record.submitted = current.record.selected.flatMap((checked,i)=>checked?[{index:i,text:current.record.sharing[i].trim()}]:[]);
+        if(!persistRecordPart('record')){current.record.submitted=prior;break;}
         closeDialog();
         toast('팀 나눔 자료를 준비했습니다.');
         render();
         break;
-      case 'withdraw':
+      }
+      case 'withdraw': {
+        const prior=current.record.submitted;
         current.record.submitted = [];
+        if(!persistRecordPart('record')){current.record.submitted=prior;break;}
         toast('팀 나눔 자료를 철회했습니다.');
         render();
         break;
+      }
       case 'timer':
         toggleTimer();
         break;
@@ -389,7 +406,7 @@ const recordsUI = (() => {
         saveMeeting(true);
         break;
       case 'survey-sample':
-        current.surveySample = !current.surveySample;
+        book.toggleSample();
         render();
         break;
       case 'survey-open':
@@ -417,6 +434,7 @@ const recordsUI = (() => {
       case 'feedback-add':
         if (!current.feedbackDraft.suggestion.trim()) { toast('수업 개선 의견을 입력해 주세요.'); break; }
         current.feedback.unshift({...current.feedbackDraft,suggestion:current.feedbackDraft.suggestion.trim(),status:'제안',id:feedbackId++});
+        if(!persistRecordPart('feedback')){current.feedback.shift();break;}
         current.feedbackDraft.suggestion = '';
         feedbackFilter = '전체';
         toast('의견을 추가했습니다.');
@@ -428,7 +446,9 @@ const recordsUI = (() => {
         if (index>=0) current.meeting.agenda.splice(index,1);
         else {
           const item = current.feedback.find(feedback=>feedback.id===id);
+          const old=item.status;
           item.status = '의논 중';
+          if(!persistRecordPart('feedback')){item.status=old;break;}
           current.meeting.agenda.push({...item});
         }
         toast(index>=0?'회의 안건에서 제외했습니다.':'미정 안건으로 추가했습니다.');
@@ -448,5 +468,5 @@ const recordsUI = (() => {
     return `<div class="rc-view">${(pages[id]||overview)()}</div>`;
   }
 
-  return {view,act,stopTimer,accountChanged,currentLesson(){selectedLesson=0;feedbackFilter='전체'}};
+  return {view,act,stopTimer,accountChanged,history(s){state();return book.history(s)},currentLesson(){selectedLesson=0;feedbackFilter='전체'}};
 })();

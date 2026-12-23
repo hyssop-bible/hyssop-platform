@@ -81,7 +81,7 @@
 .ar-overview strong small { padding-left: 3px; font-size: .9rem; }
 .ar-services {
   display:grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
+  grid-template-columns: repeat(2,minmax(0,1fr));
   border-block: 1px solid var(--hy-line);
 }
 .ar-services article {
@@ -91,8 +91,9 @@
   align-content: start;
   padding: 18px 20px;
 }
-.ar-services article:first-child { padding-left: 0; }
-.ar-services article:not(:first-child) { border-left: 1px solid var(--hy-line); }
+.ar-services article:nth-child(odd) { padding-left: 0; }
+.ar-services article:nth-child(even) { border-left: 1px solid var(--hy-line); }
+.ar-services article:nth-child(n+3) { border-top: 1px solid var(--hy-line); }
 .ar-services article > .hy-btn { justify-self: start; }
 .ar-service-title {
   display: flex;
@@ -190,7 +191,7 @@
   .ar-overview > div > span { font-size: .8rem; }
   .ar-overview strong { font-size: 1.35rem; }
   .ar-services { grid-template-columns: minmax(0,1fr); }
-  .ar-services article,.ar-services article:first-child { padding: 16px 0; }
+  .ar-services article,.ar-services article:nth-child(odd) { padding: 16px 0; }
   .ar-services article:not(:first-child) { border-left:0; border-top:1px solid var(--hy-line); }
   .ar-check-list > div { grid-template-columns: 1fr; gap:3px; }
   .ar-dates { grid-template-columns: 1fr; }

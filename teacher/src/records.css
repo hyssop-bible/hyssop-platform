@@ -45,3 +45,69 @@
   .rc-view .rc-end .hy-btn{width:auto;flex:1}
   .rc-view .rc-link>.hy-badge{display:none}
 }
+
+/* One submission per student and lesson. Keep writing and reviewing on the same page. */
+.rb-overview,.rb-summary,.rb-special,.rb-form,.rb-history{min-width:0;overflow-wrap:anywhere}
+.rb-columns{align-items:start}
+.rb-overview,.rb-summary,.rb-special,.rb-form{padding-block:20px;border-top:1px solid var(--hy-line)}
+.rb-form,.rb-summary,.rb-special{max-width:860px}
+.rb-overview p,.rb-form p,.rb-special p,.rb-history p{line-height:1.65}
+.rb-list button{display:grid;grid-template-columns:1fr 1fr auto;width:100%;padding:14px 2px;gap:8px;border-bottom:1px solid var(--hy-line);align-items:center;text-align:left}
+.rb-list button:hover,.rb-detail summary:hover{background:var(--hy-panel)}
+.rb-list span{font-size:.94rem;color:var(--hy-muted)}
+.rb-list span:last-child{display:flex;align-items:center;gap:6px;color:var(--hy-primary);font-weight:600}
+.rb-controls{display:grid;align-items:end;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr) minmax(5.5em,auto);gap:16px;padding-bottom:20px;border-bottom:1px solid var(--hy-line)}
+.rb-controls>div:last-child{padding-bottom:8px}
+.rb-controls .rc-context .hy-badge{display:none}
+.rb-controls .rc-select{width:100%}
+.rb-form{border-top:none;padding-top:0}
+.rb-form :is(input,textarea,button,summary,select){scroll-margin-block:110px}
+.rb-controls p{font-weight:600}
+.rb-form fieldset{min-width:0;border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px}
+.rb-form fieldset legend{font-size:1.04rem;font-weight:650;margin:0 0 9px;padding:0}
+.rb-form fieldset label{display:flex;align-items:center;gap:9px;cursor:pointer;min-height:44px}
+.rb-form fieldset input{height:18px;width:18px;margin:0;flex:none;cursor:pointer}
+.rb-form fieldset label:hover{color:var(--hy-primary)}
+.rb-form .rb-method{gap:10px}
+.rb-method label{justify-content:center;border-radius:8px;border:1px solid var(--hy-control-line);padding:10px 20px;min-height:48px;font-weight:600}
+.rb-method label:has(:checked){background:var(--hy-selected);color:var(--hy-pressed);border-color:var(--hy-primary)}
+.rb-about{background:var(--hy-panel);padding:15px 18px;border-radius:6px}
+.rb-about strong{color:var(--hy-primary)}
+.rb-about p{margin-top:4px}
+.rb-form .hy-caption,.rb-form .hy-muted,.rb-history .hy-muted{font-size:.94rem}
+.rb-form .hy-field textarea{min-height:86px;resize:vertical}
+.rb-form fieldset.rb-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px;padding-bottom:10px;border-bottom:1px solid var(--hy-line)}
+.rb-form .rb-choices label:has(:checked){color:var(--hy-primary);font-weight:650}
+.rb-submit{padding-block:8px}
+.rb-detail{border-block-start:1px solid var(--hy-line)}
+.rb-detail summary{cursor:pointer;padding:14px 0;min-height:48px;font-weight:600;color:var(--hy-primary)}
+.rb-detail summary:focus-visible{outline:3px solid var(--hy-focus);outline-offset:2px}
+.rb-history{padding:16px 0;border-top:1px solid var(--hy-line)}
+.rb-history h3{margin-bottom:12px}
+.rb-readout{margin:0}
+.rb-readout>div{display:grid;grid-template-columns:minmax(112px,23%) 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--hy-line)}
+.rb-readout dt{color:var(--hy-muted)}
+.rb-readout dd{white-space:pre-wrap;margin:0}
+.rb-special .hy-field{max-width:350px}
+.rb-results{display:grid;gap:12px}
+.rb-results>div{display:grid;grid-template-columns:8.5em 1fr 3.5em;align-items:center;gap:12px}
+.rb-results b{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.rb-results .hy-btn{justify-self:start;margin-top:6px}
+.rb-progress{font-variant-numeric:tabular-nums}
+@media(max-width:640px){
+ .rb-controls{grid-template-columns:minmax(0,1fr) auto;gap:12px}
+ .rb-controls .rc-context{grid-column:1/-1}
+ .rb-controls>div:last-child{max-width:6em}
+ .rb-form fieldset.rb-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px}
+ .rb-form .rb-method{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .rb-method label{padding:10px 3px;font-size:.96rem}
+ .rb-form fieldset.rb-method label{gap:6px}
+ .rb-readout>div{grid-template-columns:1fr;gap:5px}
+ .rb-list button{grid-template-columns:1fr auto;gap:3px 12px}
+ .rb-list span:nth-child(2){grid-row:2}
+ .rb-list span:last-child{grid-area:1/2/3/3}
+ .rb-results>div{grid-template-columns:7em 1fr 2.8em;gap:8px}
+ .rb-submit .hy-row{width:100%}
+ .rb-submit .hy-btn{flex:1;padding-inline:9px}
+ .rb-about{padding:14px}
+}

@@ -120,7 +120,10 @@ const errors=[]
   await go('A03');await act('ad:role:P');await has('main','사용이 중지')
   await pick('#ad-key','B');await act('ad:open:P:B');await wait('P01')
   await go('A06');await click('[data-act^="ar:service:"]');await check('service');await p.fill('#ar-service-note','원본 주소 검토');await click('[data-act^="ar:save-service:"]')
+  await act('ar:service:forms');await has('dialog','구글 설문지·응답 시트');await check('forms-service')
+  await pick('#ar-service-permission','confirmed');await p.fill('#ar-service-note','응답 시트 및 담당 교사 권한 검토');await act('ar:save-service:forms')
   await go('A03');await p.reload();await wait('A03');await has('main','자료 보관함');await act('ad:role:P');await has('main','사용이 중지')
+  await go('A06');await act('ar:service:forms');assert.equal(await p.inputValue('#ar-service-permission'),'confirmed');assert.equal(await p.inputValue('#ar-service-note'),'응답 시트 및 담당 교사 권한 검토');await close()
   await p.close()
   console.log('✓',w)
  }
