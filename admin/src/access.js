@@ -73,7 +73,7 @@ const roleAccess=(()=>{
  }
  const scopes={
   T:'교사 A가 담당하는 학생과 가정만 표시합니다. 개인 관찰 초안은 작성 교사에게만 보입니다.',
-  P:'관계를 확인한 가정의 소식과 공유를 승인한 자료만 보입니다. 동의가 철회된 앨범은 숨깁니다.',
+  P:'가정별 소식과 공유를 승인한 자료를 봅니다. 공동 게시판은 모든 참여 가정이 함께 봅니다. 동의가 철회된 앨범은 숨깁니다.',
   S:'교사가 준비한 활동과 학생 본인의 작품만 보입니다. 그림 선택에는 점수를 매기지 않습니다.',
   A:'관리자 메뉴는 이 시안의 기준 권한으로 고정했습니다. 학생의 개인 기록과 교사 초안은 관리 목록에 표시하지 않습니다.'
  }
@@ -94,7 +94,8 @@ const roleAccess=(()=>{
    <div class="ad-columns">
    <section class="ad-rights"><div class="ad-role-title"><h2>${roles[role]} 메뉴</h2>${visible.length?btn('화면 보기','ad:open:'+role+':'+key,'secondary ad-fast','Eye'):''}</div><p>${role==='A'?'관리자가 검토할 수 있는 항목입니다.':'변경한 권한은 이 역할의 모든 계정에 바로 적용됩니다.'}</p>
     <div class="ad-rules">${list.map((id,i)=>switchRow(id,PAGES[id],'',i===0||role==='A')).join('')}</div>
-    ${edit.length?`<h2>작업 권한</h2>${edit.map(a=>switchRow(...a.slice(0,3))).join('')}`:''}
+    ${['T','P'].includes(role)?hint('공동 게시판을 허용하면 교사와 부모님이 같은 글과 댓글을 보고 작성합니다. 개인 문의와 통신문은 따로 관리됩니다.'):''}
+   ${edit.length?`<h2>작업 권한</h2>${edit.map(a=>switchRow(...a.slice(0,3))).join('')}`:''}
    </section>
    <section class="ad-preview">
     <div class="ad-preview-head"><h2>보이는 메뉴</h2>${['S','P'].includes(role)?select('ad-key','미리 볼 계정',access.roster.map(k=>[k,(role==='P'?'가정 ':'학생 ')+k]),key):'<strong>'+who+'</strong>'}</div>

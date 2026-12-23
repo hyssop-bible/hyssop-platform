@@ -1238,7 +1238,7 @@ function closeDialog(){
 }
 function go(id){
  closeDialog()
- if(!Object.hasOwn(PAGES,id)&&!(integrated&&!studentOnly&&classData.id('P')&&/^P01-letter~[a-f0-9]{32}$/.test(id)))return
+ if(!Object.hasOwn(PAGES,studentOnly?id:board.base(id))&&!(integrated&&!studentOnly&&classData.id('P')&&/^P01-letter~[a-f0-9]{32}$/.test(id)))return
  if(!studentOnly&&studentIds.includes(id)&&(auth.operator()||studentUI.previewing())){
   if(studentUI.previewing()&&access.allowed(id))studentUI.navigateStudent(id)
   return

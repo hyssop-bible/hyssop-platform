@@ -136,6 +136,7 @@ const classData=(()=>{
  function changed(key){
   if(!auth.signedIn()||auth.operator()||auth.familyPreview()||isStudent())return
   const [,type]=key.split('.')
+  if(type==='board')return board.changed()
   const pages={letter:['P01','P01-all','T07-1'],parent:['T07','T07-1'],question:['P06','T01','T07','T07-2'],art:['P03','T04-1']}
   if(!pages[type]?.includes(route))return
   if(type==='parent'&&$('.ex-history')){

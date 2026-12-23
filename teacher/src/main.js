@@ -1,4 +1,4 @@
-const symbols=['House','CalendarDays','BookOpen','UsersRound','NotebookPen','FolderOpen','MessageCircle']
+const symbols=['House','CalendarDays','BookOpen','UsersRound','NotebookPen','FolderOpen','MessageCircle','ClipboardList']
 const brand=`<a href="#T01" class="brand" aria-label="우슬초 홈"><span><img alt="" src="${LOGO}"></span>우슬초</a>`
 const navLink=(id,active)=>!access.allowed(id)?'':`<a class="nav-link" href="#${id}" ${active===id?'aria-current="page"':''}>${icon(symbols[mainIds.indexOf(id)],20)}${PAGES[id]}</a>`
 const navList=active=>mainIds.map(id=>navLink(id,active)).join('')
@@ -7,7 +7,7 @@ function frame(active){
  $('#rail').innerHTML=`${brand}<div class="rail-cap">교사 공간</div>
  <nav aria-label="교사 메뉴">${navList(active)}</nav>
  <div class="rail-end"><button class="nav-link" data-act="menu">${icon('LayoutGrid',18)}전체 메뉴</button><button class="nav-link" data-act="guide">${icon('CircleHelp',19)}시안 이용 안내</button></div>`
- $('#mobile').innerHTML=`${['T01','T02','T03','T06'].map(id=>navLink(id,active)).join('')}<button class="nav-link" data-act="menu" ${['T04','T05','T07'].includes(active)?'aria-current="page"':''}>${icon('Menu',20)}전체</button>`
+ $('#mobile').innerHTML=`${['T01','T02','T03','T06'].map(id=>navLink(id,active)).join('')}<button class="nav-link" data-act="menu" ${['T04','T05','T07','T08'].includes(active)?'aria-current="page"':''}>${icon('Menu',20)}전체</button>`
  $('#header').innerHTML=`<div class="bar">
  <div class="only-mobile">${brand}</div>
  <div class="crumb">${route==='T01'?icon('CalendarDays',18)+fmt(today,true):`<a href="#T01">교사 공간</a>${icon('ChevronRight',14)}<a href="#${active}">${PAGES[active]}</a>${route!==active?icon('ChevronRight',14)+PAGES[route]:''}`}</div>
@@ -27,13 +27,13 @@ function render(){
  const i=mainIds.indexOf(active)
  const old=document.activeElement
  const savedFocus=old?.dataset?.act
- const views=[home,calendar,lesson,peopleUI.view,recordsUI.view,library,peopleUI.view]
+ const views=[home,calendar,lesson,peopleUI.view,recordsUI.view,library,peopleUI.view,board.view]
  const content=views[i](route)
  const sub=Object.keys(PAGES).filter(k=>k.startsWith(active)&&access.allowed(k))
  frame(active)
  const title=`<div class="page-title"><h1>${PAGES[active]}</h1>${(i===2&&!['T03-1','T03-6'].includes(route))||(i===6&&!classData.id('T'))?'<small>12월 12일 · 1팀 성경수업</small>':''}</div>`
  const nav=`<nav class="hy-tabs subnav" aria-label="${PAGES[active]} 상세 메뉴">${sub.map(k=>`<a href="#${k}" ${k===route?'aria-current="page"':''}>${k===active?tabZero[i]:PAGES[k]}</a>`).join('')}</nav>`
- $('#main').innerHTML=`${route==='T01'?'':title+nav}${content}`
+ $('#main').innerHTML=`${route==='T01'||active==='T08'?'':title+nav}${content}`
  platform.filter($('.workspace'))
  const cur=$('.subnav [aria-current]')
  if(cur)cur.parentElement.scrollLeft=Math.max(0,cur.offsetLeft-(cur.parentElement.clientWidth-cur.clientWidth)/2)
@@ -50,7 +50,8 @@ function navigate(){
  const key=location.hash.slice(1)
  if(key.startsWith('T05')&&(route.startsWith('T03')||route.startsWith('T02')))recordsUI.currentLesson()
  const before=route
- route=auth.resolve(key)
+ route=auth.resolve(board.base(key))
+ if(before!==route&&(before==='T08'||before==='P07'))board.reset()
  if(!route.startsWith('T')&&before.startsWith('T'))recordsUI.stopTimer()
  if(before==='P05')practiceUI.stop()
  $('.workspace').scrollTop=0
@@ -94,6 +95,7 @@ function uiAction(act,el){
  if(isStudent())return act==='close'?closeDialog():studentUI.act(act,el)
  const [a,x,z]=act.split(':')
  switch(a){
+  case 'board':return board.act(x,z)
   case 'prep':return teacherTools.act(x,z)
   case 'fm':return familyUI.act(x,z,el)
   case 'st':return storiesUI.act(act,el)

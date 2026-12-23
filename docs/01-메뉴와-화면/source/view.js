@@ -18,9 +18,10 @@ function overview(){
  <a href="#walk-0-0" class="cta">수업 한 회차 따라가기　→</a></div>
  <div class="hub"><span>우슬초 플랫폼</span></div>
  <div class="tree">${Object.entries(spaces).map(([c,[name,desc]])=>`<section class="branch ${c}"><div class="role">${symbol(c)}<h2>${name}</h2><small>${heads(c).length}개 메뉴</small></div><div class="items">${heads(c).map((r,i)=>`<a data-main href="#${r.id}"><small>${r.id}</small><b>${r.name}</b>${i===0?'<em>시작</em>':''}${arrow}</a>`).join('')}</div></section>`).join('')}</div>
+ <section class="shared"><div><h3>교사와 부모님의 공동 게시판</h3><p>양쪽 메뉴와 홈에서 하나의 게시판을 이용해 같은 글과 댓글을 확인합니다.</p></div><div class="chips"><a class="chip" href="#T08">교사 · T08</a><span aria-hidden="true">↔</span><a class="chip" href="#P07">부모님 · P07</a></div></section>
  <p class="under">‘시작’은 해당 공간에 들어가면 처음 보이는 메뉴입니다. 네 공간의 전환은 설계 검토용입니다.</p>
  <section class="detailIndex"><h2>교사 메뉴 안에서 열리는 곳</h2><p>홈 카드, 목록, 필터와 상세 화면을 포함합니다. 같은 수업은 어디서 열어도 선택한 회차를 유지합니다.</p>
- <div class="table">${heads('T').map(r=>`<div class="tr"><a class="heading" href="#${r.id}">${r.name}${arrow}</a><div class="chips">${children(r.id).map(ch=>ln(ch.id)).join('')}</div></div>`).join('')}</div></section>
+ <div class="table">${heads('T').filter(r=>children(r.id).length).map(r=>`<div class="tr"><a class="heading" href="#${r.id}">${r.name}${arrow}</a><div class="chips">${children(r.id).map(ch=>ln(ch.id)).join('')}</div></div>`).join('')}</div></section>
  <h2>업무 순서대로 확인하기</h2><div class="walks">${steps.map(([name,desc,ids],i)=>`<a href="#walk-${i}-0"><span>0${i+1}</span><div><b>${name}</b><p>${desc}</p></div>${arrow}</a>`).join('')}</div>`
 }
 function walkthrough(w,pos){

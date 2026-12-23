@@ -16,7 +16,7 @@ const assert=require('node:assert/strict')
  const vis=sel=>p.waitForSelector(sel,{state:"visible"})
  const act=async a=>{await p.locator('[data-act="'+a+'"]:visible').last().click()}
  const tab=async k=>{await p.locator('main .subnav a[href="#'+k+'"]').click();await page(k)}
- const page=async k=>{await vis(k==='T01'?'main .home':'main .subnav a[aria-current="page"][href="#'+k+'"]')}
+ const page=async k=>{await vis(k==='T01'?'main .home':k==='T08'?'main .cb':'main .subnav a[aria-current="page"][href="#'+k+'"]')}
  const go=async k=>{await p.evaluate(k=>location.hash=k,k);await page(k)}
  const snap=async(name,full=false)=>{await p.mouse.move(0,0);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:captures+'/'+name+'.png',fullPage:full,animations:"disabled"})}
  const viewport=async w=>{await p.setViewportSize({width:w,height:w<800?875:982});await p.evaluate(()=>window.scrollTo(0,0))}
@@ -77,7 +77,7 @@ await tab('T02-2');await act('team:2팀');await p.click('#mine');await has('main
 await viewport(390);await act('menu');await p.click('dialog [href="#T07"]');await page('T07');await p.click('#mobile [href="#T01"]');await page('T01');await snap('mobile')
 await p.reload();await page('T01');await has('.checklist','1 / 4')
 console.log('All flows passed')
-await viewport(1440);await act('menu');await snap('allmenu');assert.equal(await p.locator('dialog nav a').count(),36);await escDialog()
+await viewport(1440);await act('menu');await snap('allmenu');assert.equal(await p.locator('dialog nav a').count(),ids.length);await escDialog()
 await p.click('.hero h1 a');await page('T01-2');await top('T01')
 await p.goBack();await page('T01-2');await p.goForward();await page('T01')
 await top('T05');await tab('T05-3');await act('r:survey-sample');await has('main','응답')

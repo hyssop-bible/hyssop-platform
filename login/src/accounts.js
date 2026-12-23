@@ -11,6 +11,7 @@ const localDemo=(()=>{
   return Object.keys(localStorage).filter(k=>k.startsWith(prefix+starts)).map(k=>k.slice(prefix.length))
  }
  function write(key,value){localStorage.setItem(prefix+key,JSON.stringify(value))}
+ function remove(key){localStorage.removeItem(prefix+key)}
  function tab(id){
   try{
    if(id===null)sessionStorage.removeItem(prefix+'active')
@@ -63,7 +64,7 @@ const localDemo=(()=>{
    }catch{toast(warn)}
   })
  }
- return {start,read,write,keys,tab,rules,saveSettings,savePlans,warn}
+ return {start,read,write,remove,keys,tab,rules,saveSettings,savePlans,warn}
 })()
 
 const enrollment=(()=>{

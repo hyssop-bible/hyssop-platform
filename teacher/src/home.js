@@ -37,7 +37,7 @@ function home(id){
  case 'T01-4':return panel('최근 열어 본 순서',recentList(),more('T06','자료 보관함'))
  default:{
  const pending=classData.id('T')&&access.allowed('T07-2')?classData.threads().filter(q=>!q.reply).length:0
- return `<div class="stack home">${homeHero()}${pending?more('T07-2','답변을 기다리는 부모님 문의 '+pending+'건'):''}<div class="cols">${taskPanel()}${access.allowed('T02')?panel('다가오는 일정',upcoming,more('T02','달력 보기'),'home-card'):''}</div>
+ return `<div class="stack home">${homeHero()}${board.home('T08')}${pending?more('T07-2','답변을 기다리는 부모님 문의 '+pending+'건'):''}<div class="cols">${taskPanel()}${access.allowed('T02')?panel('다가오는 일정',upcoming,more('T02','달력 보기'),'home-card'):''}</div>
  <div class="cols home-lower">${panel('공지사항',noticeList(3),more('T01-1'),'home-card')}${access.allowed('T06')?panel('최근 자료',recentList(3),more('T01-4'),'home-card'):''}</div></div>`
  }
  }

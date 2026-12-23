@@ -28,6 +28,7 @@ const auth=(()=>{
   if(operator()||action==='close'||action.startsWith('auth:'))return true
   if(action==='sd:exit')return account?.role==='T'&&isStudent()&&studentUI.previewing()
   if(!signedIn()||/^(a[dmr]:|fm:(family|switch|finish))/.test(action))return false
+  if(action.startsWith('board:'))return board.allowed(route)
   if(action.startsWith('school:'))return signedIn()&&!isStudent()
   if(action.startsWith('go:'))return canRoute(action.split(':')[1])
   if(isParent())return /^(fm|pr|st):/.test(action)
@@ -63,7 +64,7 @@ const auth=(()=>{
  function activate(next){
   const changed=account?.id!==next.id
   account={...next,label:next.name||next.label}
-  if(changed){classData.reset();lessonAccountChanged()}
+  if(changed){board.reset();classData.reset();lessonAccountChanged()}
   if(changed&&(next.role==='T'||next.role==='A')){
    peopleUI.selectTeacher(identity('T'))
    recordsUI.currentLesson()
@@ -93,7 +94,7 @@ const auth=(()=>{
   studentUI.reset()
   account=null;previewKey='';receipt=null
   localDemo.tab(null)
-  classData.reset();lessonAccountChanged()
+  board.reset();classData.reset();lessonAccountChanged()
   clearTimeout(toastTimer)
   $('#toast').textContent=''
   replaceRoute('login')

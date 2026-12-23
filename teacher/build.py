@@ -19,10 +19,10 @@ def embed(value):
 
 menu = json.loads(read(root / 'docs' / '01-메뉴와-화면' / 'source' / 'teacher.json'))
 pages = {row['id']: row['name'] for row in menu}
-assert len(pages) == 36 and len([k for k in pages if '-' not in k]) == 7
+assert len(pages) == 37 and len([k for k in pages if '-' not in k]) == 8
 roles = json.loads(read(root / 'docs' / '01-메뉴와-화면' / 'source' / 'roles.json'))
 family = {row['id']: row['name'] for row in roles if row['id'].startswith('P')}
-assert list(family) == [f'P{i:02}' for i in range(1, 7)]
+assert list(family) == [f'P{i:02}' for i in range(1, 8)]
 pages.update(family)
 pages.update({'P01-all': '공지 목록', 'P01-letter': '가정통신문', 'P01-garden': '공동 활동 안내',
               'P01-story': '수업 이야기 안내', 'P01-last': '지난 수업 안내'})
@@ -62,9 +62,10 @@ for space,entry in [('통합','A01'), ('학생','S01'), ('교사','T01'), ('부�
         styles += [admin/'members.css',admin/'resources.css',admin/'platform.css']
         styles += [src/'people.css',src/'records.css',parent/'family.css',parent/'stories.css',src/'refresh.css']
     scripts += modules(student,'studio media student')
-    scripts += [student/'start.js'] if entry=='S01' else [student/'prepare.js',root/'login'/'src'/'accounts.js',root/'login'/'src'/'session.js',root/'login'/'src'/'class-data.js',root/'login'/'src'/'exchange.js',src/'main.js']
+    scripts += [student/'start.js'] if entry=='S01' else [student/'prepare.js',root/'login'/'src'/'accounts.js',root/'login'/'src'/'session.js',root/'login'/'src'/'class-data.js',root/'login'/'src'/'exchange.js',root/'login'/'src'/'board.js',src/'main.js']
     styles += [student/(name+'.css') for name in ['student','studio','media']]
     styles += [system/'palette.css']
+    if entry!='S01': styles += [root/'login'/'src'/'board.css']
     if entry=='A01':
         styles += [root/'login'/'src'/'login.css',root/'login'/'src'/'exchange.css']
         if (src/'drafts.css').exists(): styles += [src/'drafts.css']

@@ -45,6 +45,7 @@ const bulletin=(()=>{
    <div class="hero-time"><b>${icon('BookOpen',15)} 가정통신문</b>1팀 성경수업</div>
    <h1>${esc(letter.title)}</h1><p>${letter.uid?esc(letter.body):familyUI.hasPreview()?esc(letter.body):'12월 12일 (토) 오후 2시　·　목자와 양'}</p>
    <a class="hy-btn" href="#P01-letter${letter.uid?'~'+letter.uid:''}">${state().confirmed.has(statusKey('letter'))?'통신문 다시 보기':'가정통신문 읽기'}${icon('ArrowRight',17)}</a></div></section>
+   ${board.home('P07')}
    <div class="cols fm-board">${panel('소식과 공지',rows(list().slice(0,3)),more('P01-all'),'home-card')}${access.allowed('P02')?panel('다가오는 일정',scheduleRows(schedule.filter(e=>e.day>=today)),more('P02','달력 보기'),'home-card'):''}</div>
    <div class="fm-shortcuts">${quick.filter(([key])=>access.allowed(key)).map(([key,title,caption,symbol,tone])=>`<a href="#${key}" class="fm-shortcut ${tone}"><i>${icon(symbol,25)}</i><span><strong>${title}</strong><small>${caption}</small></span>${icon('ChevronRight',18)}</a>`).join('')}</div>
    ${access.canWrite()?'<div class="fm-footlink">'+icon('MessageCircle')+'선생님께 전할 말씀이 있나요? '+more('P06','문의 작성')+'</div>':''}

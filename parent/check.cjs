@@ -44,7 +44,7 @@ const ids=require(path.join(root,'docs/01-메뉴와-화면/source/roles.json')).
    await inspect(id+'/'+w)
    if(w===1440||w===390)await snap(id+'-'+w)
   }
-  await act('fm:menu');await vis('dialog');await inspect('menu'+w);assert.equal(await p.locator('dialog nav a').count(),6);await close()
+  await act('fm:menu');await vis('dialog');await inspect('menu'+w);assert.equal(await p.locator('dialog nav a').count(),ids.length);await close()
  }
  console.log('All parent views rendered')
 
